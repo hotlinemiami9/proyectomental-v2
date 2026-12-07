@@ -45,22 +45,22 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/test-utils": "^4.3.4",
-    "@playwright/test": "^1.64.1",
+    "@nuxt/test-utils": "^4.4.0",
+    "@playwright/test": "^1.65.2",
     "@types/luxon": "^3.7.6",
-    "@types/node": "^26.6.6",
-    "@vue/test-utils": "^2.5.1",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@types/node": "^26.6.11",
+    "@vue/test-utils": "^2.6.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "happy-dom": "^21.0.4",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "6.0.3",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }
