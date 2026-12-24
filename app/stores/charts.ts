@@ -80,7 +80,7 @@ export const useChartsStore = defineStore('charts', {
       if (!original) return null
       const now = new Date().toISOString()
       const copy: SavedChart = {
-        ...structuredClone(original),
+        ...structuredClone(toRaw(original)),
         id: createId(),
         createdAt: now,
         updatedAt: now,

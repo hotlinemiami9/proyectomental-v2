@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- One signature nocturnal theme, not multiple visual themes.
+- Una identidad nocturna con cinco versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea y Orión comparten el formulario y la carta. Solo la preferencia visual se guarda en `pm.design`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -100,3 +100,12 @@ Decisions captured during the initial discovery interview. Change them through a
 - Code and commits in English; product, UI, and documentation in Spanish.
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
+
+## Criterios de interfaz para las cinco versiones
+
+- La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar el orden de los pasos.
+- Cada paso presenta un título, el progreso y una acción principal. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
+- La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
+- Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
+
+Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.

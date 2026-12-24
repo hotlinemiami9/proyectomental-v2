@@ -23,6 +23,7 @@ export async function exportElementAsPng(element: HTMLElement, name: string) {
     backgroundColor: '#070913',
     pixelRatio: 2,
     cacheBust: true,
+    filter: (node) => !node.hasAttribute?.('data-interactive'),
   })
   download(dataUrl, `${safeFilename(name) || 'carta'}.png`)
 }
@@ -32,6 +33,7 @@ export async function exportElementAsPdf(element: HTMLElement, name: string) {
     backgroundColor: '#070913',
     pixelRatio: 2,
     cacheBust: true,
+    filter: (node) => !node.hasAttribute?.('data-interactive'),
   })
 
   const image = new Image()

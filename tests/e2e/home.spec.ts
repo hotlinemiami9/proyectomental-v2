@@ -38,6 +38,10 @@ test('calculates, saves and opens a chart', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Prueba E2E')
   await expect(page.getByRole('img', { name: /BodyGraph/ })).toBeVisible()
   await expect(page.getByText('Estrategia')).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Puertas activas' })).toBeVisible()
+  await expect(page.locator('.node text')).toHaveCount(64)
+  await page.getByRole('button', { name: 'Cabeza', exact: true }).click()
+  await expect(page.locator('.graph [aria-live]')).toContainText('Cabeza')
 
   const downloadPromise = page.waitForEvent('download')
   await page.getByRole('button', { name: 'PNG' }).click()
@@ -52,4 +56,70 @@ test('calculates, saves and opens a chart', async ({ page }) => {
   await page.getByRole('link', { name: 'Mis cartas' }).first().click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mis cartas')
   await expect(page.getByText('Prueba E2E')).toBeVisible()
+  await page.getByRole('button', { name: 'Opciones de Prueba E2E' }).click()
+  await page.getByRole('menuitem', { name: 'Duplicar' }).click()
+  await expect(page.getByRole('article')).toHaveCount(2)
+  await page.getByRole('button', { name: /Opciones de .*copia/ }).click()
+  await page.getByRole('menuitem', { name: 'Renombrar' }).click()
+  await page.getByLabel('Nombre de la carta').fill('Otra carta')
+  await page.getByRole('button', { name: 'Guardar' }).click()
+  await expect(page.getByRole('link', { name: 'Otra carta' })).toBeVisible()
+  await page.getByRole('button', { name: 'Opciones de Otra carta' }).click()
+  await page.getByRole('menuitem', { name: 'Eliminar' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click()
+  await expect(page.getByRole('article')).toHaveCount(2)
+})
+
+test('keeps form data and design selection on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.getByLabel('Nombre').fill('Ejemplo')
+  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Orión', 'Sol']) {
+    const choice = page.getByRole('button', { name, exact: true })
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  }
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Sol', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
+
+test('animates only the star highlights and respects reduced motion', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  for (const name of ['Vía Láctea', 'Orión']) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.getByRole('button', { name, exact: true }).click()
+    const plane = page.locator('.star-plane')
+    await expect(plane.locator(name === 'Orión' ? 'canvas' : 'img')).toBeVisible()
+    const light = plane.locator('i').first()
+    await expect(light).toHaveCSS('animation-name', 'scintillate')
+    await expect(plane.locator('i').nth(1)).not.toHaveCSS(
+      'animation-duration',
+      await light.evaluate((el) => getComputedStyle(el).animationDuration),
+    )
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await expect(light).toHaveCSS('animation-name', 'none')
+  }
+  await page.getByRole('link', { name: 'Mis cartas' }).click()
+  await expect(page.locator('.star-plane canvas')).toBeVisible()
+  await page.getByRole('button', { name: 'Luna', exact: true }).click()
+  await expect(page.locator('.star-sky')).toHaveCount(0)
+})
+
+test('directs keyboard users to errors and explains approximate times', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(page.getByLabel('Nombre')).toBeFocused()
+  await expect(page.getByLabel('Nombre')).toHaveAccessibleDescription(
+    'Escribe el nombre que aparecerá en la carta.',
+  )
+  await page.getByLabel('Aproximada', { exact: true }).check()
+  await expect(page.getByText(/media hora antes o después/)).toBeVisible()
 })

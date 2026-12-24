@@ -1,14 +1,8 @@
 {
   "home": {
-    "eyebrow": "ProyectoMental · V2",
-    "title": "El entorno está preparado",
-    "description": "Base técnica de la nueva versión, lista para construir el cálculo, la carta y la experiencia editorial.",
-    "health": "Comprobar salud del servicio",
-    "version": "Versión {version}",
-    "stack": {
-      "runtime": "Aplicación",
-      "ui": "Interfaz",
-      "quality": "Calidad"
-    }
+    "title": "Tu carta de",
+    "subtitle": "Diseño Humano",
+    "description": "Con tu fecha, hora y lugar de nacimiento calculamos tu carta y te explicamos cómo leerla.",
+    "explore": "Conoce los cinco tipos"
   }
 }

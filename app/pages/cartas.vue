@@ -2,6 +2,15 @@
 import { useChartsStore } from '~/stores/charts'
 
 const store = useChartsStore()
+const query = ref('')
+const matches = computed(() =>
+  store.charts.filter(({ chart }) =>
+    [chart.input.name, chart.input.city, chart.summary.typeLabel]
+      .join(' ')
+      .toLocaleLowerCase('es')
+      .includes(query.value.trim().toLocaleLowerCase('es')),
+  ),
+)
 const ready = ref(false)
 
 onMounted(() => {
@@ -18,99 +27,122 @@ function formatDate(value: string) {
   }).format(new Date(year, month - 1, day))
 }
 
-function rename(id: string, current: string) {
-  const name = window.prompt('Nuevo nombre para la carta', current)
-  if (name?.trim()) store.rename(id, name)
+const dialogOpen = ref(false)
+const action = ref<'rename' | 'remove'>('rename')
+const currentId = ref('')
+const draftName = ref('')
+function edit(id: string, mode: 'rename' | 'remove') {
+  const saved = store.find(id)
+  if (!saved) return
+  action.value = mode
+  currentId.value = id
+  draftName.value = saved.chart.input.name
+  dialogOpen.value = true
 }
-
-function duplicate(id: string) {
-  store.duplicate(id)
-}
-
-function remove(id: string, name: string) {
-  if (window.confirm(`¿Eliminar la carta de ${name}? Esta acción no se puede deshacer.`)) {
-    store.remove(id)
-  }
+function applyChange() {
+  if (action.value === 'remove') store.remove(currentId.value)
+  else if (draftName.value.trim()) store.rename(currentId.value, draftName.value)
+  else return
+  dialogOpen.value = false
 }
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl px-5 pb-20 sm:px-8">
-    <SiteHeader />
-
-    <header class="pt-12">
-      <p class="text-[11px] tracking-[0.28em] text-gold-300 uppercase">Tu biblioteca</p>
-      <h1 class="mt-3 font-serif text-5xl sm:text-6xl">Mis cartas</h1>
-      <p class="mt-4 max-w-xl text-sm leading-relaxed text-moon-300 sm:text-base">
-        Las cartas se guardan solo en este dispositivo. Puedes volver a ellas, duplicarlas o
-        eliminarlas cuando quieras.
-      </p>
-    </header>
-
-    <div v-if="!ready" class="mt-10 text-sm text-moon-500">Cargando…</div>
-
-    <div
-      v-else-if="!store.charts.length"
-      class="mt-12 rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center"
-    >
-      <h2 class="font-serif text-3xl">Todavía no hay cartas.</h2>
-      <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-moon-300">
-        Calcula tu primera carta y aparecerá aquí, sin crear una cuenta.
-      </p>
-      <UButton to="/" class="mt-6" icon="i-lucide-sparkles">Calcular una carta</UButton>
-    </div>
-
-    <div v-else class="mt-10 grid gap-4">
-      <article
-        v-for="saved in store.charts"
-        :key="saved.id"
-        class="rounded-2xl border border-white/10 bg-night-900/60 p-5 transition-colors hover:border-gold-300/30"
+  <main class="mx-auto w-full max-w-5xl px-5 pb-20 sm:px-8">
+    <header class="collection">
+      <div>
+        <h1 class="font-serif text-5xl sm:text-6xl">Mis cartas</h1>
+        <p class="mt-4 text-moon-300">Las cartas se guardan en este navegador.</p>
+      </div>
+      <UButton v-if="ready && store.count" to="/" size="lg" icon="i-lucide-plus"
+        >Nueva carta</UButton
       >
-        <div class="flex flex-wrap items-start justify-between gap-4">
+    </header>
+    <p v-if="!ready" class="mt-10 text-sm text-moon-500">Cargando…</p>
+    <section v-else-if="!store.count" class="mt-12 border-t border-white/20 py-10">
+      <h2 class="font-serif text-3xl">Aún no has guardado ninguna carta.</h2>
+      <UButton to="/" class="mt-6" size="lg">Calcular mi primera carta</UButton>
+    </section>
+    <div v-else class="mt-10 grid gap-5">
+      <UInput
+        v-model="query"
+        type="search"
+        size="xl"
+        aria-label="Buscar cartas"
+        icon="i-lucide-search"
+        placeholder="Buscar por nombre, ciudad o tipo"
+      />
+      <p v-if="!matches.length" role="status">No hay cartas que coincidan con tu búsqueda.</p>
+      <div v-else class="archive">
+        <article v-for="saved in matches" :key="saved.id" class="archive-row">
           <div>
-            <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">
-              {{ saved.chart.summary.typeLabel }} · {{ saved.chart.summary.profile }}
-            </p>
-            <h2 class="mt-2 font-serif text-3xl">{{ saved.chart.input.name }}</h2>
-            <p class="mt-1 text-sm text-moon-500">
+            <h2>
+              <NuxtLink :to="`/carta/${saved.id}`">{{ saved.chart.input.name }}</NuxtLink>
+            </h2>
+            <p>
               {{ formatDate(saved.chart.input.date) }} · {{ saved.chart.input.city }},
               {{ saved.chart.input.country }}
             </p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <UButton :to="`/carta/${saved.id}`" size="sm" icon="i-lucide-arrow-up-right">
-              Abrir
-            </UButton>
+          <p>{{ saved.chart.summary.typeLabel }} · Perfil {{ saved.chart.summary.profile }}</p>
+          <div class="archive-actions flex items-center gap-2">
             <UButton
-              size="sm"
-              variant="ghost"
-              color="neutral"
-              icon="i-lucide-pencil"
-              @click="rename(saved.id, saved.chart.input.name)"
+              :to="`/carta/${saved.id}`"
+              variant="link"
+              trailing-icon="i-lucide-arrow-up-right"
+              >Abrir</UButton
             >
-              Renombrar
-            </UButton>
-            <UButton
-              size="sm"
-              variant="ghost"
-              color="neutral"
-              icon="i-lucide-copy"
-              @click="duplicate(saved.id)"
+            <UDropdownMenu
+              portal=".universe"
+              :content="{ align: 'end' }"
+              :items="[
+                { label: 'Renombrar', onSelect: () => edit(saved.id, 'rename') },
+                { label: 'Duplicar', onSelect: () => store.duplicate(saved.id) },
+                { label: 'Eliminar', color: 'error', onSelect: () => edit(saved.id, 'remove') },
+              ]"
             >
-              Duplicar
-            </UButton>
-            <UButton
-              size="sm"
-              variant="ghost"
-              color="error"
-              icon="i-lucide-trash-2"
-              @click="remove(saved.id, saved.chart.input.name)"
-            >
-              Eliminar
-            </UButton>
+              <UButton
+                variant="ghost"
+                color="neutral"
+                size="lg"
+                icon="i-lucide-ellipsis"
+                :aria-label="`Opciones de ${saved.chart.input.name}`"
+              />
+            </UDropdownMenu>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
-  </div>
+    <UModal
+      v-model:open="dialogOpen"
+      portal=".universe"
+      :title="action === 'rename' ? 'Renombrar carta' : 'Eliminar carta'"
+      :description="
+        action === 'remove'
+          ? `Se eliminará la carta de ${draftName} de este navegador. Esta acción no se puede deshacer.`
+          : 'El nuevo nombre también aparecerá en la carta.'
+      "
+      :close="false"
+    >
+      <template #body>
+        <form @submit.prevent="applyChange">
+          <label v-if="action === 'rename'" class="field-title mb-6"
+            >Nombre de la carta
+            <input v-model="draftName" type="text" class="field" maxlength="80" required />
+          </label>
+          <div class="flex justify-end gap-3">
+            <UButton type="button" variant="ghost" color="neutral" @click="dialogOpen = false"
+              >Cancelar</UButton
+            >
+            <UButton
+              type="submit"
+              :color="action === 'remove' ? 'error' : 'primary'"
+              :disabled="action === 'rename' && !draftName.trim()"
+              >{{ action === 'rename' ? 'Guardar' : 'Eliminar' }}</UButton
+            >
+          </div>
+        </form>
+      </template>
+    </UModal>
+  </main>
 </template>
