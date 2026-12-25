@@ -907,8 +907,8 @@ summary {
   }
 }
 
-/* The two star fields share a single, non-interactive layer behind every route. */
-.universe:is([data-design='galaxy'], [data-design='orion']) {
+/* The star fields share a single, non-interactive layer behind every route. */
+.universe:is([data-design='galaxy'], [data-design='orion'], [data-design='horizon']) {
   --color-night-950: #030611;
   --color-night-900: #0e1529;
   --color-aurora-300: #f4d2b2;
@@ -931,8 +931,8 @@ summary {
   --glass: rgb(12 27 48 / 72%);
   --radius: 18px;
 }
-:is([data-design='galaxy'], [data-design='orion']) .sky:before,
-:is([data-design='galaxy'], [data-design='orion']) .sky:after {
+:is([data-design='galaxy'], [data-design='orion'], [data-design='horizon']) .sky:before,
+:is([data-design='galaxy'], [data-design='orion'], [data-design='horizon']) .sky:after {
   content: none;
 }
 .star-sky {
@@ -1053,24 +1053,62 @@ summary {
     left: 50%;
     width: max(166.67cqw, 160cqh);
   }
-  :is([data-design='galaxy'], [data-design='orion']) .intro {
+  :is([data-design='galaxy'], [data-design='orion'], [data-design='horizon']) .intro {
     padding-bottom: max(153px, 35vw - 42px);
   }
 }
 @media (max-width: 600px) {
   .switcher {
-    width: min(100%, 405px);
+    width: min(100%, 476px);
     justify-content: space-between;
   }
   .switcher button {
     justify-content: center;
     min-height: 34px;
-    padding-inline: clamp(5px, 2.1vw, 12px);
+    padding-inline: clamp(4px, 1.3vw, 10px);
   }
 }
-@media (max-width: 359px) {
+@media (max-width: 385px) {
   .switcher button {
-    padding-inline: 4px;
+    padding-inline: 3px;
     font-size: 11px;
+  }
+}
+
+.universe[data-design='horizon'] {
+  --color-night-950: #050a14;
+  --color-night-900: #101d34;
+  --color-aurora-300: #d1e4ff;
+  --color-aurora-500: #628ac9;
+  --color-gold-300: #f5cfb4;
+  --glass: rgb(8 19 39 / 75%);
+}
+[data-design='horizon'] .star-sky {
+  mask-image: linear-gradient(black 91%, transparent);
+}
+[data-design='horizon'] .star-plane {
+  left: 0;
+  top: 82%;
+  width: max(100cqw, 177.69cqh);
+  transform: translateY(-82%);
+}
+[data-design='horizon'] .star-sky:after {
+  background:
+    radial-gradient(ellipse 42% 34% at 23% 39%, rgb(1 6 19 / 60%), transparent),
+    linear-gradient(rgb(1 6 19 / 33%), transparent 65%);
+}
+/* A soft neutral mask attenuates only the photographed point of light. */
+[data-design='horizon'] .star-plane i {
+  background: radial-gradient(circle, rgb(0 3 12 / 57%) 0%, rgb(0 3 12 / 40%) 22%, transparent 62%);
+  opacity: 0;
+}
+@media (max-width: 960px) {
+  [data-design='horizon'] .star-sky {
+    height: clamp(458px, 30vw + 330px, 610px);
+  }
+  [data-design='horizon'] .star-sky:after {
+    background:
+      radial-gradient(ellipse 85% 30% at 48% 47%, rgb(2 8 25 / 67%), transparent),
+      linear-gradient(rgb(1 6 19 / 42%), transparent 65%);
   }
 }

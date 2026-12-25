@@ -19,7 +19,7 @@ watch(design, (value) => {
   <UApp>
     <div class="universe dark" :data-design="design">
       <LazyStarSky
-        v-if="design === 'orion' || design === 'galaxy'"
+        v-if="design === 'orion' || design === 'galaxy' || design === 'horizon'"
         :key="design"
         :design="design"
       />

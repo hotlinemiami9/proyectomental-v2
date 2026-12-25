@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con cinco versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea y Orión comparten el formulario y la carta. Solo la preferencia visual se guarda en `pm.design`.
+- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Orión y Horizonte comparten el formulario y la carta. Solo la preferencia visual se guarda en `pm.design`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -101,7 +101,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
 
-## Criterios de interfaz para las cinco versiones
+## Criterios de interfaz para las seis versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar el orden de los pasos.
 - Cada paso presenta un título, el progreso y una acción principal. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.

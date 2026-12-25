@@ -75,7 +75,7 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Orión', 'Sol']) {
+  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Orión', 'Horizonte', 'Sol']) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -92,7 +92,7 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
-  for (const name of ['Vía Láctea', 'Orión']) {
+  for (const name of ['Vía Láctea', 'Horizonte', 'Orión']) {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.getByRole('button', { name, exact: true }).click()
     const plane = page.locator('.star-plane')
@@ -103,6 +103,14 @@ test('animates only the star highlights and respects reduced motion', async ({ p
       'animation-duration',
       await light.evaluate((el) => getComputedStyle(el).animationDuration),
     )
+    if (name === 'Horizonte') {
+      const lowestStarY = await plane
+        .locator('i')
+        .evaluateAll((lights) =>
+          Math.max(...lights.map((light) => parseFloat((light as HTMLElement).style.top))),
+        )
+      expect(lowestStarY).toBeLessThan(68)
+    }
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await expect(light).toHaveCSS('animation-name', 'none')
   }
