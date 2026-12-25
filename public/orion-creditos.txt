@@ -1,0 +1,9 @@
+Orión · ProyectoMental
+
+Datos de HYG v4.1, Astronexus (David Nash)
+https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+
+Selección, rotación, proyección y redondeo de 7915 estrellas para la vista de Orión.
+El catálogo original y el conjunto de datos adaptado se distribuyen bajo la licencia
+Creative Commons Atribución-CompartirIgual 4.0 Internacional.
+https://creativecommons.org/licenses/by-sa/4.0/

@@ -194,8 +194,8 @@ importers:
         specifier: ^1.3.4
         version: 1.3.4
       free-human-design:
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: 2.0.0
+        version: 2.0.0
       html-to-image:
         specifier: ^1.11.13
         version: 1.11.13
@@ -2790,6 +2790,7 @@ packages:
 
   '@tiptap/y-tiptap@3.0.12':
     resolution: {integrity: sha512-MlmBpmm4xiRDZmk4hiwnjScOrUtiEBYwqeJBvrDil30Eq1GqrZEox1mciBpOnnpfN731fH07OPeGS7uHryPX0g==}
+    deprecated: Persistent position migrations can cause excessive collaborative document growth. Upgrade all collaborating clients to 3.1.0 or later.
     peerDependencies:
       prosemirror-model: ^1.7.1
       prosemirror-state: ^1.2.3
@@ -4397,8 +4398,8 @@ packages:
       remix:
         optional: true
 
-  free-human-design@1.0.1:
-    resolution: {integrity: sha512-o2e8Fu3VNXgQugzFQwJPrPfZSVCASDyZKy2bj594NQTeJEPA2ixM+wuBVSZ50nfZKagqyIQFBOLgUI0xGKEhpg==}
+  free-human-design@2.0.0:
+    resolution: {integrity: sha512-8AJlY0prCho8QARh9+pc4zS0ak+k+BoyqG+vnUDkOMk1sk0T1yJxnP6L8d7GFXTZDk8NMYbBAwL9WVKLzyiNvA==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -11652,7 +11653,7 @@ snapshots:
       motion-utils: 14.7.0
       tslib: 2.9.1
 
-  free-human-design@1.0.1:
+  free-human-design@2.0.0:
     dependencies:
       '@vvo/tzdb': 6.202.0
       astronomia: 4.2.0

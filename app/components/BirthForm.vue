@@ -30,7 +30,8 @@ const form = reactive({
 })
 
 const errors = reactive<Record<string, string>>({})
-let searchTimer: ReturnType<typeof setTimeout> | undefined
+const heading = useTemplateRef('heading')
+watch(step, () => heading.value?.focus({ preventScroll: true }), { flush: 'post' })
 
 onMounted(() => {
   hydrated.value = true
@@ -38,6 +39,11 @@ onMounted(() => {
 
 const today = new Date().toISOString().slice(0, 10)
 
+const reviewDate = computed(() =>
+  form.date
+    ? new Intl.DateTimeFormat('es', { dateStyle: 'long' }).format(new Date(form.date + 'T12:00:00'))
+    : '',
+)
 const selectedLabel = computed(() => {
   if (!selectedLocation.value) return ''
   return [
@@ -53,34 +59,37 @@ function validateStepOne() {
   errors.name = form.name.trim() ? '' : 'Escribe el nombre que aparecerá en la carta.'
   errors.date = form.date ? '' : 'Indica la fecha de nacimiento.'
   if (form.date && form.date > today) errors.date = 'La fecha no puede ser futura.'
-  if (form.date && form.date < '1900-01-01') errors.date = 'La fecha debe ser posterior a 1900.'
+  if (form.date && form.date < '1900-01-01') errors.date = 'Indica una fecha a partir de 1900.'
   errors.time = form.time ? '' : 'Indica la hora de nacimiento.'
   return !errors.name && !errors.date && !errors.time
 }
 
-async function searchLocations(query: string) {
-  if (query.trim().length < 2) {
-    locationResults.value = []
-    return
-  }
-
-  searching.value = true
-  try {
-    const response = await $fetch<{ results: LocationResult[] }>('/api/locations', {
-      query: { q: query },
-    })
-    locationResults.value = response.results
-  } catch {
-    locationResults.value = []
-  } finally {
-    searching.value = false
-  }
-}
-
-watch(locationQuery, (query) => {
-  if (query.length > 0) selectedLocation.value = null
-  clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => void searchLocations(query), 250)
+watch(locationQuery, (query, _, onCleanup) => {
+  const term = query.trim()
+  if (term) selectedLocation.value = null
+  locationResults.value = []
+  searching.value = term.length >= 2
+  serverError.value = ''
+  if (!searching.value) return
+  const controller = new AbortController()
+  const timer = setTimeout(async () => {
+    try {
+      const response = await $fetch<{ results: LocationResult[] }>('/api/locations', {
+        query: { q: term },
+        signal: controller.signal,
+      })
+      if (!controller.signal.aborted) locationResults.value = response.results
+    } catch {
+      if (!controller.signal.aborted)
+        serverError.value = 'No se pudo buscar la ciudad. Vuelve a intentarlo.'
+    } finally {
+      if (!controller.signal.aborted) searching.value = false
+    }
+  }, 250)
+  onCleanup(() => {
+    clearTimeout(timer)
+    controller.abort()
+  })
 })
 
 function selectLocation(location: LocationResult) {
@@ -95,7 +104,10 @@ function clearLocation() {
 }
 
 function nextStep() {
-  if (step.value === 1 && !validateStepOne()) return
+  if (step.value === 1 && !validateStepOne()) {
+    nextTick(() => document.querySelector<HTMLElement>('#birth [aria-invalid="true"]')?.focus())
+    return
+  }
   if (step.value === 2 && !selectedLocation.value) {
     serverError.value = 'Selecciona una ciudad de la lista para continuar.'
     return
@@ -110,7 +122,7 @@ function previousStep() {
 }
 
 async function submit() {
-  if (!selectedLocation.value || !validateStepOne()) return
+  if (submitting.value || !selectedLocation.value || !validateStepOne()) return
 
   submitting.value = true
   serverError.value = ''
@@ -144,103 +156,86 @@ async function submit() {
 </script>
 
 <template>
-  <section
-    class="rounded-[1.8rem] border border-white/10 bg-night-900/80 p-5 shadow-2xl backdrop-blur-md sm:p-7"
-    :data-hydrated="hydrated"
-  >
-    <div class="flex items-center justify-between gap-3">
-      <div>
-        <p class="text-[11px] tracking-[0.24em] text-gold-300 uppercase">Tu carta</p>
-        <h2 class="mt-1 font-serif text-3xl">Datos de nacimiento</h2>
-      </div>
-      <UBadge color="neutral" variant="outline">Paso {{ step }} de 3</UBadge>
+  <section id="birth" class="birth" :data-hydrated="hydrated">
+    <header class="form-heading">
+      <h2 ref="heading" tabindex="-1">
+        {{ ['Datos de nacimiento', 'Lugar de nacimiento', 'Revisa tus datos'][step - 1] }}
+      </h2>
+      <span class="progress-label"><span class="sr-only">Paso </span>{{ step }} de 3</span>
+    </header>
+    <div class="progress-rule" aria-hidden="true">
+      <span :style="{ width: (step / 3) * 100 + '%' }" />
     </div>
-
-    <ol
-      class="mt-6 grid grid-cols-3 gap-2 text-[11px] text-moon-500"
-      aria-label="Pasos del formulario"
-    >
-      <li :class="step >= 1 ? 'text-gold-300' : ''">01 · Datos</li>
-      <li :class="step >= 2 ? 'text-gold-300' : ''">02 · Lugar</li>
-      <li :class="step >= 3 ? 'text-gold-300' : ''">03 · Revisión</li>
-    </ol>
-
-    <form class="mt-6" novalidate @submit.prevent="submit">
-      <div v-if="step === 1" class="space-y-5">
+    <form novalidate @submit.prevent="step < 3 ? nextStep() : submit()">
+      <div v-if="step === 1" class="personal-fields">
         <div>
-          <label for="birth-name" class="text-[11px] tracking-[0.18em] text-moon-500 uppercase"
-            >Nombre</label
-          >
+          <label for="birth-name" class="field-title">Nombre</label>
           <input
             id="birth-name"
             v-model="form.name"
-            class="mt-2 w-full border-b border-white/25 bg-transparent pb-2 text-lg text-moon-100 outline-none focus:border-gold-300"
+            :aria-invalid="Boolean(errors.name)"
+            :aria-describedby="errors.name ? 'error-name' : undefined"
+            class="field"
             type="text"
             maxlength="80"
             autocomplete="name"
-            placeholder="Cómo aparecerá en la carta"
+            placeholder="Nombre para la carta"
           />
-          <p v-if="errors.name" class="mt-1 text-xs text-red-300">{{ errors.name }}</p>
+          <p v-if="errors.name" id="error-name" role="alert" class="mt-1 text-sm text-red-300">
+            {{ errors.name }}
+          </p>
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2">
+        <div class="dates grid grid-cols-2 gap-4">
           <div>
-            <label for="birth-date" class="text-[11px] tracking-[0.18em] text-moon-500 uppercase"
-              >Fecha</label
-            >
+            <label for="birth-date" class="field-title">Fecha</label>
             <input
               id="birth-date"
               v-model="form.date"
-              class="mt-2 w-full border-b border-white/25 bg-transparent pb-2 text-lg text-moon-100 outline-none focus:border-gold-300"
+              :aria-invalid="Boolean(errors.date)"
+              :aria-describedby="errors.date ? 'error-date' : undefined"
+              class="field"
               type="date"
               min="1900-01-01"
               :max="today"
             />
-            <p v-if="errors.date" class="mt-1 text-xs text-red-300">{{ errors.date }}</p>
+            <p v-if="errors.date" id="error-date" role="alert" class="mt-1 text-xs text-red-300">
+              {{ errors.date }}
+            </p>
           </div>
           <div>
-            <label for="birth-time" class="text-[11px] tracking-[0.18em] text-moon-500 uppercase"
-              >Hora</label
-            >
+            <label for="birth-time" class="field-title">Hora</label>
             <input
               id="birth-time"
               v-model="form.time"
-              class="mt-2 w-full border-b border-white/25 bg-transparent pb-2 text-lg text-moon-100 outline-none focus:border-gold-300"
+              :aria-invalid="Boolean(errors.time)"
+              :aria-describedby="errors.time ? 'error-time' : undefined"
+              class="field"
               type="time"
             />
-            <p v-if="errors.time" class="mt-1 text-xs text-red-300">{{ errors.time }}</p>
+            <p v-if="errors.time" id="error-time" role="alert" class="mt-1 text-xs text-red-300">
+              {{ errors.time }}
+            </p>
           </div>
         </div>
 
         <fieldset>
-          <legend class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">
-            Precisión de la hora
-          </legend>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <label class="cursor-pointer rounded-full border border-white/15 px-3 py-1.5 text-sm">
-              <input v-model="form.timeAccuracy" class="sr-only" type="radio" value="exact" />
-              <span :class="form.timeAccuracy === 'exact' ? 'text-gold-300' : 'text-moon-300'"
-                >Exacta</span
-              >
-            </label>
-            <label class="cursor-pointer rounded-full border border-white/15 px-3 py-1.5 text-sm">
-              <input v-model="form.timeAccuracy" class="sr-only" type="radio" value="approximate" />
-              <span
-                :class="form.timeAccuracy === 'approximate' ? 'text-gold-300' : 'text-moon-300'"
-              >
-                Aproximada
-              </span>
+          <legend class="field-title">¿La hora es exacta o aproximada?</legend>
+          <div class="accuracy">
+            <label v-for="option in ['exact', 'approximate'] as const" :key="option">
+              <input v-model="form.timeAccuracy" type="radio" name="accuracy" :value="option" />
+              {{ option === 'exact' ? 'Exacta' : 'Aproximada' }}
             </label>
           </div>
+          <p v-if="form.timeAccuracy === 'approximate'" class="mt-1 text-sm text-moon-300">
+            Te indicaremos qué cambia si naciste hasta media hora antes o después.
+          </p>
         </fieldset>
       </div>
 
       <div v-else-if="step === 2" class="space-y-4">
-        <div
-          v-if="selectedLocation"
-          class="rounded-2xl border border-gold-300/30 bg-gold-300/5 p-4"
-        >
-          <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Lugar seleccionado</p>
+        <div v-if="selectedLocation">
+          <p class="field-title">Lugar seleccionado</p>
           <p class="mt-2 text-lg">{{ selectedLabel }}</p>
           <p class="mt-1 text-xs text-moon-500">Zona horaria: {{ selectedLocation.timezone }}</p>
           <button
@@ -253,27 +248,25 @@ async function submit() {
         </div>
 
         <div v-else>
-          <label for="birth-city" class="text-[11px] tracking-[0.18em] text-moon-500 uppercase"
-            >Ciudad de nacimiento</label
-          >
+          <label for="birth-city" class="field-title">Ciudad de nacimiento</label>
           <input
             id="birth-city"
             v-model="locationQuery"
-            class="mt-2 w-full border-b border-white/25 bg-transparent pb-2 text-lg text-moon-100 outline-none focus:border-gold-300"
+            class="field"
             type="search"
             autocomplete="off"
             placeholder="Busca una ciudad"
             aria-describedby="city-help"
           />
           <p id="city-help" class="mt-2 text-xs text-moon-500">
-            Buscaremos el lugar y su zona horaria histórica.
+            Escribe al menos dos letras y elige una ciudad de la lista.
           </p>
           <p v-if="searching" class="mt-3 text-sm text-moon-300" aria-live="polite">Buscando…</p>
           <ul v-else-if="locationResults.length" class="mt-3 space-y-1">
             <li v-for="location in locationResults" :key="location.id">
               <button
                 type="button"
-                class="w-full rounded-xl border border-white/10 px-3 py-2 text-left text-sm transition-colors hover:border-gold-300/50 hover:bg-white/5"
+                class="w-full border-b border-white/15 py-3 text-left text-sm hover:bg-white/5"
                 @click="selectLocation(location)"
               >
                 <span class="text-moon-100">{{ location.city }}</span>
@@ -283,36 +276,37 @@ async function submit() {
               </button>
             </li>
           </ul>
-          <p v-else-if="locationQuery.length >= 2" class="mt-3 text-sm text-moon-500">
+          <p
+            v-else-if="locationQuery.trim().length >= 2 && !serverError"
+            class="mt-3 text-sm text-moon-500"
+          >
             No encontramos esa ciudad. Prueba con otro nombre.
           </p>
         </div>
       </div>
 
-      <div v-else class="space-y-4">
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-          <dl class="grid gap-3 text-sm sm:grid-cols-2">
-            <div>
-              <dt class="text-moon-500">Nombre</dt>
-              <dd class="mt-1">{{ form.name }}</dd>
-            </div>
-            <div>
-              <dt class="text-moon-500">Fecha y hora</dt>
-              <dd class="mt-1">{{ form.date }} · {{ form.time }}</dd>
-            </div>
-            <div class="sm:col-span-2">
-              <dt class="text-moon-500">Lugar</dt>
-              <dd class="mt-1">{{ selectedLabel }}</dd>
-            </div>
-          </dl>
-          <p
-            v-if="form.timeAccuracy === 'approximate'"
-            class="mt-4 text-sm leading-relaxed text-gold-300"
-          >
-            Has indicado una hora aproximada. Calcularemos la carta y marcaremos qué datos pueden
-            variar en un margen de 30 minutos.
-          </p>
-        </div>
+      <div v-else>
+        <dl class="grid gap-3 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="text-moon-500">Nombre</dt>
+            <dd class="mt-1">{{ form.name }}</dd>
+          </div>
+          <div>
+            <dt class="text-moon-500">Fecha y hora</dt>
+            <dd class="mt-1">{{ reviewDate }} · {{ form.time }} h</dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-moon-500">Lugar</dt>
+            <dd class="mt-1">{{ selectedLabel }}</dd>
+          </div>
+        </dl>
+        <p
+          v-if="form.timeAccuracy === 'approximate'"
+          class="mt-4 text-sm leading-relaxed text-gold-300"
+        >
+          Has indicado una hora aproximada. Calcularemos la carta y marcaremos qué datos pueden
+          variar en un margen de 30 minutos.
+        </p>
       </div>
 
       <p
@@ -323,7 +317,7 @@ async function submit() {
         {{ serverError }}
       </p>
 
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+      <div class="actions">
         <button
           v-if="step > 1"
           type="button"
@@ -332,24 +326,13 @@ async function submit() {
         >
           Atrás
         </button>
-        <span v-else />
-        <button
-          v-if="step < 3"
-          type="button"
-          class="rounded-full bg-aurora-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-aurora-300 hover:text-night-950"
-          @click="nextStep"
-        >
-          Continuar
-        </button>
-        <button
-          v-else
-          type="submit"
-          class="rounded-full bg-aurora-500 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-aurora-300 hover:text-night-950 disabled:opacity-60"
-          :disabled="submitting"
-        >
-          {{ submitting ? 'Calculando…' : 'Calcular mi carta' }}
+
+        <button type="submit" class="forward" :disabled="submitting">
+          {{ step < 3 ? 'Continuar' : submitting ? 'Calculando…' : 'Calcular mi carta' }}
+          <UIcon v-if="step < 3" name="i-lucide-arrow-right" />
         </button>
       </div>
     </form>
+    <p class="privacy">Tu carta se guarda solo en este navegador.</p>
   </section>
 </template>

@@ -38,6 +38,7 @@ describe('calculateChart', () => {
       timezone: 'Europe/Madrid',
     })
 
+    expect(chart.summary.authorityLabel).toBe('Autoridad Emocional')
     expect(chart.stability?.timeWindowMinutes).toBe(30)
     expect(Array.isArray(chart.stability?.unstableFields)).toBe(true)
   })

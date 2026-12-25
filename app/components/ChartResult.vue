@@ -52,11 +52,11 @@ async function downloadPdf() {
 
 <template>
   <div>
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="result-heading flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="text-[11px] tracking-[0.24em] text-gold-300 uppercase">Carta de Diseño Humano</p>
+        <p class="text-sm text-moon-300">Carta de Diseño Humano</p>
         <h1 class="mt-2 font-serif text-4xl sm:text-5xl">{{ chart.input.name }}</h1>
-        <p class="mt-2 text-sm text-moon-500">
+        <p class="mt-2 text-sm text-moon-300">
           {{ formatDate(chart.input.date) }} · {{ chart.input.time }} h · {{ chart.input.city }},
           {{ chart.input.country }}
         </p>
@@ -95,130 +95,97 @@ async function downloadPdf() {
       <span v-else>los campos principales se mantienen estables.</span>
     </div>
 
-    <div
-      ref="reportRef"
-      class="mt-8 space-y-8 rounded-[1.8rem] border border-white/10 bg-night-900/60 p-5 sm:p-8"
-    >
-      <section class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div ref="graphRef" class="rounded-3xl bg-night-950 p-2">
+    <div ref="reportRef" class="report mt-8 space-y-12 p-3 sm:p-8">
+      <section class="overview">
+        <div ref="graphRef" class="map-panel">
           <BodyGraph :chart="chart" />
         </div>
-        <div class="space-y-3">
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">Tipo</p>
-            <p class="mt-1 font-serif text-2xl">{{ chart.summary.typeLabel }}</p>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">Estrategia</p>
-            <p class="mt-1 text-lg">{{ chart.summary.strategyLabel }}</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">Autoridad</p>
-              <p class="mt-1 text-sm">{{ chart.summary.authorityLabel }}</p>
+        <div class="summary">
+          <h2 class="sr-only">Resumen de la carta</h2>
+          <dl>
+            <div>
+              <dt>Tipo</dt>
+              <dd>{{ chart.summary.typeLabel }}</dd>
+              <dd class="reading">
+                <strong>{{ typeContent.title }}.</strong> {{ typeContent.body }}
+              </dd>
             </div>
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-              <p class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">Perfil</p>
-              <p class="mt-1 text-sm">{{ chart.summary.profile }}</p>
+            <div>
+              <dt>Estrategia</dt>
+              <dd>{{ chart.summary.strategyLabel }}</dd>
             </div>
-          </div>
-          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
-            <p class="text-[11px] tracking-[0.18em] text-moon-500 uppercase">Definición</p>
-            <p class="mt-1 text-sm">{{ chart.summary.definitionLabel }}</p>
-          </div>
+            <div>
+              <dt>Autoridad</dt>
+              <dd>{{ chart.summary.authorityLabel.replace(/^Autoridad (?:del )?/, '') }}</dd>
+              <dd class="reading">
+                <strong>{{ authorityContent.title }}.</strong> {{ authorityContent.body }}
+              </dd>
+            </div>
+            <div>
+              <dt>Perfil</dt>
+              <dd>{{ chart.summary.profile }}</dd>
+              <dd class="reading">
+                <strong>{{ profileContent.title }}.</strong> {{ profileContent.body }}
+              </dd>
+            </div>
+            <div>
+              <dt>Definición</dt>
+              <dd>
+                {{
+                  chart.summary.definitionLabel.replace(/^Definición (.)/, (_, initial) =>
+                    initial.toUpperCase(),
+                  )
+                }}
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
-
-      <section class="grid gap-4 md:grid-cols-3">
-        <article class="rounded-2xl border border-white/10 p-5">
-          <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Tu tipo</p>
-          <h2 class="mt-2 font-serif text-2xl">{{ typeContent.title }}</h2>
-          <p class="mt-3 text-sm leading-relaxed text-moon-300">{{ typeContent.body }}</p>
-        </article>
-        <article class="rounded-2xl border border-white/10 p-5">
-          <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Tu autoridad</p>
-          <h2 class="mt-2 font-serif text-2xl">{{ authorityContent.title }}</h2>
-          <p class="mt-3 text-sm leading-relaxed text-moon-300">{{ authorityContent.body }}</p>
-        </article>
-        <article class="rounded-2xl border border-white/10 p-5">
-          <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Tu perfil</p>
-          <h2 class="mt-2 font-serif text-2xl">{{ profileContent.title }}</h2>
-          <p class="mt-3 text-sm leading-relaxed text-moon-300">{{ profileContent.body }}</p>
-        </article>
-      </section>
-
       <section>
-        <div class="flex items-end justify-between gap-3">
-          <div>
-            <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Centros</p>
-            <h2 class="mt-1 font-serif text-2xl">Definidos y abiertos</h2>
-          </div>
-          <p class="text-xs text-moon-500">
-            {{ chart.centers.filter((center) => center.defined).length }} definidos
-          </p>
-        </div>
-        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <article
-            v-for="center in chart.centers"
-            :key="center.id"
-            class="rounded-2xl border p-4"
-            :class="
-              center.defined
-                ? 'border-aurora-500/40 bg-aurora-500/10'
-                : 'border-white/10 bg-white/5'
-            "
-          >
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-serif text-xl">{{ center.label }}</h3>
-              <UBadge :color="center.defined ? 'primary' : 'neutral'" variant="outline" size="sm">
-                {{ center.defined ? 'Definido' : 'Abierto' }}
-              </UBadge>
-            </div>
-            <p class="mt-2 text-sm leading-relaxed text-moon-300">
-              {{ centerContent[center.id].body }}
-            </p>
+        <h2>Los nueve centros</h2>
+        <div class="center-list">
+          <article v-for="center in chart.centers" :key="center.id">
+            <h3>
+              {{ center.label }}
+              <span :class="{ 'text-aurora-300': center.defined }">{{
+                center.defined ? 'Definido' : 'Abierto'
+              }}</span>
+            </h3>
+            <p>{{ centerContent[center.id].body }}</p>
           </article>
         </div>
       </section>
-
       <section>
-        <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Canales activos</p>
-        <h2 class="mt-1 font-serif text-2xl">La energía que conecta tus centros</h2>
-        <div v-if="definedChannels.length" class="mt-4 grid gap-3 sm:grid-cols-2">
-          <div
-            v-for="channel in definedChannels"
-            :key="channel.key"
-            class="rounded-2xl border border-gold-300/25 bg-gold-300/5 p-4"
-          >
-            <p class="text-sm text-gold-300">Canal {{ channel.key }}</p>
-            <p class="mt-1 font-serif text-xl">{{ getChannelName(channel.key, channel.name) }}</p>
-            <p class="mt-1 text-xs text-moon-500">
-              {{ centerLabels[channel.centers[0]] }} ↔ {{ centerLabels[channel.centers[1]] }}
-            </p>
+        <h2>Canales activos</h2>
+        <dl v-if="definedChannels.length" class="channel-list">
+          <div v-for="channel in definedChannels" :key="channel.key">
+            <dt>{{ channel.key }}</dt>
+            <dd>{{ getChannelName(channel.key, channel.name) }}</dd>
+            <dd>{{ centerLabels[channel.centers[0]] }} y {{ centerLabels[channel.centers[1]] }}</dd>
           </div>
-        </div>
-        <p v-else class="mt-4 text-sm text-moon-500">
-          No hay canales completos activos en esta carta.
-        </p>
+        </dl>
+        <p v-else>No hay canales completos activos en esta carta.</p>
       </section>
-
       <section>
-        <p class="text-[11px] tracking-[0.18em] text-gold-300 uppercase">Puertas activas</p>
-        <h2 class="mt-1 font-serif text-2xl">Tus activaciones</h2>
-        <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div
-            v-for="gate in chart.gates"
-            :key="gate.gate"
-            class="rounded-xl border border-white/10 p-3 text-sm"
-          >
-            <p class="font-serif text-lg text-gold-300">Puerta {{ gate.gate }}</p>
-            <p class="mt-0.5 text-xs text-moon-500">{{ centerLabels[gate.center] }}</p>
-            <p class="mt-2 text-[11px] text-moon-300">
-              <span v-if="gate.personality.length">P: {{ gate.personality.join(', ') }}</span>
-              <span v-if="gate.design.length"> · D: {{ gate.design.join(', ') }}</span>
-            </p>
-          </div>
-        </div>
+        <h2 id="gates-title">Puertas activas</h2>
+        <table class="gates" aria-labelledby="gates-title">
+          <thead>
+            <tr>
+              <th scope="col">Puerta <span class="sr-only">y centro</span></th>
+              <th scope="col">Personalidad</th>
+              <th scope="col">Diseño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="gate in chart.gates" :key="gate.gate">
+              <th scope="row">
+                <span>{{ gate.gate }}</span> {{ centerLabels[gate.center] }}
+              </th>
+              <td>{{ gate.personality.join(', ') || '—' }}</td>
+              <td>{{ gate.design.join(', ') || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <footer class="border-t border-white/10 pt-4 text-xs leading-relaxed text-moon-500">

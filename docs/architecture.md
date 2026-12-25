@@ -98,3 +98,19 @@ Birth data is personal data. Do not store it in analytics, error payloads, logs,
 - Add Umami and GlitchTip services.
 - Add Cloudflare R2 backup workflow and restore drill.
 - Add Capacitor shell after web MVP.
+
+## Compatibilidad del cálculo y la interfaz
+
+El adaptador usa `free-human-design` 2.0.0 (MIT) porque el registro dejó de servir 1.0.1. Lee `bodygraph` en la respuesta del motor y conserva el formato de las cartas locales. La comparación completa con Jovian sigue pendiente.
+
+El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista. Las seis composiciones comparten los datos y la navegación.
+
+## Cielos estrellados
+
+Vía Láctea usa una imagen generada y detecta puntos de alto contraste para animar el brillo de estrellas existentes. Horizonte muestra un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. Orión dibuja en Canvas una vista fija de 7915 estrellas. La intensidad y el tono se inspiran en la magnitud aparente y el índice de color del catálogo. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
+
+La aplicación carga estos recursos locales solo al seleccionar el diseño correspondiente. El centelleo cambia la opacidad de puntos individuales mediante CSS y se desactiva con la preferencia de movimiento reducido. La capa decorativa queda fuera del gráfico exportado.
+
+### Créditos del catálogo
+
+`app/assets/sky/orion.csv` es una adaptación de [HYG v4.1 de David Nash, Astronexus](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT), bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El catálogo adaptado se distribuye con esa misma licencia. Se seleccionaron estrellas hasta magnitud 8,85 y se proyectaron estereográficamente en un plano de 1600 × 1000 centrado en Alnilam en (480, 746), con rotación de −62° y escala central de 17 píxeles por grado. Las columnas son x, y, magnitud en décimas, índice B−V en décimas y nombre opcional.

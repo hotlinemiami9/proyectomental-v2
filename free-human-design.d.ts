@@ -31,7 +31,7 @@ declare module 'free-human-design' {
       birth_utc: string
       location: { lat: number; lng: number; city?: string; country?: string } | null
     }
-    humanDesign: {
+    bodygraph: {
       type: string
       authority: string
       profile: string
