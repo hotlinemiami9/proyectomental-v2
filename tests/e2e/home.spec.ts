@@ -82,7 +82,7 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   )
   await expect(page.getByRole('button', { name: 'Orión', exact: true })).toHaveCount(0)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Sol']) {
+  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Horizonte panel', 'Sol']) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -91,6 +91,39 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   }
   await page.reload()
   await expect(page.getByRole('button', { name: 'Sol', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
+
+test('compares Horizonte forms and heading fonts with collapsible navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
+  await page.getByLabel('Nombre').fill('Ejemplo')
+  const heading = page.getByRole('heading', { name: 'Datos de nacimiento' })
+  const font = page.getByLabel('Tipografía')
+  await expect(heading).toHaveCSS('font-family', /Manrope/)
+  await font.selectOption('georgia')
+  await expect(heading).toHaveCSS('font-family', /Georgia/)
+  await expect(page.locator('#birth')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await page.getByRole('button', { name: 'Horizonte panel', exact: true }).click()
+  await expect(heading).toHaveCSS('font-family', /Georgia/)
+  await expect(page.locator('#birth')).toHaveCSS('backdrop-filter', 'blur(28px)')
+  await font.selectOption('fraunces')
+  await expect(heading).toHaveCSS('font-family', /Fraunces/)
+  const expandedHeight = (await page.locator('.mast').boundingBox())!.height
+  await page.getByRole('button', { name: 'Reducir navegación' }).click()
+  await expect(font).toBeHidden()
+  expect((await page.locator('.mast').boundingBox())!.height).toBeLessThan(expandedHeight)
+  await expect(page.getByRole('link', { name: 'Mis cartas' })).toBeVisible()
+  await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
+  await page.getByRole('button', { name: 'Ampliar navegación' }).click()
+  await expect(font).toHaveValue('fraunces')
+  await page.reload()
+  await expect(font).toHaveValue('fraunces')
+  await expect(page.getByRole('button', { name: 'Horizonte panel', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
   )

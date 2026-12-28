@@ -103,7 +103,7 @@ Birth data is personal data. Do not store it in analytics, error payloads, logs,
 
 El adaptador usa `free-human-design` 2.0.0 (MIT) porque el registro dejó de servir 1.0.1. Lee `bodygraph` en la respuesta del motor y conserva el formato de las cartas locales. La comparación completa con Jovian sigue pendiente.
 
-El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista. Las cinco composiciones comparten los datos y la navegación.
+El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista. Las seis composiciones comparten los datos y la navegación.
 
 ## Cielos estrellados
 
