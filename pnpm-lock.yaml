@@ -169,28 +169,19 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/atkinson-hyperlegible-next':
-        specifier: 6.0.0
-        version: 6.0.0
+      '@fontsource-variable/alegreya':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource-variable/crimson-pro':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource-variable/dm-sans':
-        specifier: 6.0.0
-        version: 6.0.0
-      '@fontsource-variable/figtree':
-        specifier: 6.0.0
-        version: 6.0.0
+      '@fontsource-variable/eb-garamond':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource-variable/fraunces':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource-variable/geist':
-        specifier: 6.0.1
-        version: 6.0.1
-      '@fontsource-variable/inter':
-        specifier: 6.0.1
-        version: 6.0.1
-      '@fontsource-variable/lexend':
         specifier: 6.0.1
         version: 6.0.1
       '@fontsource-variable/literata':
@@ -202,10 +193,13 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/merriweather':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource-variable/newsreader':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource-variable/public-sans':
+      '@fontsource-variable/petrona':
         specifier: 6.0.1
         version: 6.0.1
       '@fontsource-variable/source-serif-4':
@@ -1164,29 +1158,20 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0':
-    resolution: {integrity: sha512-M9xWukv2Kd9AdsxTAsU7DlKJxhOz2qFlGgrinkBxEWAD/IO0YUWUo3rHmQfWO+YWwPiNgd3YN9NsVs6/+NvN4w==}
+  '@fontsource-variable/alegreya@6.0.1':
+    resolution: {integrity: sha512-aHOWWDm+XPo3lNZ1bRtYZ9EPyC/cw54ClB2psKkpV3LB10XVw4OlS4IiofSxXz2ptHSBdf7IU3CGGSG1IMXUfA==}
 
   '@fontsource-variable/crimson-pro@6.0.1':
     resolution: {integrity: sha512-WXkMASHQCEgjIRuGkeRFdYCQ9Sq0JY18KFgbaXRZYX6wqXkaeqdtWTMcOrvXDCgBDqVsI1SNqA5IGrnBOqwU2w==}
 
-  '@fontsource-variable/dm-sans@6.0.0':
-    resolution: {integrity: sha512-4sap7Cq1XKLu7z6Gf2C8+S6uuaUt8m9OJ2uC64agNtA6TVzDkqziPjj2I4A703RBj2Rj/7H7n45ToDKcV5EbFA==}
-
-  '@fontsource-variable/figtree@6.0.0':
-    resolution: {integrity: sha512-fJjZUuNjKa3b/zyJzZC6+47M28sVtfJbaQjHziDSazPwhd+YpV9M967ygkPwVSvm6KHoZWBLG1aOruprrYh2Iw==}
+  '@fontsource-variable/eb-garamond@6.0.1':
+    resolution: {integrity: sha512-jmKEWk932tM52jyWAQGac0qsMrv6vAqNKAbPYi9N3gTGbd7u63MzBMzx6xrwiL9z6SFrjML23rdnxY0rbHggxA==}
 
   '@fontsource-variable/fraunces@5.3.0':
     resolution: {integrity: sha512-9BYGySn4AHEJdgp9Z28tQ3X+laJMEOITXkQarZXeloWQZDq5oOvXJ3kDA8c7MGIfpogIaZfjrQBqmda8POOCKA==}
 
   '@fontsource-variable/geist@6.0.1':
     resolution: {integrity: sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==}
-
-  '@fontsource-variable/inter@6.0.1':
-    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
-
-  '@fontsource-variable/lexend@6.0.1':
-    resolution: {integrity: sha512-ecYoYmq82SLi5vnUzQ0eg9PIbFFRzepO1n6EAzxnbwlstDZbs6mIwbrMWyCnZXGA92e23dNuBoI68g6WfXEQOQ==}
 
   '@fontsource-variable/literata@6.0.1':
     resolution: {integrity: sha512-o0hn2H+rGdjZA6ynW99fGfvxlP3BxlXoQUy0xIVgCkSHPNSuU/jN+h67er5eYgQTI9Vxc6mB6UCvKt4C4/8+fA==}
@@ -1197,11 +1182,14 @@ packages:
   '@fontsource-variable/manrope@5.3.0':
     resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
 
+  '@fontsource-variable/merriweather@6.0.1':
+    resolution: {integrity: sha512-h74z5KWYdnS9zVdXrl8gQFkDejjsyhCYyIc4wXn1RjeaEGpcvPiDjvCMvRwImFacWXwgdC6mzySa1yjmEiVDKA==}
+
   '@fontsource-variable/newsreader@6.0.1':
     resolution: {integrity: sha512-CZwXjo1JrctZ0qmO3KMOqolIWubY6ri8Y4YSp/HFoPPLiZYFObYEe8QOVNtTlTndvYY0dRpPmXP+aaw/nvTs4Q==}
 
-  '@fontsource-variable/public-sans@6.0.1':
-    resolution: {integrity: sha512-6A2JiIdb8PaBqPjeM024fi8WpLzuFtsXfydsGz3uUqZe59GdS+i1AWE3pBrCPwB7v6IvvY8d7vaAA35u47VvcQ==}
+  '@fontsource-variable/petrona@6.0.1':
+    resolution: {integrity: sha512-ivX9xzeCe+lZcdOzgtMlWEhxNHBhd8beDD4Tg2B56tYSH4GHKVdRdYygqR428PNY2xXAhVcXU67ph/SuNc4cAw==}
 
   '@fontsource-variable/source-serif-4@6.0.1':
     resolution: {integrity: sha512-+LXvXcLgNWzHAucVg1A5Xf8v0Spq46JuVbHgyUxX6nisf1rdz2oFjdLKznTJWewmmV8D8qF6Hf+mAJVNA7b4eQ==}
@@ -7973,21 +7961,15 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.44(typescript@6.0.3)
 
-  '@fontsource-variable/atkinson-hyperlegible-next@6.0.0': {}
+  '@fontsource-variable/alegreya@6.0.1': {}
 
   '@fontsource-variable/crimson-pro@6.0.1': {}
 
-  '@fontsource-variable/dm-sans@6.0.0': {}
-
-  '@fontsource-variable/figtree@6.0.0': {}
+  '@fontsource-variable/eb-garamond@6.0.1': {}
 
   '@fontsource-variable/fraunces@5.3.0': {}
 
   '@fontsource-variable/geist@6.0.1': {}
-
-  '@fontsource-variable/inter@6.0.1': {}
-
-  '@fontsource-variable/lexend@6.0.1': {}
 
   '@fontsource-variable/literata@6.0.1': {}
 
@@ -7995,9 +7977,11 @@ snapshots:
 
   '@fontsource-variable/manrope@5.3.0': {}
 
+  '@fontsource-variable/merriweather@6.0.1': {}
+
   '@fontsource-variable/newsreader@6.0.1': {}
 
-  '@fontsource-variable/public-sans@6.0.1': {}
+  '@fontsource-variable/petrona@6.0.1': {}
 
   '@fontsource-variable/source-serif-4@6.0.1': {}
 

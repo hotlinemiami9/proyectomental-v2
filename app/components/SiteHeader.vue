@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
-import { horizonBodyFonts, horizonHeadingFonts } from '~/utils/horizon-fonts'
+import { horizonHeadingFonts } from '~/utils/horizon-fonts'
 defineProps<{ showTypography: boolean }>()
 
 const store = useChartsStore()
 onMounted(() => store.hydrate())
 const design = useState<string>('design')
 const typography = useState<string>('horizonTypography')
-const bodyTypography = useState<string>('horizonBodyTypography')
 const compact = ref(false)
 const variants = [
   ['luna', 'Luna'],
@@ -36,23 +35,13 @@ const variants = [
           {{ label }}
         </button>
       </div>
-      <div v-if="showTypography" class="typography-picker" role="group" aria-label="Tipografía">
-        <div>
-          <label for="heading-typography">Títulos</label>
-          <select id="heading-typography" v-model="typography">
-            <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
-              {{ font.label }}
-            </option>
-          </select>
-        </div>
-        <div>
-          <label for="body-typography">Texto</label>
-          <select id="body-typography" v-model="bodyTypography">
-            <option v-for="font in horizonBodyFonts" :key="font.id" :value="font.id">
-              {{ font.label }}
-            </option>
-          </select>
-        </div>
+      <div v-if="showTypography" class="typography-picker">
+        <label for="heading-typography">Títulos</label>
+        <select id="heading-typography" v-model="typography">
+          <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
+            {{ font.label }}
+          </option>
+        </select>
       </div>
     </div>
     <nav class="mast-actions" aria-label="Navegación principal">

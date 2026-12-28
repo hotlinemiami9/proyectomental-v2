@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { getHorizonFont, horizonBodyFonts, horizonHeadingFonts } from '~/utils/horizon-fonts'
+import { getHorizonFont, horizonHeadingFonts } from '~/utils/horizon-fonts'
 
 const design = useState('design', () => 'luna')
 const typography = useState<string>('horizonTypography', () => horizonHeadingFonts[0].id)
-const bodyTypography = useState<string>('horizonBodyTypography', () => horizonBodyFonts[0].id)
 const isHorizon = computed(() => design.value === 'horizon' || design.value === 'horizon-panel')
 const starScene = computed(() => (isHorizon.value ? 'horizon' : design.value))
 const fontStyles = computed(() => {
@@ -12,7 +11,6 @@ const fontStyles = computed(() => {
   return {
     '--horizon-heading': heading.family,
     '--horizon-heading-weight': heading.headingWeight,
-    '--horizon-body': getHorizonFont(horizonBodyFonts, bodyTypography.value).family,
   }
 })
 
@@ -24,26 +22,18 @@ onMounted(() => {
       horizonHeadingFonts,
       localStorage.getItem('pm.horizonTypography'),
     ).id
-    bodyTypography.value = getHorizonFont(
-      horizonBodyFonts,
-      localStorage.getItem('pm.horizonBodyTypography'),
-    ).id
   } catch {
     /* Storage is optional. */
   }
 })
-watch(
-  [design, typography, bodyTypography],
-  ([designValue, typographyValue, bodyTypographyValue]) => {
-    try {
-      localStorage.setItem('pm.design', designValue)
-      localStorage.setItem('pm.horizonTypography', typographyValue)
-      localStorage.setItem('pm.horizonBodyTypography', bodyTypographyValue)
-    } catch {
-      /* Keep the in-memory selection. */
-    }
-  },
-)
+watch([design, typography], ([designValue, typographyValue]) => {
+  try {
+    localStorage.setItem('pm.design', designValue)
+    localStorage.setItem('pm.horizonTypography', typographyValue)
+  } catch {
+    /* Keep the in-memory selection. */
+  }
+})
 </script>
 <template>
   <UApp>

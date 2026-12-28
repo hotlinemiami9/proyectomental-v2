@@ -25,21 +25,30 @@ export const horizonHeadingFonts = [
     family: "'Crimson Pro Variable', Georgia, serif",
     headingWeight: 500,
   },
-] as const
-
-export const horizonBodyFonts = [
   {
-    id: 'atkinson',
-    label: 'Atkinson',
-    family: "'Atkinson Hyperlegible Next Variable', sans-serif",
+    id: 'merriweather',
+    label: 'Merriweather',
+    family: "'Merriweather Variable', Georgia, serif",
+    headingWeight: 480,
   },
-  { id: 'system', label: 'Sistema', family: 'system-ui, sans-serif' },
-  { id: 'geist', label: 'Geist', family: "'Geist Variable', sans-serif" },
-  { id: 'inter', label: 'Inter', family: "'Inter Variable', sans-serif" },
-  { id: 'dm-sans', label: 'DM Sans', family: "'DM Sans Variable', sans-serif" },
-  { id: 'figtree', label: 'Figtree', family: "'Figtree Variable', sans-serif" },
-  { id: 'public-sans', label: 'Public Sans', family: "'Public Sans Variable', sans-serif" },
-  { id: 'lexend', label: 'Lexend', family: "'Lexend Variable', sans-serif" },
+  {
+    id: 'alegreya',
+    label: 'Alegreya',
+    family: "'Alegreya Variable', Georgia, serif",
+    headingWeight: 520,
+  },
+  {
+    id: 'eb-garamond',
+    label: 'EB Garamond',
+    family: "'EB Garamond Variable', Georgia, serif",
+    headingWeight: 540,
+  },
+  {
+    id: 'petrona',
+    label: 'Petrona',
+    family: "'Petrona Variable', Georgia, serif",
+    headingWeight: 520,
+  },
 ] as const
 
 export function getHorizonFont<T extends readonly [{ id: string }, ...{ id: string }[]]>(

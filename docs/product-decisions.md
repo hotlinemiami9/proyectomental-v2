@@ -32,7 +32,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Exact or approximate birth time; approximate results show uncertainty and stable/unstable fields.
 - City search with autocomplete and confirmation; country and region included.
 - Historical timezone resolved automatically without an extra confirmation screen.
-- Three-step form with a final review.
+- Un formulario con los datos de nacimiento y una sola acción para calcular la carta.
 - Name is required; aliases are not used.
 - Results start with the chart and summary, then interpretations.
 - BodyGraph keeps the recognizable geometry with a new visual identity and a textual equivalent.
@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte panel comparten el formulario y la carta. La versión se guarda en `pm.design` y las tipografías de Horizonte en `pm.horizonTypography` y `pm.horizonBodyTypography`.
+- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte panel comparten el formulario y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -103,8 +103,8 @@ Decisions captured during the initial discovery interview. Change them through a
 
 ## Criterios de interfaz para las seis versiones
 
-- La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar el orden de los pasos.
-- Cada paso presenta un título, el progreso y una acción principal. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
+- La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
+- Todos los campos se muestran en el mismo formulario. La ciudad de nacimiento se selecciona de los resultados de búsqueda. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
 - La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 
@@ -112,4 +112,4 @@ Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.
 
 En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.
 
-Horizonte panel recupera el formulario con recuadro. Las dos versiones comparten una selección de serifas para títulos y otra de fuentes sin serifa para texto. Source Serif 4 y Atkinson Hyperlegible Next son las opciones iniciales. La barra superior mantiene la misma altura en todas las variantes. Los selectores de tipografía aparecen debajo del menú de diseños y se pueden ocultar sin mover la marca ni los enlaces.
+Horizonte panel recupera el formulario con recuadro. Las dos versiones usan Geist para el texto y comparten una selección de serifas para títulos, con Source Serif 4 como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.

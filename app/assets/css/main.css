@@ -1,18 +1,16 @@
 @import '@fontsource-variable/fraunces/standard.css';
 @import '@fontsource-variable/fraunces/standard-italic.css';
 @import '@fontsource-variable/manrope';
-@import '@fontsource-variable/inter';
 @import '@fontsource-variable/source-serif-4';
-@import '@fontsource-variable/dm-sans';
 @import '@fontsource-variable/geist';
-@import '@fontsource-variable/atkinson-hyperlegible-next';
 @import '@fontsource-variable/literata';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/lora';
 @import '@fontsource-variable/crimson-pro';
-@import '@fontsource-variable/figtree';
-@import '@fontsource-variable/public-sans';
-@import '@fontsource-variable/lexend';
+@import '@fontsource-variable/merriweather';
+@import '@fontsource-variable/alegreya';
+@import '@fontsource-variable/eb-garamond';
+@import '@fontsource-variable/petrona';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -128,7 +126,6 @@ summary {
 .brand,
 .switcher,
 .library-link,
-.form-heading,
 .accuracy,
 .accuracy label,
 .actions,
@@ -182,23 +179,12 @@ summary {
   top: calc(50% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: min(100%, 344px);
-  font-size: 12px;
-  color: var(--color-moon-100);
-}
-.typography-picker > div {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-@media (max-width: 420px) {
-  .typography-picker > div {
-    display: grid;
-    gap: 2px;
-  }
+  gap: 8px;
+  width: max-content;
+  font-size: 12px;
+  color: var(--color-moon-100);
 }
 .typography-picker select {
   flex: 1;
@@ -310,33 +296,16 @@ summary {
   border-radius: var(--radius);
 }
 .form-heading {
-  justify-content: space-between;
-  gap: 12px;
+  margin-bottom: 18px;
 }
 .birth h2,
 .guide h2 {
   font: 420 clamp(27px, 2.15vw, 33px)/1.18 var(--font-serif);
   letter-spacing: -0.035em;
 }
-.progress-label {
-  white-space: nowrap;
-  font-size: 13px;
-  color: var(--color-moon-300);
-  font-variant-numeric: tabular-nums;
-}
-.progress-rule {
-  height: 1px;
-  background: var(--line);
-  margin: 14px 0 20px;
-}
-.progress-rule span {
-  display: block;
-  background: var(--color-aurora-300);
-  height: 100%;
-  transition: width 0.28s;
-}
 .personal-fields {
   display: grid;
+  min-width: 0;
   gap: 14px;
 }
 .field-title {
@@ -594,9 +563,6 @@ summary {
   }
   .accuracy {
     gap: 18px;
-  }
-  .progress-rule {
-    margin: 14px 0 20px;
   }
   .personal-fields {
     gap: 18px;
@@ -1121,7 +1087,7 @@ summary {
 
 /* The reading font stays independent from the display font in both layouts. */
 [data-typography] main {
-  font-family: var(--horizon-body);
+  font-family: 'Geist Variable', var(--font-sans);
 }
 [data-typography] :is(.intro h1, .intro em, .birth h2, .guide h2) {
   font-family: var(--horizon-heading);
@@ -1144,10 +1110,6 @@ summary {
   border: 1px solid color-mix(in srgb, var(--color-moon-300) 34%, transparent);
   border-radius: 6px;
   padding-inline: 10px;
-}
-[data-design='horizon-panel'] .progress-rule {
-  height: 2px;
-  margin-bottom: 27px;
 }
 [data-design='horizon-panel'] .personal-fields {
   gap: 20px;
@@ -1223,9 +1185,6 @@ summary {
     top: 58px;
   }
   [data-typography] .hero {
-    padding-top: 60px;
-  }
-  [data-typography] :is(.collection, .result-heading) {
-    margin-top: 60px;
+    padding-top: 42px;
   }
 }
