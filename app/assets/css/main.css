@@ -167,12 +167,17 @@ summary {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  justify-items: center;
-  gap: 6px;
+  width: max-content;
+  transform: translateX(-50%);
+}
+.design-controls .switcher {
+  transform: translateY(-50%);
 }
 .typography-picker {
+  position: absolute;
+  top: calc(50% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -218,7 +223,6 @@ summary {
 .switcher button[aria-pressed='true'] {
   color: var(--color-aurora-300);
   background: color-mix(in srgb, var(--color-aurora-300) 13%, transparent);
-  font-weight: 650;
 }
 .switcher button:hover {
   background: #ffffff12;
@@ -1154,15 +1158,9 @@ summary {
 [data-design='horizon-panel'] .privacy {
   text-align: center;
 }
-.universe[data-typography] {
-  --head: 112px;
-}
 @media (max-width: 1150px) {
   .universe {
     --head: 112px;
-  }
-  .universe[data-typography] {
-    --head: 142px;
   }
   .mast {
     align-items: flex-start;
@@ -1173,15 +1171,17 @@ summary {
   }
   .design-controls {
     top: 62px;
-    transform: translateX(-50%);
+  }
+  .design-controls .switcher {
+    transform: none;
+  }
+  .typography-picker {
+    top: calc(100% + 6px);
   }
 }
 @media (max-width: 540px) {
   .universe {
     --head: 147px;
-  }
-  .universe[data-typography] {
-    --head: 178px;
   }
   .design-controls {
     width: min(100%, 375px);
@@ -1215,7 +1215,13 @@ summary {
   }
 }
 @media (max-width: 420px) {
-  .universe[data-typography] {
-    --head: 191px;
+  .design-controls {
+    top: 58px;
+  }
+  [data-typography] .hero {
+    padding-top: 60px;
+  }
+  [data-typography] :is(.collection, .result-heading) {
+    margin-top: 60px;
   }
 }

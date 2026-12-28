@@ -151,6 +151,35 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   )
 })
 
+test('keeps the same header height when Horizonte shows font controls', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const headerBounds = () =>
+    Promise.all(
+      ['.mast', '.brand', '.library-link', '.mast-actions button', '.switcher'].map((selector) =>
+        page.locator(selector).boundingBox(),
+      ),
+    )
+  for (const width of [320, 420, 820, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.getByRole('button', { name: 'Luna', exact: true }).click()
+    const baseline = await headerBounds()
+    await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
+    await expect(page.getByLabel('Títulos', { exact: true })).toBeVisible()
+    expect(await headerBounds()).toEqual(baseline)
+    const picker = (await page.locator('.typography-picker').boundingBox())!
+    const title = (await page.locator('.intro h1').boundingBox())!
+    expect(picker.y + picker.height).toBeLessThan(title.y)
+  }
+  await page.setViewportSize({ width: 320, height: 900 })
+  await page.getByRole('link', { name: 'Mis cartas' }).click()
+  const libraryTitle = page.getByRole('heading', { name: 'Mis cartas', exact: true })
+  await expect(libraryTitle).toBeVisible()
+  const picker = (await page.locator('.typography-picker').boundingBox())!
+  expect(picker.y + picker.height).toBeLessThan((await libraryTitle.boundingBox())!.y)
+})
+
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
