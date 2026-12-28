@@ -187,10 +187,12 @@ summary {
   min-height: 100svh;
 }
 .hero {
+  --hero-padding: clamp(24px, 4svh, 48px);
+  --birth-padding: clamp(20px, 2.4vw, 34px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(404px, 41%);
   gap: 5%;
-  padding-block: clamp(24px, 4svh, 48px);
+  padding-block: var(--hero-padding);
   align-items: center;
 }
 .intro h1 {
@@ -219,7 +221,7 @@ summary {
   border-radius: var(--radius);
 }
 .birth {
-  padding: clamp(20px, 2.4vw, 34px);
+  padding: var(--birth-padding);
   min-width: 0;
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
   border: 1px solid var(--line);
@@ -848,6 +850,34 @@ summary {
 }
 [data-design='horizon-previous'] .field {
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
+}
+@media (min-width: 961px) {
+  [data-design='horizon-panel'] .hero {
+    align-items: start;
+  }
+  [data-design='horizon-panel'] .intro {
+    padding-block-start: var(--birth-padding);
+  }
+  [data-design='horizon-previous'] .hero {
+    padding-block-end: calc(var(--hero-padding) + clamp(0px, (100svh - 640px) * 0.32, 112px));
+  }
+  [data-design='horizon-galaxy'] .hero {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 4svh, 42px);
+  }
+  [data-design='horizon-galaxy'] .intro {
+    text-align: center;
+  }
+  [data-design='horizon-galaxy'] .intro h1 {
+    font-size: clamp(42px, min(5vw, 9svh), 70px);
+    margin-bottom: 16px;
+  }
+  [data-design='horizon-galaxy'] :is(.intro .lead, .birth) {
+    width: min(100%, 520px);
+    max-width: 520px;
+    margin-inline: auto;
+  }
 }
 @media (max-width: 960px) {
   .star-sky {

@@ -182,7 +182,7 @@ test('keeps the same header height when switching forms', async ({ page }) => {
 test('centres the landing content and allows it to grow on short screens', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
-  await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
+  await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
   await page.evaluate(() => document.fonts.ready)
 
   const bounds = async () => ({
@@ -206,6 +206,28 @@ test('centres the landing content and allows it to grow on short screens', async
     expect(Math.abs(formCentre - availableCentre)).toBeLessThan(1)
     expect(form.y + form.height).toBeLessThan(explore.y)
   }
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const baseline = (await bounds()).form
+  await page.getByRole('button', { name: 'Horizonte archivo', exact: true }).click()
+  const archiveTitle = (await page.locator('.intro h1').boundingBox())!
+  const formHeading = (await page
+    .getByRole('heading', { name: 'Datos de nacimiento' })
+    .boundingBox())!
+  expect(Math.abs(archiveTitle.y - formHeading.y)).toBeLessThan(1)
+
+  await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
+  const earlier = await bounds()
+  expect(earlier.form.y).toBeLessThan(baseline.y - 20)
+  expect(
+    Math.abs(earlier.form.y + earlier.form.height / 2 - earlier.intro.y - earlier.intro.height / 2),
+  ).toBeLessThan(1)
+
+  await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
+  const stacked = await bounds()
+  expect(stacked.intro.y + stacked.intro.height).toBeLessThan(stacked.form.y)
+  expect(Math.abs(stacked.form.x + stacked.form.width / 2 - 720)).toBeLessThan(1)
+  expect(stacked.form.y + stacked.form.height).toBeLessThan(stacked.explore.y)
 
   for (const [width, height] of [
     [390, 1050],
@@ -312,7 +334,7 @@ test('compares the four forms without losing birth data', async ({ page }) => {
   await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
   await expect(name).toHaveCSS('border-radius', '0px')
   await expect(name).toHaveCSS('background-color', /\/ 0\.64\)/)
-  expect(await page.locator('#birth').boundingBox()).toEqual(formBounds)
+  expect((await page.locator('#birth').boundingBox())?.width).toBe(formBounds?.width)
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
   await expect(page.locator('#birth')).toHaveCSS('background-color', /\/ 0\.38\)/)
   await expect(page.locator('#birth')).toHaveCSS('border-radius', '18px')
