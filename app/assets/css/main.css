@@ -1024,12 +1024,12 @@ summary {
   }
 }
 
-[data-design='horizon'] .birth {
+[data-star-scene='horizon'] .birth {
   background: transparent;
   border: 0;
   text-shadow: 0 1px 3px var(--color-night-950);
 }
-[data-design='horizon'] .forward {
+[data-star-scene='horizon'] .forward {
   text-shadow: none;
 }
 [data-design='horizon'] .field {
@@ -1040,6 +1040,9 @@ summary {
 }
 [data-design='horizon'] .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
+}
+[data-design='horizon-panel'] .field {
+  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
 }
 [data-design='sol'] .birth {
   background: color-mix(in srgb, var(--color-night-950) 58%, transparent);
@@ -1074,79 +1077,6 @@ summary {
   [data-typography='libre-caslon-text'] .intro h1 {
     font-size: clamp(48px, min(5.4vw, 9svh), 76px);
   }
-}
-.birth[data-form-version] {
-  background: color-mix(in srgb, var(--color-night-900) 92%, transparent);
-  padding: clamp(24px, 2.7vw, 40px);
-}
-:where([data-form-version]) .field {
-  margin-top: 8px;
-  height: 48px;
-  border: 1px solid color-mix(in srgb, var(--color-moon-300) 34%, transparent);
-  border-radius: 6px;
-  padding-inline: 10px;
-}
-[data-form-version] .personal-fields {
-  gap: 20px;
-}
-[data-form-version] .actions {
-  margin-top: 24px;
-}
-[data-form-version] .forward {
-  flex: 1;
-  min-height: 49px;
-}
-.birth:is([data-form-version='steps'], [data-form-version='panel']) {
-  background: var(--glass);
-  backdrop-filter: blur(28px);
-  border-radius: var(--radius);
-}
-.archive-version,
-.archive-progress {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 16px;
-  color: var(--color-moon-300);
-  font-size: 13px;
-}
-.archive-version select {
-  min-width: 0;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--color-night-900);
-}
-.archive-progress {
-  justify-items: end;
-}
-.archive-progress progress {
-  appearance: none;
-  width: 100%;
-  height: 3px;
-  border: 0;
-  background: var(--line);
-}
-.archive-progress progress::-webkit-progress-bar {
-  background: var(--line);
-}
-.archive-progress progress::-webkit-progress-value {
-  background: var(--color-aurora-300);
-}
-.archive-progress progress::-moz-progress-bar {
-  background: var(--color-aurora-300);
-}
-.archive-review {
-  display: grid;
-  gap: 12px;
-}
-.archive-review dt,
-.archive-back {
-  color: var(--color-moon-300);
-  font-size: 13px;
-}
-.archive-back {
-  min-height: 44px;
-  padding-inline: 8px;
 }
 @media (max-width: 1150px) {
   .universe {

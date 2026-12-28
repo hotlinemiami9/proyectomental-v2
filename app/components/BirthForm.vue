@@ -14,12 +14,6 @@ interface LocationResult {
 }
 
 const store = useChartsStore()
-const design = useState<string>('design')
-const isArchive = computed(() => design.value === 'horizon-panel')
-const archiveVersion = ref<'steps' | 'panel' | 'minimal'>('minimal')
-const hasSteps = computed(() => isArchive.value && archiveVersion.value === 'steps')
-const step = ref(1)
-const stepTitles = ['Datos de nacimiento', 'Lugar de nacimiento', 'Revisa tus datos'] as const
 const hydrated = ref(false)
 const locationQuery = ref('')
 const locationResults = ref<LocationResult[]>([])
@@ -39,10 +33,6 @@ const errors = reactive<Record<string, string>>({})
 const formElement = useTemplateRef('formElement')
 const cityInput = useTemplateRef('cityInput')
 const changeCityButton = useTemplateRef('changeCityButton')
-const heading = useTemplateRef('heading')
-watch([isArchive, archiveVersion], () => {
-  step.value = 1
-})
 
 onMounted(() => {
   hydrated.value = true
@@ -85,19 +75,9 @@ function validateCity() {
   return !errors.city
 }
 
-async function showStep(value: number) {
-  step.value = value
-  await nextTick()
-  heading.value?.focus()
-}
-
 async function focusFirstError() {
   await nextTick()
-  const invalidFields = formElement.value?.querySelectorAll<HTMLElement>('[aria-invalid="true"]')
-  if (!invalidFields) return
-  Array.from(invalidFields)
-    .find((field) => field.getClientRects().length)
-    ?.focus()
+  formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
 }
 
 watch(locationQuery, (query, _, onCleanup) => {
@@ -150,16 +130,9 @@ async function submit() {
   const location = selectedLocation.value
   const date = parseBirthDate(form.date)
   const time = parseBirthTime(form.time)
-  if (hasSteps.value && step.value < 3) {
-    const valid = step.value === 1 ? validateDetails(date, time) : validateCity()
-    if (valid) await showStep(step.value + 1)
-    else await focusFirstError()
-    return
-  }
   const detailsValid = validateDetails(date, time)
   const cityValid = validateCity()
   if (!detailsValid || !cityValid || !location || !date || !time) {
-    if (hasSteps.value) await showStep(detailsValid ? 2 : 1)
     await focusFirstError()
     return
   }
@@ -195,30 +168,11 @@ async function submit() {
 </script>
 
 <template>
-  <section
-    id="birth"
-    class="birth"
-    :data-hydrated="hydrated"
-    :data-form-version="isArchive ? archiveVersion : undefined"
-  >
-    <div v-if="isArchive" class="archive-version">
-      <label for="archive-version">Versión del formulario</label>
-      <select id="archive-version" v-model="archiveVersion" :disabled="submitting">
-        <option value="steps">Original · Tres pasos</option>
-        <option value="panel">Un paso · Panel anterior</option>
-        <option value="minimal">Un paso · Panel simplificado</option>
-      </select>
-    </div>
-    <h2 id="birth-heading" ref="heading" class="form-heading" tabindex="-1">
-      {{ hasSteps ? stepTitles[step - 1] : 'Datos de nacimiento' }}
-    </h2>
-    <div v-if="hasSteps" class="archive-progress">
-      <span>Paso {{ step }} de 3</span>
-      <progress :value="step" max="3" aria-label="Progreso del formulario" />
-    </div>
+  <section id="birth" class="birth" :data-hydrated="hydrated">
+    <h2 id="birth-heading" class="form-heading">Datos de nacimiento</h2>
     <form ref="formElement" aria-labelledby="birth-heading" novalidate @submit.prevent="submit">
       <fieldset class="personal-fields" :disabled="submitting">
-        <div v-show="!hasSteps || step === 1">
+        <div>
           <label for="birth-name" class="field-title">Nombre</label>
           <input
             id="birth-name"
@@ -237,7 +191,7 @@ async function submit() {
           </p>
         </div>
 
-        <div v-show="!hasSteps || step === 1" class="dates grid grid-cols-2 gap-4">
+        <div class="dates grid grid-cols-2 gap-4">
           <div>
             <label for="birth-date" class="field-title">Fecha</label>
             <input
@@ -279,7 +233,7 @@ async function submit() {
           </div>
         </div>
 
-        <div v-show="!hasSteps || step === 2">
+        <div>
           <div v-if="selectedLocation">
             <p class="field-title">Lugar seleccionado</p>
             <p class="mt-2 text-lg">{{ selectedLabel }}</p>
@@ -336,20 +290,6 @@ async function submit() {
             </p>
           </div>
         </div>
-        <dl v-if="hasSteps && step === 3" class="archive-review">
-          <div>
-            <dt>Nombre</dt>
-            <dd>{{ form.name }}</dd>
-          </div>
-          <div>
-            <dt>Fecha y hora</dt>
-            <dd>{{ form.date }} · {{ form.time }}</dd>
-          </div>
-          <div>
-            <dt>Lugar</dt>
-            <dd>{{ selectedLabel }}</dd>
-          </div>
-        </dl>
       </fieldset>
 
       <p
@@ -361,19 +301,8 @@ async function submit() {
       </p>
 
       <div class="actions">
-        <button
-          v-if="hasSteps && step > 1"
-          class="archive-back"
-          type="button"
-          :disabled="submitting"
-          @click="showStep(step - 1)"
-        >
-          Atrás
-        </button>
         <button type="submit" class="forward" :disabled="submitting">
-          {{
-            submitting ? 'Calculando…' : hasSteps && step < 3 ? 'Continuar' : 'Calcular mi carta'
-          }}
+          {{ submitting ? 'Calculando…' : 'Calcular mi carta' }}
         </button>
       </div>
     </form>
