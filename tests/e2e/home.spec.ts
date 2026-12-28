@@ -81,7 +81,7 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   )
   await expect(page.getByRole('button', { name: 'Orión', exact: true })).toHaveCount(0)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Horizonte panel', 'Sol']) {
+  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Horizonte archivo', 'Sol']) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -118,7 +118,7 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   await expect(heading).toHaveCSS('font-family', /Vollkorn/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
   await expect(page.locator('#birth')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-  await page.getByRole('button', { name: 'Horizonte panel', exact: true }).click()
+  await page.getByRole('button', { name: 'Horizonte archivo', exact: true }).click()
   await expect(heading).toHaveCSS('font-family', /Vollkorn/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
   await expect(page.locator('#birth')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
@@ -152,10 +152,9 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   await page.reload()
   await expect(font).toHaveValue('fraunces')
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
-  await expect(page.getByRole('button', { name: 'Horizonte panel', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
+  await expect(
+    page.getByRole('button', { name: 'Horizonte archivo', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('keeps the same header height when Horizonte shows font controls', async ({ page }) => {
@@ -218,17 +217,18 @@ test('animates only the star highlights and respects reduced motion', async ({ p
   await expect(page.locator('.star-sky')).toHaveCount(0)
 })
 
-test('directs keyboard users to errors and explains approximate times', async ({ page }) => {
+test('directs keyboard users to invalid fields and city selection', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   const submit = page.getByRole('button', { name: 'Calcular mi carta' })
+  await expect(page.getByText('La hora es aproximada')).toHaveCount(0)
+  await expect(page.getByText('Tu carta se guarda solo en este navegador.')).toHaveCount(0)
+  await expect(page.getByText('Elige una localidad de los resultados.')).toHaveCount(0)
   await submit.click()
   await expect(page.getByLabel('Nombre')).toBeFocused()
   await expect(page.getByLabel('Nombre')).toHaveAccessibleDescription(
     'Escribe el nombre que aparecerá en la carta.',
   )
-  await page.getByRole('checkbox', { name: 'La hora es aproximada' }).check()
-  await expect(page.getByText(/media hora antes o después/)).toBeVisible()
   await page.getByLabel('Nombre').fill('Ejemplo')
   await page.getByLabel('Fecha').fill('15/05/1990')
   await page.getByLabel('Hora (Formato 24h)', { exact: true }).fill('14:30')
@@ -246,4 +246,37 @@ test('directs keyboard users to errors and explains approximate times', async ({
   await changeCity.click()
   await expect(city).toBeFocused()
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
+})
+
+test('compares archived forms with the same birth data', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
+  await page.getByLabel('Nombre').fill('Ejemplo')
+  await page.getByLabel('Fecha').fill('15/05/1990')
+  await page.getByLabel('Hora (Formato 24h)', { exact: true }).fill('14:30')
+  const version = page.getByLabel('Versión del formulario')
+  await expect(version).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Horizonte archivo', exact: true }).click()
+  await expect(version).toHaveValue('minimal')
+  await version.selectOption('panel')
+  await expect(page.locator('#birth')).toHaveCSS('backdrop-filter', 'blur(28px)')
+  await version.selectOption('steps')
+  const city = page.getByRole('searchbox', { name: 'Ciudad de nacimiento' })
+  await expect(city).toBeHidden()
+  await expect(page.getByText('Paso 1 de 3')).toBeVisible()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await city.fill('Teguise')
+  await page
+    .getByRole('button', { name: /Teguise/ })
+    .first()
+    .click()
+  await page.getByRole('button', { name: 'Continuar' }).click()
+  await expect(page.getByRole('heading', { name: 'Revisa tus datos' })).toBeVisible()
+  await expect(page.getByText('15/05/1990 · 14:30')).toBeVisible()
+  await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
+  await expect(version).toHaveCount(0)
+  await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
+  await expect(page.getByRole('button', { name: 'Cambiar lugar' })).toBeVisible()
 })

@@ -14,7 +14,7 @@ const variants = [
   ['sol', 'Sol'],
   ['galaxy', 'Vía Láctea'],
   ['horizon', 'Horizonte'],
-  ['horizon-panel', 'Horizonte panel'],
+  ['horizon-panel', 'Horizonte archivo'],
 ] as const
 </script>
 <template>
@@ -39,7 +39,7 @@ const variants = [
         <label for="heading-typography">Títulos</label>
         <select id="heading-typography" v-model="typography">
           <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
-            {{ font.label }} · {{ font.description }}
+            {{ font.label }} · {{ font.meaning }}
           </option>
         </select>
       </div>

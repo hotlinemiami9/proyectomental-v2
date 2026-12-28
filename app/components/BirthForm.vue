@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
-import type { ChartData, TimeAccuracy } from '~/types/chart'
+import type { ChartData } from '~/types/chart'
 import { formatBirthDate, parseBirthDate, parseBirthTime } from '~~/shared/utils/birth-formats'
 
 interface LocationResult {
@@ -14,6 +14,12 @@ interface LocationResult {
 }
 
 const store = useChartsStore()
+const design = useState<string>('design')
+const isArchive = computed(() => design.value === 'horizon-panel')
+const archiveVersion = ref<'steps' | 'panel' | 'minimal'>('minimal')
+const hasSteps = computed(() => isArchive.value && archiveVersion.value === 'steps')
+const step = ref(1)
+const stepTitles = ['Datos de nacimiento', 'Lugar de nacimiento', 'Revisa tus datos'] as const
 const hydrated = ref(false)
 const locationQuery = ref('')
 const locationResults = ref<LocationResult[]>([])
@@ -27,19 +33,16 @@ const form = reactive({
   name: '',
   date: '',
   time: '',
-  timeAccuracy: 'exact' as TimeAccuracy,
-})
-const approximate = computed({
-  get: () => form.timeAccuracy === 'approximate',
-  set: (value) => {
-    form.timeAccuracy = value ? 'approximate' : 'exact'
-  },
 })
 
 const errors = reactive<Record<string, string>>({})
 const formElement = useTemplateRef('formElement')
 const cityInput = useTemplateRef('cityInput')
 const changeCityButton = useTemplateRef('changeCityButton')
+const heading = useTemplateRef('heading')
+watch([isArchive, archiveVersion], () => {
+  step.value = 1
+})
 
 onMounted(() => {
   hydrated.value = true
@@ -68,14 +71,33 @@ function normalizeTimeField() {
   if (time) form.time = time
 }
 
-function validateForm(date: string | null, time: string | null) {
+function validateDetails(date: string | null, time: string | null) {
   errors.name = form.name.trim() ? '' : 'Escribe el nombre que aparecerá en la carta.'
   errors.date = date ? '' : 'Indica una fecha válida en formato DD/MM/AAAA.'
   if (date && date > today) errors.date = 'La fecha no puede ser futura.'
   if (date && date < '1900-01-01') errors.date = 'Indica una fecha a partir de 1900.'
   errors.time = time ? '' : 'Indica una hora válida entre 00:00 y 23:59.'
+  return !errors.name && !errors.date && !errors.time
+}
+
+function validateCity() {
   errors.city = selectedLocation.value ? '' : 'Selecciona una ciudad de la lista.'
-  return !errors.name && !errors.date && !errors.time && !errors.city
+  return !errors.city
+}
+
+async function showStep(value: number) {
+  step.value = value
+  await nextTick()
+  heading.value?.focus()
+}
+
+async function focusFirstError() {
+  await nextTick()
+  const invalidFields = formElement.value?.querySelectorAll<HTMLElement>('[aria-invalid="true"]')
+  if (!invalidFields) return
+  Array.from(invalidFields)
+    .find((field) => field.getClientRects().length)
+    ?.focus()
 }
 
 watch(locationQuery, (query, _, onCleanup) => {
@@ -128,9 +150,17 @@ async function submit() {
   const location = selectedLocation.value
   const date = parseBirthDate(form.date)
   const time = parseBirthTime(form.time)
-  if (!validateForm(date, time) || !location || !date || !time) {
-    await nextTick()
-    formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+  if (hasSteps.value && step.value < 3) {
+    const valid = step.value === 1 ? validateDetails(date, time) : validateCity()
+    if (valid) await showStep(step.value + 1)
+    else await focusFirstError()
+    return
+  }
+  const detailsValid = validateDetails(date, time)
+  const cityValid = validateCity()
+  if (!detailsValid || !cityValid || !location || !date || !time) {
+    if (hasSteps.value) await showStep(detailsValid ? 2 : 1)
+    await focusFirstError()
     return
   }
 
@@ -143,7 +173,7 @@ async function submit() {
         name: form.name.trim(),
         date,
         time,
-        timeAccuracy: form.timeAccuracy,
+        timeAccuracy: 'exact',
         city: location.city,
         country: location.country,
         lat: location.lat,
@@ -165,11 +195,30 @@ async function submit() {
 </script>
 
 <template>
-  <section id="birth" class="birth" :data-hydrated="hydrated">
-    <h2 id="birth-heading" class="form-heading">Datos de nacimiento</h2>
+  <section
+    id="birth"
+    class="birth"
+    :data-hydrated="hydrated"
+    :data-form-version="isArchive ? archiveVersion : undefined"
+  >
+    <div v-if="isArchive" class="archive-version">
+      <label for="archive-version">Versión del formulario</label>
+      <select id="archive-version" v-model="archiveVersion" :disabled="submitting">
+        <option value="steps">Original · Tres pasos</option>
+        <option value="panel">Un paso · Panel anterior</option>
+        <option value="minimal">Un paso · Panel simplificado</option>
+      </select>
+    </div>
+    <h2 id="birth-heading" ref="heading" class="form-heading" tabindex="-1">
+      {{ hasSteps ? stepTitles[step - 1] : 'Datos de nacimiento' }}
+    </h2>
+    <div v-if="hasSteps" class="archive-progress">
+      <span>Paso {{ step }} de 3</span>
+      <progress :value="step" max="3" aria-label="Progreso del formulario" />
+    </div>
     <form ref="formElement" aria-labelledby="birth-heading" novalidate @submit.prevent="submit">
       <fieldset class="personal-fields" :disabled="submitting">
-        <div>
+        <div v-show="!hasSteps || step === 1">
           <label for="birth-name" class="field-title">Nombre</label>
           <input
             id="birth-name"
@@ -188,7 +237,7 @@ async function submit() {
           </p>
         </div>
 
-        <div class="dates grid grid-cols-2 gap-4">
+        <div v-show="!hasSteps || step === 1" class="dates grid grid-cols-2 gap-4">
           <div>
             <label for="birth-date" class="field-title">Fecha</label>
             <input
@@ -232,17 +281,7 @@ async function submit() {
           </div>
         </div>
 
-        <div>
-          <label class="accuracy">
-            <input v-model="approximate" type="checkbox" />
-            La hora es aproximada
-          </label>
-          <p v-if="form.timeAccuracy === 'approximate'" class="mt-1 text-sm text-moon-300">
-            Te indicaremos qué cambia si naciste hasta media hora antes o después.
-          </p>
-        </div>
-
-        <div>
+        <div v-show="!hasSteps || step === 2">
           <div v-if="selectedLocation">
             <p class="field-title">Lugar seleccionado</p>
             <p class="mt-2 text-lg">{{ selectedLabel }}</p>
@@ -267,14 +306,11 @@ async function submit() {
               autocomplete="off"
               placeholder="Ciudad o municipio"
               :aria-invalid="Boolean(errors.city)"
-              :aria-describedby="errors.city ? 'error-city' : 'city-help'"
+              :aria-describedby="errors.city ? 'error-city' : undefined"
               required
             />
             <p v-if="errors.city" id="error-city" role="alert" class="mt-1 text-sm text-red-300">
               {{ errors.city }}
-            </p>
-            <p v-else id="city-help" class="mt-2 text-xs text-moon-500">
-              Elige una localidad de los resultados.
             </p>
             <p v-if="searching" class="mt-3 text-sm text-moon-300" aria-live="polite">Buscando…</p>
             <ul v-else-if="locationResults.length" class="mt-3 max-h-48 space-y-1 overflow-y-auto">
@@ -302,6 +338,20 @@ async function submit() {
             </p>
           </div>
         </div>
+        <dl v-if="hasSteps && step === 3" class="archive-review">
+          <div>
+            <dt>Nombre</dt>
+            <dd>{{ form.name }}</dd>
+          </div>
+          <div>
+            <dt>Fecha y hora</dt>
+            <dd>{{ form.date }} · {{ form.time }}</dd>
+          </div>
+          <div>
+            <dt>Lugar</dt>
+            <dd>{{ selectedLabel }}</dd>
+          </div>
+        </dl>
       </fieldset>
 
       <p
@@ -313,11 +363,21 @@ async function submit() {
       </p>
 
       <div class="actions">
+        <button
+          v-if="hasSteps && step > 1"
+          class="archive-back"
+          type="button"
+          :disabled="submitting"
+          @click="showStep(step - 1)"
+        >
+          Atrás
+        </button>
         <button type="submit" class="forward" :disabled="submitting">
-          {{ submitting ? 'Calculando…' : 'Calcular mi carta' }}
+          {{
+            submitting ? 'Calculando…' : hasSteps && step < 3 ? 'Continuar' : 'Calcular mi carta'
+          }}
         </button>
       </div>
     </form>
-    <p class="privacy">Tu carta se guarda solo en este navegador.</p>
   </section>
 </template>

@@ -29,7 +29,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Birth data and results
 
 - Dates from 1900 through today.
-- Exact or approximate birth time; approximate results show uncertainty and stable/unstable fields.
+- El formulario pide la hora exacta. Las cartas guardadas con hora aproximada conservan su indicación de incertidumbre.
 - City search with autocomplete and confirmation; country and region included.
 - Historical timezone resolved automatically without an extra confirmation screen.
 - Un formulario con los datos de nacimiento y una sola acción para calcular la carta.
@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte panel comparten el formulario y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
+- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte archivo comparten el formulario y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -104,7 +104,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Criterios de interfaz para las seis versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
-- Todos los campos se muestran en el mismo formulario. La fecha se muestra como DD/MM/AAAA y la hora en formato de 24 horas. La ciudad de nacimiento se selecciona de los resultados de búsqueda. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
+- Todos los campos se muestran en el mismo formulario. La fecha se muestra como DD/MM/AAAA y la hora en formato de 24 horas. La ciudad de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
 - La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 
@@ -112,4 +112,4 @@ Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.
 
 En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.
 
-Horizonte panel recupera el formulario con recuadro. Las dos versiones usan Geist para el texto y comparten una selección de serifas para títulos, con Source Serif 4 como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.
+Horizonte conserva el formulario integrado. Horizonte archivo reúne las variantes de tres pasos, panel de un paso y panel simplificado. Las variantes históricas comparten los campos y validación actuales. Las dos versiones usan Geist («espíritu» en alemán) para el texto y comparten una selección de serifas para títulos, con Source Serif 4 como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.

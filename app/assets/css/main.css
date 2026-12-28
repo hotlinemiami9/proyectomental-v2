@@ -135,7 +135,6 @@ summary {
 .brand,
 .switcher,
 .library-link,
-.accuracy,
 .actions,
 .forward,
 .explore,
@@ -358,17 +357,6 @@ summary {
 .personal-fields > * {
   min-width: 0;
 }
-.accuracy {
-  gap: 9px;
-  font-size: 14px;
-  min-height: 36px;
-  cursor: pointer;
-}
-.accuracy input {
-  inline-size: 17px;
-  block-size: 17px;
-  accent-color: var(--color-aurora-300);
-}
 .actions {
   gap: 12px;
   margin-top: 16px;
@@ -390,13 +378,6 @@ summary {
 }
 .forward:disabled {
   opacity: 0.6;
-}
-.privacy {
-  margin-top: 12px;
-  text-wrap: pretty;
-  font-size: 13px;
-  color: var(--color-moon-300);
-  line-height: 1.55;
 }
 .explore {
   position: absolute;
@@ -1094,29 +1075,78 @@ summary {
     font-size: clamp(48px, min(5.4vw, 9svh), 76px);
   }
 }
-[data-design='horizon-panel'] .birth {
+.birth[data-form-version] {
   background: color-mix(in srgb, var(--color-night-900) 92%, transparent);
   padding: clamp(24px, 2.7vw, 40px);
 }
-:where([data-design='horizon-panel']) .field {
+:where([data-form-version]) .field {
   margin-top: 8px;
   height: 48px;
   border: 1px solid color-mix(in srgb, var(--color-moon-300) 34%, transparent);
   border-radius: 6px;
   padding-inline: 10px;
 }
-[data-design='horizon-panel'] .personal-fields {
+[data-form-version] .personal-fields {
   gap: 20px;
 }
-[data-design='horizon-panel'] .actions {
+[data-form-version] .actions {
   margin-top: 24px;
 }
-[data-design='horizon-panel'] .forward {
+[data-form-version] .forward {
   flex: 1;
   min-height: 49px;
 }
-[data-design='horizon-panel'] .privacy {
-  text-align: center;
+.birth:is([data-form-version='steps'], [data-form-version='panel']) {
+  background: var(--glass);
+  backdrop-filter: blur(28px);
+  border-radius: var(--radius);
+}
+.archive-version,
+.archive-progress {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  color: var(--color-moon-300);
+  font-size: 13px;
+}
+.archive-version select {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--color-night-900);
+}
+.archive-progress {
+  justify-items: end;
+}
+.archive-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  background: var(--line);
+}
+.archive-progress progress::-webkit-progress-bar {
+  background: var(--line);
+}
+.archive-progress progress::-webkit-progress-value {
+  background: var(--color-aurora-300);
+}
+.archive-progress progress::-moz-progress-bar {
+  background: var(--color-aurora-300);
+}
+.archive-review {
+  display: grid;
+  gap: 12px;
+}
+.archive-review dt,
+.archive-back {
+  color: var(--color-moon-300);
+  font-size: 13px;
+}
+.archive-back {
+  min-height: 44px;
+  padding-inline: 8px;
 }
 @media (max-width: 1150px) {
   .universe {
