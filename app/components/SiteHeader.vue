@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
 import { designs, type Design } from '~/utils/designs'
-import { horizonHeadingFonts } from '~/utils/horizon-fonts'
 
 const store = useChartsStore()
 onMounted(() => store.hydrate())
 const design = useState<Design>('design')
-const typography = useState<string>('horizonTypography')
 const compact = ref(false)
 </script>
 <template>
@@ -26,14 +24,6 @@ const compact = ref(false)
         >
           {{ label }}
         </button>
-      </div>
-      <div class="typography-picker">
-        <label for="heading-typography">Títulos</label>
-        <select id="heading-typography" v-model="typography">
-          <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
-            {{ font.label }} · {{ font.meaning }}
-          </option>
-        </select>
       </div>
     </div>
     <nav class="mast-actions" aria-label="Navegación principal">

@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
+- Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -110,4 +110,4 @@ Decisions captured during the initial discovery interview. Change them through a
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-Horizonte tiene campos redondeados y más translúcidos. Horizonte archivo recupera los campos rectos con línea inferior al 50 % de opacidad y Horizonte anterior conserva el 64 %. Horizonte Vía Láctea recupera el recuadro de aquel formulario con las fuentes, colores y campos actuales de Horizonte. Las cuatro usan Geist para el texto y comparten el selector de títulos, con Spectral como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.
+Horizonte tiene campos redondeados y translúcidos. Horizonte archivo recupera los campos rectos con línea inferior sobre un fondo al 38 % de opacidad y Horizonte anterior conserva el 64 %. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Las cuatro usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.

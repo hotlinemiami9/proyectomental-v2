@@ -99,12 +99,12 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   ).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('compares Horizonte forms and heading fonts with collapsible navigation', async ({ page }) => {
+test('uses Spectral across Horizonte forms with collapsible navigation', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   await page.evaluate(() => {
-    localStorage.setItem('pm.horizonTypography', 'cormorant')
+    localStorage.setItem('pm.horizonTypography', 'vesper-libre')
     localStorage.setItem('pm.horizonBodyTypography', 'fraunces')
   })
   await page.reload()
@@ -112,30 +112,12 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
   await page.getByLabel('Nombre').fill('Ejemplo')
   const heading = page.getByRole('heading', { name: 'Datos de nacimiento' })
-  const font = page.getByLabel('Títulos', { exact: true })
+  const switcher = page.getByRole('group', { name: 'Versión del diseño' })
   await expect(heading).toHaveCSS('font-family', /Spectral/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
-  await expect(page.getByLabel('Texto', { exact: true })).toHaveCount(0)
-  await expect(font.locator('option[value="alegreya"]')).toHaveCount(0)
-  await expect(font.locator('option[value="gentium-book-plus"]')).toHaveCount(0)
-  await expect(font.locator('option[value="tinos"]')).toHaveCount(0)
-  await expect(font.locator('option[value="libre-caslon-display"]')).toHaveCount(0)
-  await expect(font.locator('option[value="vesper-libre"]')).toHaveText(
-    'Vesper Libre · Lucero vespertino',
-  )
-  await expect(font.locator('option[value="spectral"]')).toHaveText('Spectral · Espectral')
-  await expect(font.locator('option[value="vollkorn"]')).toHaveText('Vollkorn · Grano integral')
-  await font.selectOption('vollkorn')
-  await expect(heading).toHaveCSS('font-family', /Vollkorn/)
-  await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
-  await expect(page.getByLabel('Nombre')).toHaveCSS('border-radius', '10px')
-  await expect(page.locator('#birth')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   await page.getByRole('button', { name: 'Horizonte archivo', exact: true }).click()
-  await expect(heading).toHaveCSS('font-family', /Vollkorn/)
+  await expect(heading).toHaveCSS('font-family', /Spectral/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
-  await expect(page.locator('#birth')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-  await font.selectOption('fraunces')
-  await expect(heading).toHaveCSS('font-family', /Fraunces/)
   const layoutBounds = () =>
     Promise.all(
       [
@@ -153,23 +135,23 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
     await page.evaluate(() => document.fonts.ready)
     const expandedBounds = await layoutBounds()
     await page.getByRole('button', { name: 'Reducir navegación' }).click()
-    await expect(font).toBeHidden()
+    await expect(switcher).toBeHidden()
     expect(await layoutBounds()).toEqual(expandedBounds)
     await expect(page.getByRole('link', { name: 'Mis cartas' })).toBeVisible()
     await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
     await page.getByRole('button', { name: 'Ampliar navegación' }).click()
-    await expect(font).toHaveValue('fraunces')
+    await expect(switcher).toBeVisible()
     expect(await layoutBounds()).toEqual(expandedBounds)
   }
   await page.reload()
-  await expect(font).toHaveValue('fraunces')
+  await expect(heading).toHaveCSS('font-family', /Spectral/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
   await expect(
     page.getByRole('button', { name: 'Horizonte archivo', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('keeps the same header height when Horizonte shows font controls', async ({ page }) => {
+test('keeps the same header height when switching forms', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   await page.evaluate(() => document.fonts.ready)
@@ -184,18 +166,17 @@ test('keeps the same header height when Horizonte shows font controls', async ({
     await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
     const baseline = await headerBounds()
     await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
-    await expect(page.getByLabel('Títulos', { exact: true })).toBeVisible()
     expect(await headerBounds()).toEqual(baseline)
-    const picker = (await page.locator('.typography-picker').boundingBox())!
+    const switcher = (await page.locator('.switcher').boundingBox())!
     const title = (await page.locator('.intro h1').boundingBox())!
-    expect(picker.y + picker.height).toBeLessThan(title.y)
+    expect(switcher.y + switcher.height).toBeLessThan(title.y)
   }
   await page.setViewportSize({ width: 320, height: 900 })
   await page.getByRole('link', { name: 'Mis cartas' }).click()
   const libraryTitle = page.getByRole('heading', { name: 'Mis cartas', exact: true })
   await expect(libraryTitle).toBeVisible()
-  const picker = (await page.locator('.typography-picker').boundingBox())!
-  expect(picker.y + picker.height).toBeLessThan((await libraryTitle.boundingBox())!.y)
+  const switcher = (await page.locator('.switcher').boundingBox())!
+  expect(switcher.y + switcher.height).toBeLessThan((await libraryTitle.boundingBox())!.y)
 })
 
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
@@ -280,13 +261,14 @@ test('compares the four forms without losing birth data', async ({ page }) => {
   await expect(name).toHaveCSS('border-radius', '0px')
   await expect(name).toHaveCSS('border-top-width', '0px')
   await expect(name).toHaveCSS('border-bottom-width', '1px')
-  const middleBackground = await name.evaluate((input) => getComputedStyle(input).backgroundColor)
+  await expect(name).toHaveCSS('background-color', /\/ 0\.38\)/)
   await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
   await expect(name).toHaveCSS('border-radius', '0px')
-  await expect(name).not.toHaveCSS('background-color', middleBackground)
+  await expect(name).toHaveCSS('background-color', /\/ 0\.64\)/)
   expect(await page.locator('#birth').boundingBox()).toEqual(formBounds)
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
-  await expect(page.locator('#birth')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('#birth')).toHaveCSS('background-color', /\/ 0\.38\)/)
+  await expect(page.locator('#birth')).toHaveCSS('border-radius', '18px')
   await expect(name).toHaveCSS('border-radius', '10px')
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
   await expect(page.getByLabel('Fecha')).toHaveValue('15/05/1990')
