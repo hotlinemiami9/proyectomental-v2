@@ -2,6 +2,7 @@ export interface Light {
   x: number
   y: number
   size: number
+  contrast: number
 }
 
 // Find one isolated, bright star per cell in the sky above the mountain silhouettes.
@@ -39,6 +40,7 @@ export function findHighlights(image: HTMLImageElement): Light[] {
             x: (100 * (x + 0.5)) / width,
             y: (100 * (y + 0.5)) / height,
             size: 3 + peak / 64,
+            contrast: peak / 255,
           }
         }
       }

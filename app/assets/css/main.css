@@ -137,12 +137,12 @@ summary {
   top: 50%;
   left: 50%;
   width: max-content;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 6px;
 }
-.design-controls .switcher {
-  transform: translateY(-50%);
-}
-.switcher {
+.switcher,
+.sky-trigger {
   padding: 3px;
   background: color-mix(in srgb, var(--color-night-900) 60%, transparent);
   backdrop-filter: blur(16px);
@@ -164,6 +164,92 @@ summary {
 }
 .switcher button:hover {
   background: #ffffff12;
+}
+.sky-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 12px;
+  color: var(--color-aurora-300);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sky-trigger:is(:hover, [aria-expanded='true']) {
+  background: var(--color-night-900);
+}
+.sky-panel {
+  width: min(320px, 100vw - 24px);
+  max-height: var(--reka-popover-content-available-height);
+  overflow: auto;
+  padding: 16px 18px;
+  background: color-mix(in srgb, var(--color-night-900) 90%, transparent);
+  backdrop-filter: blur(18px);
+  color: var(--color-moon-100);
+  font:
+    400 14px 'Geist Variable',
+    var(--font-sans);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 24%, transparent);
+}
+.sky-panel-head,
+.sky-slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sky-panel-head h2 {
+  font:
+    500 22px 'Spectral',
+    var(--font-serif);
+}
+.sky-panel-head button,
+.sky-slider span,
+.sky-panel p {
+  color: var(--color-moon-300);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sky-panel-head button:hover {
+  text-decoration: underline;
+}
+.sky-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0 16px;
+}
+.sky-modes button {
+  flex: auto;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 24%, transparent);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.sky-modes button:hover {
+  border-color: var(--color-moon-300);
+}
+.sky-modes [aria-pressed='true'] {
+  background: var(--color-moon-100);
+  color: var(--color-night-950);
+}
+.sky-slider + .sky-slider {
+  margin-top: 8px;
+}
+.sky-slider input {
+  width: 100%;
+  height: 26px;
+  accent-color: var(--color-moon-100);
+  cursor: pointer;
+
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--color-moon-100) var(--fill),
+      color-mix(in srgb, var(--color-moon-300) 32%, transparent) var(--fill)
+    )
+    center / 100% 3px no-repeat;
 }
 .library-link {
   gap: 8px;
@@ -766,12 +852,86 @@ summary {
   position: absolute;
   transform: translate(-50%, -50%);
   aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(0 3 12 / 57%) 0%, rgb(0 3 12 / 40%) 22%, transparent 62%);
-  opacity: 0;
+  opacity: var(--strength);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .star-plane i {
-    animation: scintillate infinite ease-in-out;
+  .star-plane i::before,
+  .star-plane i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgb(0 3 12) 0%, rgb(0 3 12 / 70%) 22%, transparent 62%);
+    animation: dim-star calc(var(--period) / var(--speed)) ease-in-out var(--delay) infinite;
+  }
+  .star-plane[data-mode='original'] i::before {
+    animation-name: scintillate;
+  }
+  .star-plane i::after {
+    inset: -35%;
+    background: radial-gradient(
+      circle,
+      rgb(245 249 255 / var(--glow)),
+      rgb(207 227 255 / calc(var(--glow) * 0.62)) 14%,
+      rgb(181 213 255 / calc(var(--glow) * 0.16)) 40%,
+      transparent 70%
+    );
+    animation-name: brighten-star;
+    animation-duration: calc(var(--spark) / var(--speed));
+  }
+  .star-plane[data-glow='0'] i::after {
+    content: none;
+  }
+}
+/* Different periods keep brief glints from repeating in step with the slower dips. */
+@keyframes dim-star {
+  0%,
+  19%,
+  34%,
+  48%,
+  74%,
+  89%,
+  100% {
+    opacity: 0.04;
+  }
+  8%,
+  44%,
+  94% {
+    opacity: 0.57;
+  }
+  26%,
+  67% {
+    opacity: 0.88;
+  }
+  53%,
+  82% {
+    opacity: 0.36;
+  }
+}
+@keyframes brighten-star {
+  0%,
+  9%,
+  17%,
+  35%,
+  46%,
+  68%,
+  77%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  40%,
+  73% {
+    opacity: 1;
+  }
+  13%,
+  54%,
+  92% {
+    opacity: 0.52;
+  }
+  28%,
+  60%,
+  85% {
+    opacity: 0.24;
   }
 }
 @keyframes scintillate {
@@ -897,19 +1057,45 @@ summary {
   }
   .design-controls {
     top: 62px;
+    transform: translateX(-50%);
   }
-  .design-controls .switcher {
-    transform: none;
+}
+@media (min-width: 1151px) and (max-width: 1279px), (min-width: 541px) and (max-width: 720px) {
+  .switcher button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .sky-trigger {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .sky-trigger .iconify {
+    display: none;
   }
 }
 @media (max-width: 540px) {
+  /* Keep the sky visible above the controls on narrow screens. */
+  .sky-panel[data-side='bottom'] {
+    translate: 0
+      max(0px, var(--reka-popover-content-available-height) - 100% - env(safe-area-inset-bottom));
+  }
+  .sky-trigger {
+    flex-direction: column;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .sky-trigger .iconify {
+    display: block;
+  }
   .universe {
     --head: 147px;
   }
   .design-controls {
-    width: min(100%, 375px);
+    width: min(100%, 440px);
   }
   .switcher {
+    min-width: 0;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

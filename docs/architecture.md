@@ -109,7 +109,7 @@ El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posici
 
 Las cuatro variantes comparten un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
 
-La aplicación carga una vez la imagen local al abrir la página. El centelleo cambia la opacidad de puntos individuales mediante CSS y se desactiva con la preferencia de movimiento reducido. La capa decorativa queda fuera del gráfico exportado.
+La aplicación carga una vez la imagen local al abrir la página. El modo Original conserva la atenuación por CSS. Los demás combinan atenuación y resplandor con periodos independientes en cada estrella. En Atmosférico influyen también el contraste local y la cercanía al horizonte. La preferencia de movimiento reducido desactiva ambas animaciones. La capa decorativa queda fuera del gráfico exportado.
 
 ## Búsqueda de localidades
 

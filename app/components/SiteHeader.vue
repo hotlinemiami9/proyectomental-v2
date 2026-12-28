@@ -25,6 +25,7 @@ const compact = ref(false)
           {{ label }}
         </button>
       </div>
+      <SkyControls v-if="!compact" />
     </div>
     <nav class="mast-actions" aria-label="Navegación principal">
       <NuxtLink v-if="$route.path !== '/'" to="/" class="home-link">Inicio</NuxtLink>

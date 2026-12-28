@@ -4,5 +4,20 @@
     "subtitle": "Diseño Humano",
     "description": "Con tu fecha, hora y lugar de nacimiento calculamos tu carta y te explicamos cómo leerla.",
     "explore": "Conoce los cinco tipos"
+  },
+  "sky": {
+    "title": "Cielo",
+    "mode": "Centelleo",
+    "original": "Original",
+    "natural": "Natural",
+    "atmospheric": "Atmosférico",
+    "night": "Nocturno",
+    "intense": "Intenso",
+    "intensity": "Intensidad",
+    "speed": "Velocidad",
+    "amount": "Estrellas animadas",
+    "glow": "Resplandor",
+    "reset": "Restablecer",
+    "reduced": "El movimiento reducido del dispositivo mantiene el cielo estático."
   }
 }
