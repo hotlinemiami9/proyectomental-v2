@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
-import { horizonFonts } from '~/utils/horizon-fonts'
+import { horizonBodyFonts, horizonHeadingFonts } from '~/utils/horizon-fonts'
 defineProps<{ showTypography: boolean }>()
 
 const store = useChartsStore()
@@ -40,7 +40,7 @@ const variants = [
         <div>
           <label for="heading-typography">Títulos</label>
           <select id="heading-typography" v-model="typography">
-            <option v-for="font in horizonFonts" :key="font.id" :value="font.id">
+            <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
               {{ font.label }}
             </option>
           </select>
@@ -48,7 +48,7 @@ const variants = [
         <div>
           <label for="body-typography">Texto</label>
           <select id="body-typography" v-model="bodyTypography">
-            <option v-for="font in horizonFonts" :key="font.id" :value="font.id">
+            <option v-for="font in horizonBodyFonts" :key="font.id" :value="font.id">
               {{ font.label }}
             </option>
           </select>

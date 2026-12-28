@@ -1,21 +1,4 @@
-export const horizonFonts = [
-  { id: 'manrope', label: 'Manrope', family: 'var(--font-sans)', headingWeight: 630 },
-  { id: 'inter', label: 'Inter', family: "'Inter Variable', sans-serif", headingWeight: 600 },
-  { id: 'dm-sans', label: 'DM Sans', family: "'DM Sans Variable', sans-serif", headingWeight: 600 },
-  { id: 'geist', label: 'Geist', family: "'Geist Variable', sans-serif", headingWeight: 600 },
-  {
-    id: 'ibm-plex',
-    label: 'IBM Plex Sans',
-    family: "'IBM Plex Sans Variable', sans-serif",
-    headingWeight: 550,
-  },
-  {
-    id: 'atkinson',
-    label: 'Atkinson',
-    family: "'Atkinson Hyperlegible Next Variable', sans-serif",
-    headingWeight: 600,
-  },
-  { id: 'system', label: 'Sistema', family: 'system-ui, sans-serif', headingWeight: 600 },
+export const horizonHeadingFonts = [
   {
     id: 'source-serif',
     label: 'Source Serif 4',
@@ -28,16 +11,40 @@ export const horizonFonts = [
     family: "'Literata Variable', Georgia, serif",
     headingWeight: 500,
   },
-  {
-    id: 'cormorant',
-    label: 'Cormorant',
-    family: "'Cormorant Garamond Variable', Georgia, serif",
-    headingWeight: 600,
-  },
-  { id: 'georgia', label: 'Georgia', family: 'Georgia, serif', headingWeight: 400 },
   { id: 'fraunces', label: 'Fraunces', family: 'var(--font-serif)', headingWeight: 420 },
-]
+  {
+    id: 'newsreader',
+    label: 'Newsreader',
+    family: "'Newsreader Variable', Georgia, serif",
+    headingWeight: 500,
+  },
+  { id: 'lora', label: 'Lora', family: "'Lora Variable', Georgia, serif", headingWeight: 500 },
+  {
+    id: 'crimson-pro',
+    label: 'Crimson Pro',
+    family: "'Crimson Pro Variable', Georgia, serif",
+    headingWeight: 500,
+  },
+] as const
 
-export function getHorizonFont(id: string | null) {
-  return horizonFonts.find((font) => font.id === id) ?? horizonFonts[0]!
+export const horizonBodyFonts = [
+  {
+    id: 'atkinson',
+    label: 'Atkinson',
+    family: "'Atkinson Hyperlegible Next Variable', sans-serif",
+  },
+  { id: 'system', label: 'Sistema', family: 'system-ui, sans-serif' },
+  { id: 'geist', label: 'Geist', family: "'Geist Variable', sans-serif" },
+  { id: 'inter', label: 'Inter', family: "'Inter Variable', sans-serif" },
+  { id: 'dm-sans', label: 'DM Sans', family: "'DM Sans Variable', sans-serif" },
+  { id: 'figtree', label: 'Figtree', family: "'Figtree Variable', sans-serif" },
+  { id: 'public-sans', label: 'Public Sans', family: "'Public Sans Variable', sans-serif" },
+  { id: 'lexend', label: 'Lexend', family: "'Lexend Variable', sans-serif" },
+] as const
+
+export function getHorizonFont<T extends readonly [{ id: string }, ...{ id: string }[]]>(
+  fonts: T,
+  id: string | null,
+): T[number] {
+  return fonts.find((font) => font.id === id) ?? fonts[0]
 }
