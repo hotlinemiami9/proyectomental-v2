@@ -175,9 +175,6 @@ importers:
       '@fontsource-variable/bitter':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource-variable/bodoni-moda':
-        specifier: 6.0.0
-        version: 6.0.0
       '@fontsource-variable/castoro':
         specifier: 6.0.1
         version: 6.0.1
@@ -208,28 +205,31 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^5.3.0
         version: 5.3.0
-      '@fontsource-variable/merriweather':
-        specifier: 6.0.1
-        version: 6.0.1
       '@fontsource-variable/newsreader':
-        specifier: 6.0.1
-        version: 6.0.1
-      '@fontsource-variable/noto-serif':
         specifier: 6.0.1
         version: 6.0.1
       '@fontsource-variable/petrona':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource-variable/playfair-display':
-        specifier: 6.0.1
-        version: 6.0.1
-      '@fontsource-variable/roboto-serif':
-        specifier: 6.0.1
-        version: 6.0.1
       '@fontsource-variable/source-serif-4':
         specifier: 6.0.1
         version: 6.0.1
+      '@fontsource-variable/stix-two-text':
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource-variable/vollkorn':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/gentium-book-plus':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/libre-caslon-display':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource/spectral':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/tinos':
         specifier: 6.0.1
         version: 6.0.1
       '@iconify-json/lucide':
@@ -1188,9 +1188,6 @@ packages:
   '@fontsource-variable/bitter@6.0.1':
     resolution: {integrity: sha512-I/gXj33rOJA1+1X65M4HR3EP+fj+rOolkZ2HAkgxc+HcMhrgyiC8h5weooEFHZ8KIvmewj2/7lqCROU6MsGCkg==}
 
-  '@fontsource-variable/bodoni-moda@6.0.0':
-    resolution: {integrity: sha512-GZzd3eTezwHWBPZ5xxlEkTIi/hZF3cyViyf0L3xvhLcBWg6PzLu30gtuUPUMMOIR2hxuMIB0BMUBcNyn5ZeMMw==}
-
   '@fontsource-variable/castoro@6.0.1':
     resolution: {integrity: sha512-4f+dPzaWGXuhdy5JMgWwMV+dEGw/CZ3JEx2XyHu48u5/97aLIbwyj42Go2fuWd8nO/5DoE4M1FfObEap70Ebhw==}
 
@@ -1221,29 +1218,32 @@ packages:
   '@fontsource-variable/manrope@5.3.0':
     resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
 
-  '@fontsource-variable/merriweather@6.0.1':
-    resolution: {integrity: sha512-h74z5KWYdnS9zVdXrl8gQFkDejjsyhCYyIc4wXn1RjeaEGpcvPiDjvCMvRwImFacWXwgdC6mzySa1yjmEiVDKA==}
-
   '@fontsource-variable/newsreader@6.0.1':
     resolution: {integrity: sha512-CZwXjo1JrctZ0qmO3KMOqolIWubY6ri8Y4YSp/HFoPPLiZYFObYEe8QOVNtTlTndvYY0dRpPmXP+aaw/nvTs4Q==}
-
-  '@fontsource-variable/noto-serif@6.0.1':
-    resolution: {integrity: sha512-+Ovqwty2Wb/yf1IotLV4LSFXupI81UhTKspVCB76p0xed0mN10cK5asD8bL15zNMjT7Pu6z4WLq9JxZq97PXPw==}
 
   '@fontsource-variable/petrona@6.0.1':
     resolution: {integrity: sha512-ivX9xzeCe+lZcdOzgtMlWEhxNHBhd8beDD4Tg2B56tYSH4GHKVdRdYygqR428PNY2xXAhVcXU67ph/SuNc4cAw==}
 
-  '@fontsource-variable/playfair-display@6.0.1':
-    resolution: {integrity: sha512-B4OlQd9TevJ37IcT9n5Bdxh5UCnnALbQ2v+c5GLtAiblL0QptKZ6oMN5LpZQt3qZygaCP2vzSXKiXNd66GtylQ==}
-
-  '@fontsource-variable/roboto-serif@6.0.1':
-    resolution: {integrity: sha512-hQL0s1OhkbeobZSfU4pfyTCYkhSpMzvn/0JEy9/VekC94Lbm0ZGhr0B8ObvNQoB7jKLF18e90ncZWb6VL4sPcg==}
-
   '@fontsource-variable/source-serif-4@6.0.1':
     resolution: {integrity: sha512-+LXvXcLgNWzHAucVg1A5Xf8v0Spq46JuVbHgyUxX6nisf1rdz2oFjdLKznTJWewmmV8D8qF6Hf+mAJVNA7b4eQ==}
 
+  '@fontsource-variable/stix-two-text@6.0.1':
+    resolution: {integrity: sha512-yyBMgTdW9xRSU2XV1Lb9B+rXPLAHvO+LnC0wnqPoFoC8kmtnXs3ZmX8purH/7CB3TIMisSQLQEn7wi8Pc7khFQ==}
+
   '@fontsource-variable/vollkorn@6.0.1':
     resolution: {integrity: sha512-S3LFyBSyUDziz0BssmDhMWzUF9qFpg9xkkGmrUsiOPnODPzZ2wDPhdIeG+T8ilomscCynMGngHNUu9j7YETf9g==}
+
+  '@fontsource/gentium-book-plus@6.0.1':
+    resolution: {integrity: sha512-j3a10aEJ6TLHBCnDnmzn4DyIWgqSeph3EWS+CLsFiDVAtEwMExO1avvRo4kEKQ98jxk023lS1TcfzbJw+RwIkg==}
+
+  '@fontsource/libre-caslon-display@6.0.0':
+    resolution: {integrity: sha512-gdocJVuOI5X62n0ZLHFI5EJf0yjZlvmp1rumCwdd/czuqAbLqPYLpTiN8/72RUfQkrAVv3rfcf/TeIRc+nNWuQ==}
+
+  '@fontsource/spectral@6.0.1':
+    resolution: {integrity: sha512-UEa+Bhm0DX2BV/B+cYls9jyP3zfraDS1ly1CrtCdRNkT1gB9aABgbXQC5fsok+X43Cr5nrh1UymRa4i7FzOCNg==}
+
+  '@fontsource/tinos@6.0.1':
+    resolution: {integrity: sha512-RT8L8z9kOpw9Ggc9bTcjqso1LRpHtqTC8+1wWKcka/Vxe9k9bMM3bl5uKPWN5SzZQTKKEKP6w4MQ/15/LvYHHw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8016,8 +8016,6 @@ snapshots:
 
   '@fontsource-variable/bitter@6.0.1': {}
 
-  '@fontsource-variable/bodoni-moda@6.0.0': {}
-
   '@fontsource-variable/castoro@6.0.1': {}
 
   '@fontsource-variable/crimson-pro@6.0.1': {}
@@ -8038,21 +8036,23 @@ snapshots:
 
   '@fontsource-variable/manrope@5.3.0': {}
 
-  '@fontsource-variable/merriweather@6.0.1': {}
-
   '@fontsource-variable/newsreader@6.0.1': {}
-
-  '@fontsource-variable/noto-serif@6.0.1': {}
 
   '@fontsource-variable/petrona@6.0.1': {}
 
-  '@fontsource-variable/playfair-display@6.0.1': {}
-
-  '@fontsource-variable/roboto-serif@6.0.1': {}
-
   '@fontsource-variable/source-serif-4@6.0.1': {}
 
+  '@fontsource-variable/stix-two-text@6.0.1': {}
+
   '@fontsource-variable/vollkorn@6.0.1': {}
+
+  '@fontsource/gentium-book-plus@6.0.1': {}
+
+  '@fontsource/libre-caslon-display@6.0.0': {}
+
+  '@fontsource/spectral@6.0.1': {}
+
+  '@fontsource/tinos@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

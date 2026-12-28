@@ -259,9 +259,7 @@ async function submit() {
             </p>
           </div>
           <div>
-            <label for="birth-time" class="field-title">
-              Hora <span class="field-hint">(Formato 24h)</span>
-            </label>
+            <label for="birth-time" class="field-title">Hora (24h)</label>
             <input
               id="birth-time"
               v-model="form.time"

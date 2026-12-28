@@ -7,19 +7,19 @@
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/lora';
 @import '@fontsource-variable/crimson-pro';
-@import '@fontsource-variable/merriweather';
 @import '@fontsource-variable/eb-garamond';
 @import '@fontsource-variable/petrona';
 @import '@fontsource-variable/vollkorn';
 @import '@fontsource-variable/bitter';
 @import '@fontsource-variable/libre-baskerville';
-@import '@fontsource-variable/playfair-display';
-@import '@fontsource-variable/noto-serif';
 @import '@fontsource-variable/baskervville';
-@import '@fontsource-variable/roboto-serif';
 @import '@fontsource-variable/castoro';
-@import '@fontsource-variable/bodoni-moda';
 @import '@fontsource-variable/libre-caslon-text';
+@import '@fontsource-variable/stix-two-text';
+@import '@fontsource/spectral/latin-500.css';
+@import '@fontsource/libre-caslon-display/latin-400.css';
+@import '@fontsource/tinos/latin-400.css';
+@import '@fontsource/gentium-book-plus/latin-400.css';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -320,12 +320,6 @@ summary {
   font-size: 14px;
   font-weight: 600;
   display: block;
-}
-.field-hint {
-  font-size: 0.8em;
-  font-weight: 400;
-  color: var(--color-moon-300);
-  white-space: nowrap;
 }
 .field {
   display: block;
@@ -1039,7 +1033,13 @@ summary {
   text-shadow: none;
 }
 [data-design='horizon'] .field {
-  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
+  background: color-mix(in srgb, var(--color-night-950) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 40%, transparent);
+  border-radius: 10px;
+  padding-inline: 12px;
+}
+[data-design='horizon'] .field[aria-invalid='true'] {
+  border-color: var(--color-red-300);
 }
 [data-design='sol'] .birth {
   background: color-mix(in srgb, var(--color-night-950) 58%, transparent);
