@@ -179,6 +179,53 @@ test('keeps the same header height when switching forms', async ({ page }) => {
   expect(switcher.y + switcher.height).toBeLessThan((await libraryTitle.boundingBox())!.y)
 })
 
+test('centres the landing content and allows it to grow on short screens', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
+  await page.evaluate(() => document.fonts.ready)
+
+  const bounds = async () => ({
+    sky: (await page.locator('.sky').boundingBox())!,
+    header: (await page.locator('.mast').boundingBox())!,
+    intro: (await page.locator('.intro').boundingBox())!,
+    form: (await page.locator('#birth').boundingBox())!,
+    explore: (await page.locator('.explore').boundingBox())!,
+  })
+
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 720],
+    [1024, 540],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const { sky, header, intro, form, explore } = await bounds()
+    const formCentre = form.y + form.height / 2
+    const availableCentre = (header.y + header.height + sky.y + sky.height - 84) / 2
+    expect(Math.abs(formCentre - (intro.y + intro.height / 2))).toBeLessThan(1)
+    expect(Math.abs(formCentre - availableCentre)).toBeLessThan(1)
+    expect(form.y + form.height).toBeLessThan(explore.y)
+  }
+
+  for (const [width, height] of [
+    [390, 1050],
+    [320, 540],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const { sky, header, intro, form, explore } = await bounds()
+    expect(Math.abs(intro.x + intro.width / 2 - width / 2)).toBeLessThan(1)
+    expect(Math.abs(form.x + form.width / 2 - width / 2)).toBeLessThan(1)
+    expect(intro.y).toBeGreaterThan(header.y + header.height)
+    expect(intro.y + intro.height).toBeLessThan(form.y)
+    expect(form.y + form.height).toBeLessThan(explore.y)
+    if (height === 540) {
+      expect(sky.height).toBeGreaterThan(height)
+      await page.getByRole('button', { name: 'Calcular mi carta' }).click()
+      await expect(page.getByLabel('Nombre')).toBeFocused()
+    }
+  }
+})
+
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()

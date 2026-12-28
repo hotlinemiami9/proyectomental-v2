@@ -181,19 +181,17 @@ summary {
 .sky {
   position: relative;
   isolation: isolate;
+  display: grid;
   margin-top: calc(-1 * var(--head));
   padding: var(--head) 0 84px;
-  min-height: max(760px, 100svh);
+  min-height: 100svh;
 }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(404px, 41%);
   gap: 5%;
-  padding-top: clamp(50px, 8svh, 96px);
-  align-items: start;
-}
-.intro {
-  padding-top: clamp(28px, 6svh, 82px);
+  padding-block: clamp(24px, 4svh, 48px);
+  align-items: center;
 }
 .intro h1 {
   font: 380 clamp(56px, min(6.25vw, 10svh), 88px)/1.02 var(--font-serif);
@@ -367,12 +365,10 @@ summary {
   .hero {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding-top: 30px;
+    gap: clamp(36px, 8vw, 72px);
   }
   .intro {
     text-align: center;
-    padding: 0 0 102px;
   }
   .intro h1 {
     font-size: clamp(36px, 10.4vw, 55px);
@@ -738,7 +734,7 @@ summary {
   inset: 0 0 auto;
   z-index: -1;
   container-type: size;
-  height: max(780px, 100svh);
+  height: 100svh;
   overflow: hidden;
   mask-image: linear-gradient(black 91%, transparent);
 }
@@ -854,9 +850,6 @@ summary {
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
 }
 @media (max-width: 960px) {
-  .intro {
-    padding-bottom: clamp(50px, 10vw, 85px);
-  }
   .star-sky {
     height: clamp(566px, 22vw + 500px, 710px);
   }
@@ -915,9 +908,6 @@ summary {
   .mast-actions {
     gap: 4px;
   }
-  .intro {
-    padding-bottom: 42px;
-  }
 }
 @media (max-width: 360px) {
   .brand {
@@ -934,8 +924,5 @@ summary {
 @media (max-width: 420px) {
   .design-controls {
     top: 58px;
-  }
-  .hero {
-    padding-top: 42px;
   }
 }
