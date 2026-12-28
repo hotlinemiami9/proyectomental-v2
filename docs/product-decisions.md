@@ -110,4 +110,4 @@ Decisions captured during the initial discovery interview. Change them through a
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte los campos se apoyan directamente sobre el paisaje, con un degradado local para mantener el contraste.
+En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.

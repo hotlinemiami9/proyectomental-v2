@@ -1045,24 +1045,13 @@ summary {
   }
 }
 
-/* Darken the scenery softly where labels need contrast. */
 [data-design='horizon'] .birth {
-  position: relative;
-  isolation: isolate;
   background: transparent;
   border: 0;
+  text-shadow: 0 1px 3px var(--color-night-950);
 }
-[data-design='horizon'] .birth::before {
-  content: '';
-  position: absolute;
-  inset: -72px max(-5vw, -74px);
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--color-night-950) 82%, transparent) 34%,
-    transparent
-  );
+[data-design='horizon'] .forward {
+  text-shadow: none;
 }
 [data-design='horizon'] .field {
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
@@ -1079,8 +1068,5 @@ summary {
   }
   [data-design='horizon'] .star-sky {
     height: clamp(566px, 22vw + 500px, 710px);
-  }
-  [data-design='horizon'] .birth::before {
-    inset-inline: -4%;
   }
 }
