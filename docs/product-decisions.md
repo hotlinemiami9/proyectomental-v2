@@ -104,7 +104,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Criterios de interfaz para las seis versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
-- Todos los campos se muestran en el mismo formulario. La ciudad de nacimiento se selecciona de los resultados de búsqueda. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
+- Todos los campos se muestran en el mismo formulario. La fecha se muestra como DD/MM/AAAA y la hora en formato de 24 horas. La ciudad de nacimiento se selecciona de los resultados de búsqueda. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
 - La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 

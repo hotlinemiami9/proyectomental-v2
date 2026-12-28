@@ -39,7 +39,7 @@ const variants = [
         <label for="heading-typography">Títulos</label>
         <select id="heading-typography" v-model="typography">
           <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">
-            {{ font.label }}
+            {{ font.label }} · {{ font.description }}
           </option>
         </select>
       </div>

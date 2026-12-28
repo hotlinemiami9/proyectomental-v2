@@ -40,6 +40,14 @@ const types = Object.entries(typeContent)
         <p>{{ content.body }}</p>
       </details>
       <UButton to="#birth" variant="link" icon="i-lucide-arrow-up">Volver al formulario</UButton>
+      <p class="mt-4 text-xs text-moon-300">
+        Datos de localidades de
+        <a href="https://www.geonames.org/" class="underline">GeoNames</a> (<a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          class="underline"
+          >CC BY 4.0</a
+        >).
+      </p>
     </section>
   </main>
 </template>

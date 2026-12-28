@@ -110,3 +110,7 @@ El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posici
 Vía Láctea usa una imagen generada y detecta puntos de alto contraste para animar el brillo de estrellas existentes. Horizonte muestra un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
 
 La aplicación carga estos recursos locales solo al seleccionar el diseño correspondiente. El centelleo cambia la opacidad de puntos individuales mediante CSS y se desactiva con la preferencia de movimiento reducido. La capa decorativa queda fuera del gráfico exportado.
+
+## Búsqueda de localidades
+
+El servidor consulta un catálogo local de 238.152 localidades adaptado de GeoNames. La búsqueda admite nombres sin tildes y términos como provincia o país. El catálogo incluye coordenadas y zonas horarias IANA. El navegador recibe hasta ocho coincidencias por consulta. Las fuentes y el proceso de actualización están en [GEONAMES.md](../server/assets/GEONAMES.md).

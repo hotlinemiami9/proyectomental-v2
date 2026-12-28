@@ -8,9 +8,18 @@
 @import '@fontsource-variable/lora';
 @import '@fontsource-variable/crimson-pro';
 @import '@fontsource-variable/merriweather';
-@import '@fontsource-variable/alegreya';
 @import '@fontsource-variable/eb-garamond';
 @import '@fontsource-variable/petrona';
+@import '@fontsource-variable/vollkorn';
+@import '@fontsource-variable/bitter';
+@import '@fontsource-variable/libre-baskerville';
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/noto-serif';
+@import '@fontsource-variable/baskervville';
+@import '@fontsource-variable/roboto-serif';
+@import '@fontsource-variable/castoro';
+@import '@fontsource-variable/bodoni-moda';
+@import '@fontsource-variable/libre-caslon-text';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -127,7 +136,6 @@ summary {
 .switcher,
 .library-link,
 .accuracy,
-.accuracy label,
 .actions,
 .forward,
 .explore,
@@ -183,6 +191,7 @@ summary {
   align-items: center;
   gap: 8px;
   width: max-content;
+  max-width: 100%;
   font-size: 12px;
   color: var(--color-moon-100);
 }
@@ -293,7 +302,7 @@ summary {
   min-width: 0;
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 4px;
 }
 .form-heading {
   margin-bottom: 18px;
@@ -313,6 +322,12 @@ summary {
   font-weight: 600;
   display: block;
 }
+.field-hint {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--color-moon-300);
+  white-space: nowrap;
+}
 .field {
   display: block;
   margin-top: 3px;
@@ -320,11 +335,11 @@ summary {
   min-width: 0;
   height: 44px;
   appearance: none;
-  background: color-mix(in srgb, var(--color-night-950) 40%, transparent);
+  background: transparent;
   border: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--color-moon-300) 54%, transparent);
-  border-radius: 4px 4px 0 0;
-  padding: 0 8px;
+  border-radius: 0;
+  padding: 0 6px;
   color: var(--color-moon-100);
   font-size: 16px;
   color-scheme: dark;
@@ -339,39 +354,20 @@ summary {
 .field::placeholder {
   color: var(--color-moon-500);
 }
-.field::-webkit-calendar-picker-indicator {
-  opacity: 0.8;
-  cursor: pointer;
-}
 .dates > *,
 .personal-fields > * {
   min-width: 0;
 }
 .accuracy {
-  gap: 28px;
-  margin-top: 4px;
-  flex-wrap: wrap;
-  row-gap: 0;
-}
-.accuracy label {
   gap: 9px;
-  font-size: 15px;
-  min-height: 40px;
+  font-size: 14px;
+  min-height: 36px;
   cursor: pointer;
 }
 .accuracy input {
-  appearance: none;
   inline-size: 17px;
   block-size: 17px;
-  border: 1px solid var(--color-moon-500);
-  border-radius: 50%;
-}
-.accuracy label:hover input,
-.accuracy input:checked {
-  border-color: var(--color-aurora-300);
-}
-.accuracy input:checked {
-  background: radial-gradient(circle, var(--color-aurora-300) 44%, transparent 48%);
+  accent-color: var(--color-aurora-300);
 }
 .actions {
   gap: 12px;
@@ -386,7 +382,7 @@ summary {
   color: var(--color-night-950);
   background: var(--color-aurora-300);
   font-weight: 680;
-  border-radius: 6px;
+  border-radius: 4px;
   transition: filter 0.2s;
 }
 .forward:hover {
@@ -561,9 +557,6 @@ summary {
   .intro .lead {
     max-width: 360px;
   }
-  .accuracy {
-    gap: 18px;
-  }
   .personal-fields {
     gap: 18px;
   }
@@ -577,9 +570,6 @@ summary {
   }
   .library-link {
     font-size: 12px;
-  }
-  .accuracy {
-    gap: 12px;
   }
 }
 .graph {
@@ -1099,9 +1089,13 @@ summary {
 [data-typography='fraunces'] .intro em {
   font-style: italic;
 }
+@media (min-width: 961px) {
+  [data-typography='libre-caslon-text'] .intro h1 {
+    font-size: clamp(48px, min(5.4vw, 9svh), 76px);
+  }
+}
 [data-design='horizon-panel'] .birth {
-  background: var(--glass);
-  backdrop-filter: blur(28px);
+  background: color-mix(in srgb, var(--color-night-900) 92%, transparent);
   padding: clamp(24px, 2.7vw, 40px);
 }
 :where([data-design='horizon-panel']) .field {

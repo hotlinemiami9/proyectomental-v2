@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
 import type { ChartData, TimeAccuracy } from '~/types/chart'
+import { formatBirthDate, parseBirthDate, parseBirthTime } from '~~/shared/utils/birth-formats'
 
 interface LocationResult {
   id: string
@@ -28,6 +29,12 @@ const form = reactive({
   time: '',
   timeAccuracy: 'exact' as TimeAccuracy,
 })
+const approximate = computed({
+  get: () => form.timeAccuracy === 'approximate',
+  set: (value) => {
+    form.timeAccuracy = value ? 'approximate' : 'exact'
+  },
+})
 
 const errors = reactive<Record<string, string>>({})
 const formElement = useTemplateRef('formElement')
@@ -51,12 +58,22 @@ const selectedLabel = computed(() => {
     .join(', ')
 })
 
-function validateForm() {
+function normalizeDateField() {
+  const date = parseBirthDate(form.date)
+  if (date) form.date = formatBirthDate(date)
+}
+
+function normalizeTimeField() {
+  const time = parseBirthTime(form.time)
+  if (time) form.time = time
+}
+
+function validateForm(date: string | null, time: string | null) {
   errors.name = form.name.trim() ? '' : 'Escribe el nombre que aparecerá en la carta.'
-  errors.date = form.date ? '' : 'Indica la fecha de nacimiento.'
-  if (form.date && form.date > today) errors.date = 'La fecha no puede ser futura.'
-  if (form.date && form.date < '1900-01-01') errors.date = 'Indica una fecha a partir de 1900.'
-  errors.time = form.time ? '' : 'Indica la hora de nacimiento.'
+  errors.date = date ? '' : 'Indica una fecha válida en formato DD/MM/AAAA.'
+  if (date && date > today) errors.date = 'La fecha no puede ser futura.'
+  if (date && date < '1900-01-01') errors.date = 'Indica una fecha a partir de 1900.'
+  errors.time = time ? '' : 'Indica una hora válida entre 00:00 y 23:59.'
   errors.city = selectedLocation.value ? '' : 'Selecciona una ciudad de la lista.'
   return !errors.name && !errors.date && !errors.time && !errors.city
 }
@@ -109,7 +126,9 @@ async function submit() {
   if (submitting.value) return
   serverError.value = ''
   const location = selectedLocation.value
-  if (!validateForm() || !location) {
+  const date = parseBirthDate(form.date)
+  const time = parseBirthTime(form.time)
+  if (!validateForm(date, time) || !location || !date || !time) {
     await nextTick()
     formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     return
@@ -122,8 +141,8 @@ async function submit() {
       method: 'POST',
       body: {
         name: form.name.trim(),
-        date: form.date,
-        time: form.time,
+        date,
+        time,
         timeAccuracy: form.timeAccuracy,
         city: location.city,
         country: location.country,
@@ -162,7 +181,7 @@ async function submit() {
             type="text"
             maxlength="80"
             autocomplete="name"
-            placeholder="Nombre para la carta"
+            placeholder="Ej. Ana"
           />
           <p v-if="errors.name" id="error-name" role="alert" class="mt-1 text-sm text-red-300">
             {{ errors.name }}
@@ -179,16 +198,21 @@ async function submit() {
               :aria-describedby="errors.date ? 'error-date' : undefined"
               class="field"
               required
-              type="date"
-              min="1900-01-01"
-              :max="today"
+              type="text"
+              inputmode="numeric"
+              autocomplete="bday"
+              maxlength="10"
+              placeholder="DD/MM/AAAA"
+              @blur="normalizeDateField"
             />
             <p v-if="errors.date" id="error-date" role="alert" class="mt-1 text-xs text-red-300">
               {{ errors.date }}
             </p>
           </div>
           <div>
-            <label for="birth-time" class="field-title">Hora</label>
+            <label for="birth-time" class="field-title">
+              Hora <span class="field-hint">(Formato 24h)</span>
+            </label>
             <input
               id="birth-time"
               v-model="form.time"
@@ -196,7 +220,11 @@ async function submit() {
               :aria-describedby="errors.time ? 'error-time' : undefined"
               class="field"
               required
-              type="time"
+              type="text"
+              inputmode="numeric"
+              maxlength="5"
+              placeholder="HH:MM"
+              @blur="normalizeTimeField"
             />
             <p v-if="errors.time" id="error-time" role="alert" class="mt-1 text-xs text-red-300">
               {{ errors.time }}
@@ -204,28 +232,24 @@ async function submit() {
           </div>
         </div>
 
-        <fieldset>
-          <legend class="field-title">¿La hora es exacta o aproximada?</legend>
-          <div class="accuracy">
-            <label v-for="option in ['exact', 'approximate'] as const" :key="option">
-              <input v-model="form.timeAccuracy" type="radio" name="accuracy" :value="option" />
-              {{ option === 'exact' ? 'Exacta' : 'Aproximada' }}
-            </label>
-          </div>
+        <div>
+          <label class="accuracy">
+            <input v-model="approximate" type="checkbox" />
+            La hora es aproximada
+          </label>
           <p v-if="form.timeAccuracy === 'approximate'" class="mt-1 text-sm text-moon-300">
             Te indicaremos qué cambia si naciste hasta media hora antes o después.
           </p>
-        </fieldset>
+        </div>
 
         <div>
           <div v-if="selectedLocation">
             <p class="field-title">Lugar seleccionado</p>
             <p class="mt-2 text-lg">{{ selectedLabel }}</p>
-            <p class="mt-1 text-xs text-moon-500">Zona horaria: {{ selectedLocation.timezone }}</p>
             <button
+              ref="changeCityButton"
               type="button"
               class="mt-3 text-sm text-gold-300 underline-offset-4 hover:underline"
-              ref="changeCityButton"
               @click="clearLocation"
             >
               Cambiar lugar
@@ -241,7 +265,7 @@ async function submit() {
               class="field"
               type="search"
               autocomplete="off"
-              placeholder="Busca una ciudad"
+              placeholder="Ciudad o municipio"
               :aria-invalid="Boolean(errors.city)"
               :aria-describedby="errors.city ? 'error-city' : 'city-help'"
               required
@@ -250,7 +274,7 @@ async function submit() {
               {{ errors.city }}
             </p>
             <p v-else id="city-help" class="mt-2 text-xs text-moon-500">
-              Escribe al menos dos letras y elige una ciudad de la lista.
+              Elige una localidad de los resultados.
             </p>
             <p v-if="searching" class="mt-3 text-sm text-moon-300" aria-live="polite">Buscando…</p>
             <ul v-else-if="locationResults.length" class="mt-3 max-h-48 space-y-1 overflow-y-auto">
@@ -291,7 +315,6 @@ async function submit() {
       <div class="actions">
         <button type="submit" class="forward" :disabled="submitting">
           {{ submitting ? 'Calculando…' : 'Calcular mi carta' }}
-          <UIcon v-if="!submitting" name="i-lucide-arrow-right" />
         </button>
       </div>
     </form>
