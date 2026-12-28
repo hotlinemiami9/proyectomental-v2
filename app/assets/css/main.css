@@ -1125,3 +1125,31 @@ summary {
     top: 58px;
   }
 }
+
+.meteor {
+  position: absolute;
+  height: 24px;
+  max-width: none;
+  transform-origin: 12px 12px;
+}
+.meteor-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--color-moon-300) 24%, transparent);
+}
+.meteor-controls > button {
+  font-size: 13px;
+  color: var(--color-moon-300);
+}
+.meteor-controls > button:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: reduce) {
+  .meteor-controls,
+  .meteor {
+    display: none;
+  }
+}

@@ -2,13 +2,20 @@
 import { skyModes, skyPreset, type SkySettings } from '~/utils/sky-settings'
 
 const sky = useState<SkySettings>('sky')
+const meteors = useState('meteors', () => true)
+const preview = useState('meteor-preview', () => 0)
+const open = ref(false)
+function showMeteor() {
+  open.value = false
+  preview.value++
+}
 const controls = ['intensity', 'speed', 'amount', 'glow'] as const
 const { t } = useI18n()
 const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.title') }))
 </script>
 
 <template>
-  <UPopover :content="panel" :ui="{ content: 'sky-panel ring-0' }">
+  <UPopover v-model:open="open" :content="panel" :ui="{ content: 'sky-panel ring-0' }">
     <button type="button" class="sky-trigger">
       <UIcon name="i-lucide-moon-star" />
       {{ t('sky.title') }}
@@ -41,6 +48,10 @@ const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.titl
           :aria-valuetext="sky[key] + ' %'"
         />
       </label>
+      <div class="meteor-controls">
+        <USwitch v-model="meteors" :label="t('sky.meteors')" size="sm" />
+        <button type="button" @click="showMeteor">{{ t('sky.preview') }}</button>
+      </div>
       <p class="hidden motion-reduce:block">{{ t('sky.reduced') }}</p>
     </template>
   </UPopover>

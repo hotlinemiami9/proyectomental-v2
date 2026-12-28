@@ -61,6 +61,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
 - Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
 - El menú Cielo permite comparar Original, Natural, Atmosférico (inicial), Nocturno e Intenso sin cambiar el formulario. La intensidad, la velocidad, el porcentaje de estrellas animadas y el resplandor se guardan en `pm.sky` para este navegador. Restablecer recupera los valores del modo seleccionado. La preferencia de movimiento reducido mantiene el cielo estático.
+- Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
 - CSS/canvas visuals, no stock photography.

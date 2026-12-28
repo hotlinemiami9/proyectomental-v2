@@ -111,6 +111,8 @@ Las cuatro variantes comparten un paisaje de montaña visto desde tierra. Solo v
 
 La aplicación carga una vez la imagen local al abrir la página. El modo Original conserva la atenuación por CSS. Los demás combinan atenuación y resplandor con periodos independientes en cada estrella. En Atmosférico influyen también el contraste local y la cercanía al horizonte. La preferencia de movimiento reducido desactiva ambas animaciones. La capa decorativa queda fuera del gráfico exportado.
 
+Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
+
 ## Búsqueda de localidades
 
 El servidor consulta un catálogo local de 238.152 localidades adaptado de GeoNames. La búsqueda admite nombres sin tildes y términos como provincia o país. El catálogo incluye coordenadas y zonas horarias IANA. El navegador recibe hasta ocho coincidencias por consulta. Las fuentes y el proceso de actualización están en [GEONAMES.md](../server/assets/GEONAMES.md).

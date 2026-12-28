@@ -66,5 +66,6 @@ onMounted(updateLights)
       />
       <i v-for="star in stars" :key="star.index" :style="star.style" />
     </div>
+    <ShootingStar />
   </div>
 </template>
