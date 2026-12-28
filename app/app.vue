@@ -4,7 +4,6 @@ import { getHorizonFont } from '~/utils/horizon-fonts'
 const design = useState('design', () => 'luna')
 const typography = useState('horizonTypography', () => 'manrope')
 const bodyTypography = useState('horizonBodyTypography', () => 'manrope')
-const compact = useState('compactNavigation', () => false)
 const isHorizon = computed(() => design.value === 'horizon' || design.value === 'horizon-panel')
 const starScene = computed(() => (isHorizon.value ? 'horizon' : design.value))
 const fontStyles = computed(() => {
@@ -48,7 +47,6 @@ watch(
       :data-star-scene="starScene"
       :data-typography="isHorizon ? typography : undefined"
       :style="fontStyles"
-      :data-compact-nav="compact || undefined"
     >
       <LazyStarSky
         v-if="starScene === 'galaxy' || starScene === 'horizon'"
@@ -56,9 +54,7 @@ watch(
         :design="starScene"
       />
       <NuxtRouteAnnouncer />
-      <div class="mast-space">
-        <SiteHeader :show-typography="isHorizon" />
-      </div>
+      <SiteHeader :show-typography="isHorizon" />
       <NuxtPage />
     </div>
   </UApp>

@@ -8,7 +8,7 @@ onMounted(() => store.hydrate())
 const design = useState<string>('design')
 const typography = useState<string>('horizonTypography')
 const bodyTypography = useState<string>('horizonBodyTypography')
-const compact = useState<boolean>('compactNavigation')
+const compact = ref(false)
 const variants = [
   ['luna', 'Luna'],
   ['aura', 'Aura'],

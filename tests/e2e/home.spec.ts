@@ -117,26 +117,30 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   await expect(page.locator('#birth')).toHaveCSS('backdrop-filter', 'blur(28px)')
   await font.selectOption('fraunces')
   await expect(heading).toHaveCSS('font-family', /Fraunces/)
-  const landingBounds = () =>
+  const layoutBounds = () =>
     Promise.all(
-      ['.intro h1', '#birth', '.star-plane'].map((selector) =>
-        page.locator(selector).boundingBox(),
-      ),
+      [
+        '.brand',
+        '.brand-mark',
+        '.library-link',
+        '.mast-actions button',
+        '.intro h1',
+        '#birth',
+        '.star-plane',
+      ].map((selector) => page.locator(selector).boundingBox()),
     )
   for (const width of [360, 1440]) {
     await page.setViewportSize({ width, height: 800 })
     await page.evaluate(() => document.fonts.ready)
-    const expandedBounds = await landingBounds()
-    const expandedHeight = (await page.locator('.mast').boundingBox())!.height
+    const expandedBounds = await layoutBounds()
     await page.getByRole('button', { name: 'Reducir navegación' }).click()
     await expect(font).toBeHidden()
-    expect((await page.locator('.mast').boundingBox())!.height).toBeLessThan(expandedHeight)
-    expect(await landingBounds()).toEqual(expandedBounds)
+    expect(await layoutBounds()).toEqual(expandedBounds)
     await expect(page.getByRole('link', { name: 'Mis cartas' })).toBeVisible()
     await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
     await page.getByRole('button', { name: 'Ampliar navegación' }).click()
     await expect(font).toHaveValue('fraunces')
-    expect(await landingBounds()).toEqual(expandedBounds)
+    expect(await layoutBounds()).toEqual(expandedBounds)
   }
   await page.reload()
   await expect(font).toHaveValue('fraunces')

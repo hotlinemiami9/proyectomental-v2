@@ -3,6 +3,12 @@
 @import '@fontsource-variable/manrope';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/literata';
+@import '@fontsource-variable/cormorant-garamond';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -128,9 +134,6 @@ summary {
   display: flex;
   align-items: center;
 }
-.mast-space {
-  height: var(--head);
-}
 .mast {
   position: relative;
   z-index: 3;
@@ -182,7 +185,7 @@ summary {
   align-items: center;
   gap: 6px;
 }
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .typography-picker > div {
     display: grid;
     gap: 2px;
@@ -1211,17 +1214,8 @@ summary {
     gap: 4px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .universe[data-typography] {
     --head: 191px;
   }
-}
-[data-compact-nav] .mast {
-  height: 58px;
-  align-items: center;
-  padding-top: 0;
-}
-[data-compact-nav] .brand-mark {
-  inline-size: 28px;
-  block-size: 28px;
 }

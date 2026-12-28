@@ -112,4 +112,4 @@ Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.
 
 En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.
 
-Horizonte panel recupera el formulario con recuadro. Las dos versiones permiten combinar Manrope, Inter, la fuente del sistema, Source Serif 4, Georgia y Fraunces en los títulos y el texto con la misma imagen. La barra superior puede plegarse para ocultar los controles visuales y dejar a mano el inicio y las cartas guardadas.
+Horizonte panel recupera el formulario con recuadro. Las dos versiones permiten combinar doce familias, entre ellas Atkinson Hyperlegible Next, IBM Plex Sans, Literata y Cormorant Garamond en los títulos y el texto con la misma imagen. La barra superior puede plegarse para ocultar los controles visuales y dejar la marca y los enlaces en su sitio.
