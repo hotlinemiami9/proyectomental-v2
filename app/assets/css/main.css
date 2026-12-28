@@ -128,6 +128,9 @@ summary {
   display: flex;
   align-items: center;
 }
+.mast-space {
+  height: var(--head);
+}
 .mast {
   position: relative;
   z-index: 3;
@@ -1213,10 +1216,8 @@ summary {
     --head: 191px;
   }
 }
-.universe[data-compact-nav] {
-  --head: 58px;
-}
 [data-compact-nav] .mast {
+  height: 58px;
   align-items: center;
   padding-top: 0;
 }

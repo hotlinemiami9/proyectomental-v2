@@ -56,7 +56,9 @@ watch(
         :design="starScene"
       />
       <NuxtRouteAnnouncer />
-      <SiteHeader :show-typography="isHorizon" />
+      <div class="mast-space">
+        <SiteHeader :show-typography="isHorizon" />
+      </div>
       <NuxtPage />
     </div>
   </UApp>
