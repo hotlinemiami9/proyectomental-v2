@@ -4,8 +4,8 @@ export interface Light {
   size: number
 }
 
-// Find one isolated, bright star per cell. Reject broad highlights in the galactic core.
-export function findHighlights(image: HTMLImageElement, scene: 'galaxy' | 'horizon'): Light[] {
+// Find one isolated, bright star per cell in the sky above the mountain silhouettes.
+export function findHighlights(image: HTMLImageElement): Light[] {
   const width = image.naturalWidth
   const height = image.naturalHeight
   const sample = document.createElement('canvas')
@@ -17,13 +17,11 @@ export function findHighlights(image: HTMLImageElement, scene: 'galaxy' | 'horiz
   const pixels = ctx.getImageData(0, 0, width, height).data
   const brightness = (x: number, y: number) => pixels[4 * (y * width + x) + 1] ?? 0
   const lights: Light[] = []
-  // In the terrestrial view the lower portion contains mountains and trees.
-  const terrestrial = scene === 'horizon'
-  const limit = terrestrial ? Math.floor(height * 0.68) : height - 5
-  const cell = terrestrial ? 80 : 106
+  const limit = Math.floor(height * 0.68)
+  const cell = 80
   for (let top = 5; top < limit; top += cell) {
     for (let left = 5; left < width - 5; left += cell) {
-      let peak = terrestrial ? 100 : 158
+      let peak = 100
       let light
       for (let y = top; y < Math.min(top + cell, limit); y++) {
         for (let x = left; x < Math.min(left + cell, width - 5); x++) {
@@ -40,7 +38,7 @@ export function findHighlights(image: HTMLImageElement, scene: 'galaxy' | 'horiz
           light = {
             x: (100 * (x + 0.5)) / width,
             y: (100 * (y + 0.5)) / height,
-            size: terrestrial ? 3 + peak / 64 : peak / 28,
+            size: 3 + peak / 64,
           }
         }
       }

@@ -1,21 +1,13 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
+import { designs, type Design } from '~/utils/designs'
 import { horizonHeadingFonts } from '~/utils/horizon-fonts'
-defineProps<{ showTypography: boolean }>()
 
 const store = useChartsStore()
 onMounted(() => store.hydrate())
-const design = useState<string>('design')
+const design = useState<Design>('design')
 const typography = useState<string>('horizonTypography')
 const compact = ref(false)
-const variants = [
-  ['luna', 'Luna'],
-  ['aura', 'Aura'],
-  ['sol', 'Sol'],
-  ['galaxy', 'Vía Láctea'],
-  ['horizon', 'Horizonte'],
-  ['horizon-panel', 'Horizonte archivo'],
-] as const
 </script>
 <template>
   <header class="mast">
@@ -26,7 +18,7 @@ const variants = [
     <div v-show="!compact" id="design-controls" class="design-controls">
       <div class="switcher" role="group" aria-label="Versión del diseño">
         <button
-          v-for="[id, label] in variants"
+          v-for="[id, label] in designs"
           :key="id"
           type="button"
           :aria-pressed="design === id"
@@ -35,7 +27,7 @@ const variants = [
           {{ label }}
         </button>
       </div>
-      <div v-if="showTypography" class="typography-picker">
+      <div class="typography-picker">
         <label for="heading-typography">Títulos</label>
         <select id="heading-typography" v-model="typography">
           <option v-for="font in horizonHeadingFonts" :key="font.id" :value="font.id">

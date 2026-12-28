@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte archivo comparten el formulario y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
+- Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design` y la tipografía de los títulos de Horizonte en `pm.horizonTypography`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -101,7 +101,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
 
-## Criterios de interfaz para las seis versiones
+## Criterios de interfaz para las cuatro versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
 - Todos los campos se muestran en el mismo formulario. La fecha se muestra como DD/MM/AAAA y la hora en formato de 24 horas. La ciudad de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
@@ -110,6 +110,4 @@ Decisions captured during the initial discovery interview. Change them through a
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.
-
-Horizonte y Horizonte archivo comparten el formulario integrado de un paso. Horizonte tiene campos con borde redondeado y más translúcidos. Horizonte archivo conserva los campos rectos con línea inferior para comparar los dos estilos. Las dos versiones usan Geist («espíritu» en alemán) para el texto y comparten una selección de serifas para títulos, con Source Serif 4 como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.
+Horizonte tiene campos redondeados y más translúcidos. Horizonte archivo recupera los campos rectos con línea inferior al 50 % de opacidad y Horizonte anterior conserva el 64 %. Horizonte Vía Láctea recupera el recuadro de aquel formulario con las fuentes, colores y campos actuales de Horizonte. Las cuatro usan Geist para el texto y comparten el selector de títulos, con Spectral como opción inicial. La barra superior mantiene la misma altura en todas las variantes. El selector de tipografía aparece debajo del menú de diseños y se puede ocultar sin mover la marca ni los enlaces.

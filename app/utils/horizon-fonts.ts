@@ -1,5 +1,19 @@
 export const horizonHeadingFonts = [
   {
+    id: 'spectral',
+    label: 'Spectral',
+    meaning: 'Espectral',
+    family: "'Spectral', Georgia, serif",
+    headingWeight: 500,
+  },
+  {
+    id: 'vesper-libre',
+    label: 'Vesper Libre',
+    meaning: 'Lucero vespertino',
+    family: "'Vesper Libre', Georgia, serif",
+    headingWeight: 400,
+  },
+  {
     id: 'source-serif',
     label: 'Source Serif 4',
     meaning: 'Fuente con serifa 4',
@@ -103,34 +117,6 @@ export const horizonHeadingFonts = [
     meaning: 'Texto STIX 2',
     family: "'STIX Two Text Variable', Georgia, serif",
     headingWeight: 500,
-  },
-  {
-    id: 'spectral',
-    label: 'Spectral',
-    meaning: 'Espectral',
-    family: "'Spectral', Georgia, serif",
-    headingWeight: 500,
-  },
-  {
-    id: 'libre-caslon-display',
-    label: 'Libre Caslon Display',
-    meaning: 'Caslon libre para títulos',
-    family: "'Libre Caslon Display', Georgia, serif",
-    headingWeight: 400,
-  },
-  {
-    id: 'tinos',
-    label: 'Tinos',
-    meaning: 'Nombre propio',
-    family: "'Tinos', Georgia, serif",
-    headingWeight: 400,
-  },
-  {
-    id: 'gentium-book-plus',
-    label: 'Gentium Book Plus',
-    meaning: 'Libro de los pueblos Plus',
-    family: "'Gentium Book Plus', Georgia, serif",
-    headingWeight: 400,
   },
 ] as const
 

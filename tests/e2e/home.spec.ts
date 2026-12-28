@@ -73,15 +73,20 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
-  await page.evaluate(() => localStorage.setItem('pm.design', 'orion'))
+  await page.evaluate(() => localStorage.setItem('pm.design', 'galaxy'))
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Horizonte', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
-  await expect(page.getByRole('button', { name: 'Orión', exact: true })).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  const variants = page.getByRole('group', { name: 'Versión del diseño' }).getByRole('button')
+  await expect(variants).toHaveCount(4)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Horizonte archivo', 'Sol']) {
+  for (const name of [
+    'Horizonte',
+    'Horizonte archivo',
+    'Horizonte anterior',
+    'Horizonte Vía Láctea',
+  ]) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -89,10 +94,9 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Sol', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
+  await expect(
+    page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('compares Horizonte forms and heading fonts with collapsible navigation', async ({ page }) => {
@@ -109,11 +113,16 @@ test('compares Horizonte forms and heading fonts with collapsible navigation', a
   await page.getByLabel('Nombre').fill('Ejemplo')
   const heading = page.getByRole('heading', { name: 'Datos de nacimiento' })
   const font = page.getByLabel('Títulos', { exact: true })
-  await expect(heading).toHaveCSS('font-family', /Source Serif 4/)
+  await expect(heading).toHaveCSS('font-family', /Spectral/)
   await expect(page.getByLabel('Nombre')).toHaveCSS('font-family', /Geist/)
   await expect(page.getByLabel('Texto', { exact: true })).toHaveCount(0)
   await expect(font.locator('option[value="alegreya"]')).toHaveCount(0)
-  await expect(font.locator('option[value="bodoni-moda"]')).toHaveCount(0)
+  await expect(font.locator('option[value="gentium-book-plus"]')).toHaveCount(0)
+  await expect(font.locator('option[value="tinos"]')).toHaveCount(0)
+  await expect(font.locator('option[value="libre-caslon-display"]')).toHaveCount(0)
+  await expect(font.locator('option[value="vesper-libre"]')).toHaveText(
+    'Vesper Libre · Lucero vespertino',
+  )
   await expect(font.locator('option[value="spectral"]')).toHaveText('Spectral · Espectral')
   await expect(font.locator('option[value="vollkorn"]')).toHaveText('Vollkorn · Grano integral')
   await font.selectOption('vollkorn')
@@ -172,7 +181,7 @@ test('keeps the same header height when Horizonte shows font controls', async ({
     )
   for (const width of [320, 420, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    await page.getByRole('button', { name: 'Luna', exact: true }).click()
+    await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
     const baseline = await headerBounds()
     await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
     await expect(page.getByLabel('Títulos', { exact: true })).toBeVisible()
@@ -192,32 +201,28 @@ test('keeps the same header height when Horizonte shows font controls', async ({
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
-  for (const name of ['Vía Láctea', 'Horizonte']) {
-    await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.getByRole('button', { name, exact: true }).click()
-    const plane = page.locator('.star-plane')
-    await expect(plane.locator('img')).toBeVisible()
-    const light = plane.locator('i').first()
-    await expect(light).toHaveCSS('animation-name', 'scintillate')
-    await expect(plane.locator('i').nth(1)).not.toHaveCSS(
-      'animation-duration',
-      await light.evaluate((el) => getComputedStyle(el).animationDuration),
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const plane = page.locator('.star-plane')
+  const sky = plane.locator('img')
+  await expect(sky).toHaveAttribute('src', '/horizonte.webp')
+  const light = plane.locator('i').first()
+  await expect(light).toHaveCSS('animation-name', 'scintillate')
+  await expect(plane.locator('i').nth(1)).not.toHaveCSS(
+    'animation-duration',
+    await light.evaluate((el) => getComputedStyle(el).animationDuration),
+  )
+  const lowestStarY = await plane
+    .locator('i')
+    .evaluateAll((lights) =>
+      Math.max(...lights.map((light) => parseFloat((light as HTMLElement).style.top))),
     )
-    if (name === 'Horizonte') {
-      const lowestStarY = await plane
-        .locator('i')
-        .evaluateAll((lights) =>
-          Math.max(...lights.map((light) => parseFloat((light as HTMLElement).style.top))),
-        )
-      expect(lowestStarY).toBeLessThan(68)
-    }
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await expect(light).toHaveCSS('animation-name', 'none')
-  }
+  expect(lowestStarY).toBeLessThan(68)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(light).toHaveCSS('animation-name', 'none')
   await page.getByRole('link', { name: 'Mis cartas' }).click()
-  await expect(page.locator('.star-plane img')).toBeVisible()
-  await page.getByRole('button', { name: 'Luna', exact: true }).click()
-  await expect(page.locator('.star-sky')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
+  await expect(sky).toHaveAttribute('src', '/horizonte.webp')
+  await expect(light).toHaveCSS('animation-name', 'none')
 })
 
 test('directs keyboard users to invalid fields and city selection', async ({ page }) => {
@@ -251,9 +256,7 @@ test('directs keyboard users to invalid fields and city selection', async ({ pag
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
 })
 
-test('compares the two integrated forms without changing their layout or data', async ({
-  page,
-}) => {
+test('compares the four forms without losing birth data', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
@@ -277,6 +280,14 @@ test('compares the two integrated forms without changing their layout or data', 
   await expect(name).toHaveCSS('border-radius', '0px')
   await expect(name).toHaveCSS('border-top-width', '0px')
   await expect(name).toHaveCSS('border-bottom-width', '1px')
+  const middleBackground = await name.evaluate((input) => getComputedStyle(input).backgroundColor)
+  await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
+  await expect(name).toHaveCSS('border-radius', '0px')
+  await expect(name).not.toHaveCSS('background-color', middleBackground)
+  expect(await page.locator('#birth').boundingBox()).toEqual(formBounds)
+  await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
+  await expect(page.locator('#birth')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(name).toHaveCSS('border-radius', '10px')
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
   await expect(page.getByLabel('Fecha')).toHaveValue('15/05/1990')
   await expect(page.getByLabel('Hora (24h)', { exact: true })).toHaveValue('14:30')

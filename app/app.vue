@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import { designs, restoreDesign, type Design } from '~/utils/designs'
 import { getHorizonFont, horizonHeadingFonts } from '~/utils/horizon-fonts'
 
-const design = useState('design', () => 'luna')
+const design = useState<Design>('design', () => designs[0][0])
 const typography = useState<string>('horizonTypography', () => horizonHeadingFonts[0].id)
-const isHorizon = computed(() => design.value === 'horizon' || design.value === 'horizon-panel')
-const starScene = computed(() => (isHorizon.value ? 'horizon' : design.value))
 const fontStyles = computed(() => {
-  if (!isHorizon.value) return undefined
   const heading = getHorizonFont(horizonHeadingFonts, typography.value)
   return {
     '--horizon-heading': heading.family,
@@ -16,8 +14,7 @@ const fontStyles = computed(() => {
 
 onMounted(() => {
   try {
-    const savedDesign = localStorage.getItem('pm.design')
-    design.value = savedDesign === 'orion' ? 'horizon' : savedDesign || 'luna'
+    design.value = restoreDesign(localStorage.getItem('pm.design'))
     typography.value = getHorizonFont(
       horizonHeadingFonts,
       localStorage.getItem('pm.horizonTypography'),
@@ -40,17 +37,12 @@ watch([design, typography], ([designValue, typographyValue]) => {
     <div
       class="universe dark"
       :data-design="design"
-      :data-star-scene="starScene"
-      :data-typography="isHorizon ? typography : undefined"
+      :data-typography="typography"
       :style="fontStyles"
     >
-      <LazyStarSky
-        v-if="starScene === 'galaxy' || starScene === 'horizon'"
-        :key="starScene"
-        :design="starScene"
-      />
+      <LazyStarSky />
       <NuxtRouteAnnouncer />
-      <SiteHeader :show-typography="isHorizon" />
+      <SiteHeader />
       <NuxtPage />
     </div>
   </UApp>

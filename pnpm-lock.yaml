@@ -220,18 +220,12 @@ importers:
       '@fontsource-variable/vollkorn':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource/gentium-book-plus':
-        specifier: 6.0.1
-        version: 6.0.1
-      '@fontsource/libre-caslon-display':
-        specifier: 6.0.0
-        version: 6.0.0
       '@fontsource/spectral':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource/tinos':
-        specifier: 6.0.1
-        version: 6.0.1
+      '@fontsource/vesper-libre':
+        specifier: 6.0.0
+        version: 6.0.0
       '@iconify-json/lucide':
         specifier: ^1.2.150
         version: 1.2.150
@@ -1233,17 +1227,11 @@ packages:
   '@fontsource-variable/vollkorn@6.0.1':
     resolution: {integrity: sha512-S3LFyBSyUDziz0BssmDhMWzUF9qFpg9xkkGmrUsiOPnODPzZ2wDPhdIeG+T8ilomscCynMGngHNUu9j7YETf9g==}
 
-  '@fontsource/gentium-book-plus@6.0.1':
-    resolution: {integrity: sha512-j3a10aEJ6TLHBCnDnmzn4DyIWgqSeph3EWS+CLsFiDVAtEwMExO1avvRo4kEKQ98jxk023lS1TcfzbJw+RwIkg==}
-
-  '@fontsource/libre-caslon-display@6.0.0':
-    resolution: {integrity: sha512-gdocJVuOI5X62n0ZLHFI5EJf0yjZlvmp1rumCwdd/czuqAbLqPYLpTiN8/72RUfQkrAVv3rfcf/TeIRc+nNWuQ==}
-
   '@fontsource/spectral@6.0.1':
     resolution: {integrity: sha512-UEa+Bhm0DX2BV/B+cYls9jyP3zfraDS1ly1CrtCdRNkT1gB9aABgbXQC5fsok+X43Cr5nrh1UymRa4i7FzOCNg==}
 
-  '@fontsource/tinos@6.0.1':
-    resolution: {integrity: sha512-RT8L8z9kOpw9Ggc9bTcjqso1LRpHtqTC8+1wWKcka/Vxe9k9bMM3bl5uKPWN5SzZQTKKEKP6w4MQ/15/LvYHHw==}
+  '@fontsource/vesper-libre@6.0.0':
+    resolution: {integrity: sha512-Eo19rVb8i9RBvjkTkdisdwQ29XCj1chYRg8q6QhYW9+4CLRBeK476zQJx8oRMhgueJwb53zD7He5NbJS0Q8f9w==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8046,13 +8034,9 @@ snapshots:
 
   '@fontsource-variable/vollkorn@6.0.1': {}
 
-  '@fontsource/gentium-book-plus@6.0.1': {}
-
-  '@fontsource/libre-caslon-display@6.0.0': {}
-
   '@fontsource/spectral@6.0.1': {}
 
-  '@fontsource/tinos@6.0.1': {}
+  '@fontsource/vesper-libre@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

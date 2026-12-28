@@ -17,9 +17,7 @@
 @import '@fontsource-variable/libre-caslon-text';
 @import '@fontsource-variable/stix-two-text';
 @import '@fontsource/spectral/latin-500.css';
-@import '@fontsource/libre-caslon-display/latin-400.css';
-@import '@fontsource/tinos/latin-400.css';
-@import '@fontsource/gentium-book-plus/latin-400.css';
+@import '@fontsource/vesper-libre/latin-400.css';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -76,46 +74,24 @@ body {
 }
 
 .universe {
-  --color-night-950: #090812;
-  --color-night-900: #171426;
+  --color-night-950: #050a14;
+  --color-night-900: #101d34;
   --color-moon-300: #d8d4e4;
   --color-moon-500: #b1abc2;
-  --color-aurora-300: #d3bcff;
-  --color-aurora-500: #9671ce;
-  --color-gold-300: #f2d5a5;
+  --color-aurora-300: #d1e4ff;
+  --color-aurora-500: #628ac9;
+  --color-gold-300: #f5cfb4;
   --ui-primary: var(--color-aurora-300);
   --ui-text: var(--color-moon-100);
-  --line: rgb(224 210 255 / 18%);
-  --glass: rgb(21 19 36 / 83%);
+  --line: rgb(209 222 255 / 22%);
+  --glass: rgb(8 19 39 / 75%);
   --radius: 12px;
   --head: 92px;
   min-height: 100svh;
-  background:
-    radial-gradient(
-      ellipse at 30% 0%,
-      color-mix(in srgb, var(--color-aurora-500) 18%, transparent),
-      transparent 50rem
-    ),
-    var(--color-night-950);
+  position: relative;
+  isolation: isolate;
+  background: var(--color-night-950);
   overflow-wrap: anywhere;
-}
-.universe[data-design='aura'] {
-  --color-night-950: #06151e;
-  --color-night-900: #0e2230;
-  --color-aurora-300: #9ceadd;
-  --color-aurora-500: #369694;
-  --color-gold-300: #a0f3db;
-  --glass: #0b232ee3;
-  --radius: 18px;
-}
-.universe[data-design='sol'] {
-  --color-night-950: #1a1016;
-  --color-night-900: #291a21;
-  --color-aurora-300: #ffd096;
-  --color-aurora-500: #c16f50;
-  --color-gold-300: #ffcb98;
-  --glass: #28181de6;
-  --radius: 4px;
 }
 button,
 summary {
@@ -244,22 +220,6 @@ summary {
   margin-top: calc(-1 * var(--head));
   padding: var(--head) 0 84px;
   min-height: max(760px, 100svh);
-}
-.sky:before,
-.sky:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.sky:before {
-  background: url(/luna.webp) center/100% 100% no-repeat;
-}
-.sky:after {
-  background:
-    linear-gradient(transparent 88%, var(--color-night-950)),
-    linear-gradient(90deg, transparent 55%, #09081255);
 }
 .hero {
   display: grid;
@@ -425,46 +385,6 @@ summary {
 .guide > a {
   margin-top: 30px;
 }
-[data-design='aura'] .sky:before {
-  filter: hue-rotate(-92deg);
-  transform: scaleX(-1);
-}
-[data-design='aura'] .intro h1 {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(50px, 5.45vw, 77px);
-}
-[data-design='aura'] .intro em {
-  font-weight: 400;
-  font-style: normal;
-}
-[data-design='aura'] .forward {
-  border-radius: 24px;
-}
-[data-design='sol'] .sky:before {
-  filter: sepia(0.75) saturate(1.7);
-  opacity: 0.68;
-}
-@media (min-width: 961px) {
-  [data-design='aura'] .hero {
-    grid-template-columns: minmax(404px, 41%) minmax(0, 1fr);
-  }
-  [data-design='aura'] .birth {
-    grid-area: 1/1;
-  }
-  [data-design='aura'] .intro {
-    padding-left: 4%;
-  }
-  [data-design='sol'] .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 372px);
-  }
-  [data-design='sol'] .intro h1 {
-    max-width: 11ch;
-  }
-  [data-design='sol'] .birth h2 {
-    font-size: clamp(24px, 1.9vw, 29px);
-  }
-}
 @media (max-width: 960px) {
   .universe {
     --head: 112px;
@@ -490,8 +410,7 @@ summary {
     text-align: center;
     padding: 0 0 102px;
   }
-  .intro h1,
-  [data-design='aura'] .intro h1 {
+  .intro h1 {
     font-size: clamp(36px, 10.4vw, 55px);
     margin-bottom: 14px;
   }
@@ -499,12 +418,6 @@ summary {
     margin: auto;
     font-size: 15px;
     max-width: 420px;
-  }
-  .sky:before {
-    height: 520px;
-    background-size: 925px 520px;
-    background-position: 29.7% top;
-    mask-image: linear-gradient(black 80%, transparent);
   }
   .birth {
     width: min(100%, 520px);
@@ -795,9 +708,6 @@ summary {
 .gates tr > :not(:first-child) {
   text-align: center;
 }
-[data-design='aura'] .summary {
-  grid-area: 1/1;
-}
 @media (max-width: 850px) {
   .overview {
     grid-template-columns: 1fr;
@@ -857,24 +767,7 @@ summary {
   }
 }
 
-/* The star fields share a single, non-interactive layer behind every route. */
-.universe:is([data-star-scene='galaxy'], [data-star-scene='horizon']) {
-  --color-night-950: #030611;
-  --color-night-900: #0e1529;
-  --color-aurora-300: #f4d2b2;
-  --color-aurora-500: #aa785c;
-  --color-gold-300: #ffdbb0;
-  --glass: rgb(10 15 34 / 74%);
-  --line: rgb(209 222 255 / 22%);
-  --star-white: #edf6ff;
-  position: relative;
-  isolation: isolate;
-  background: var(--color-night-950);
-}
-:is([data-star-scene='galaxy'], [data-star-scene='horizon']) .sky:before,
-:is([data-star-scene='galaxy'], [data-star-scene='horizon']) .sky:after {
-  content: none;
-}
+/* The star field stays mounted when the form variant changes. */
 .star-sky {
   position: absolute;
   pointer-events: none;
@@ -883,15 +776,15 @@ summary {
   container-type: size;
   height: max(780px, 100svh);
   overflow: hidden;
-  mask-image: linear-gradient(black 85%, transparent);
+  mask-image: linear-gradient(black 91%, transparent);
 }
 .star-plane {
   position: absolute;
   width: max(100cqw, 177.69cqh);
   aspect-ratio: 1672/941;
-  left: 33%;
-  top: 77%;
-  transform: translate(-33%, -77%);
+  left: 0;
+  top: 82%;
+  transform: translateY(-82%);
 }
 .star-plane img {
   display: block;
@@ -903,22 +796,16 @@ summary {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 42% 42% at 20% 39%, rgb(1 5 18 / 76%), transparent),
-    linear-gradient(180deg, rgb(1 5 18 / 54%), transparent 65%);
+    radial-gradient(ellipse 42% 34% at 23% 39%, rgb(1 6 19 / 60%), transparent),
+    linear-gradient(rgb(1 6 19 / 33%), transparent 65%);
 }
 
 .star-plane i {
   position: absolute;
   transform: translate(-50%, -50%);
   aspect-ratio: 1;
-  background: radial-gradient(
-    circle,
-    white 0%,
-    var(--star-white) 9%,
-    #b5dbff60 28%,
-    transparent 70%
-  );
-  opacity: 0.22;
+  background: radial-gradient(circle, rgb(0 3 12 / 57%) 0%, rgb(0 3 12 / 40%) 22%, transparent 62%);
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .star-plane i {
@@ -963,24 +850,6 @@ summary {
     padding-inline: 8px;
   }
 }
-@media (max-width: 960px) {
-  .star-sky {
-    height: clamp(495px, 31vw + 330px, 630px);
-  }
-  .star-sky:after {
-    background:
-      radial-gradient(ellipse 80% 32% at 50% 40%, #030611ed 5%, #03061199 56%, transparent),
-      linear-gradient(#03061166, transparent 70%);
-  }
-  .star-plane {
-    left: 50%;
-    width: max(151.52cqw, 177.69cqh);
-  }
-
-  [data-design='galaxy'] .intro {
-    padding-bottom: max(153px, 35vw - 42px);
-  }
-}
 @media (max-width: 600px) {
   .switcher button {
     justify-content: center;
@@ -989,78 +858,45 @@ summary {
   }
 }
 
-.universe[data-star-scene='horizon'] {
-  --color-night-950: #050a14;
-  --color-night-900: #101d34;
-  --color-aurora-300: #d1e4ff;
-  --color-aurora-500: #628ac9;
-  --color-gold-300: #f5cfb4;
-  --glass: rgb(8 19 39 / 75%);
+.universe:not([data-design='horizon-galaxy']) .birth {
+  background: transparent;
+  border: 0;
+  text-shadow: 0 1px 3px var(--color-night-950);
 }
-[data-star-scene='horizon'] .star-sky {
-  mask-image: linear-gradient(black 91%, transparent);
+.forward {
+  text-shadow: none;
 }
-[data-star-scene='horizon'] .star-plane {
-  left: 0;
-  top: 82%;
-  width: max(100cqw, 177.69cqh);
-  transform: translateY(-82%);
+:is([data-design='horizon'], [data-design='horizon-galaxy']) .field {
+  background: color-mix(in srgb, var(--color-night-950) 36%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 40%, transparent);
+  border-radius: 10px;
+  padding-inline: 12px;
 }
-[data-star-scene='horizon'] .star-sky:after {
-  background:
-    radial-gradient(ellipse 42% 34% at 23% 39%, rgb(1 6 19 / 60%), transparent),
-    linear-gradient(rgb(1 6 19 / 33%), transparent 65%);
+:is([data-design='horizon'], [data-design='horizon-galaxy']) .field[aria-invalid='true'] {
+  border-color: var(--color-red-300);
 }
-/* A soft neutral mask attenuates only the photographed point of light. */
-[data-star-scene='horizon'] .star-plane i {
-  background: radial-gradient(circle, rgb(0 3 12 / 57%) 0%, rgb(0 3 12 / 40%) 22%, transparent 62%);
-  opacity: 0;
+[data-design='horizon-panel'] .field {
+  background: color-mix(in srgb, var(--color-night-950) 50%, transparent);
+}
+[data-design='horizon-previous'] .field {
+  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
 }
 @media (max-width: 960px) {
-  [data-star-scene='horizon'] .star-sky:after {
+  .intro {
+    padding-bottom: clamp(50px, 10vw, 85px);
+  }
+  .star-sky {
+    height: clamp(566px, 22vw + 500px, 710px);
+  }
+  .star-sky:after {
     background:
       radial-gradient(ellipse 85% 30% at 48% 47%, rgb(2 8 25 / 67%), transparent),
       linear-gradient(rgb(1 6 19 / 42%), transparent 65%);
   }
 }
 
-[data-star-scene='horizon'] .birth {
-  background: transparent;
-  border: 0;
-  text-shadow: 0 1px 3px var(--color-night-950);
-}
-[data-star-scene='horizon'] .forward {
-  text-shadow: none;
-}
-[data-design='horizon'] .field {
-  background: color-mix(in srgb, var(--color-night-950) 36%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-moon-300) 40%, transparent);
-  border-radius: 10px;
-  padding-inline: 12px;
-}
-[data-design='horizon'] .field[aria-invalid='true'] {
-  border-color: var(--color-red-300);
-}
-[data-design='horizon-panel'] .field {
-  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
-}
-[data-design='sol'] .birth {
-  background: color-mix(in srgb, var(--color-night-950) 58%, transparent);
-}
-@media (max-width: 960px) {
-  [data-design='sol'] .birth {
-    width: min(100%, 372px);
-  }
-  [data-star-scene='horizon'] .intro {
-    padding-bottom: clamp(50px, 10vw, 85px);
-  }
-  [data-star-scene='horizon'] .star-sky {
-    height: clamp(566px, 22vw + 500px, 710px);
-  }
-}
-
-/* The reading font stays independent from the display font in both layouts. */
-[data-typography] main {
+/* The reading font stays independent from the display font across variants. */
+.universe main {
   font-family: 'Geist Variable', var(--font-sans);
 }
 [data-typography] :is(.intro h1, .intro em, .birth h2, .guide h2) {
@@ -1109,7 +945,7 @@ summary {
   .switcher {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .switcher button {
     white-space: normal;
@@ -1118,7 +954,7 @@ summary {
   .mast-actions {
     gap: 4px;
   }
-  [data-star-scene='horizon'] .intro {
+  .intro {
     padding-bottom: 42px;
   }
 }
@@ -1138,7 +974,7 @@ summary {
   .design-controls {
     top: 58px;
   }
-  [data-typography] .hero {
+  .hero {
     padding-top: 42px;
   }
 }
