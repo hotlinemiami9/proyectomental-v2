@@ -224,10 +224,16 @@ test('centres the landing content and allows it to grow on short screens', async
   ).toBeLessThan(1)
 
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
-  const stacked = await bounds()
-  expect(stacked.intro.y + stacked.intro.height).toBeLessThan(stacked.form.y)
-  expect(Math.abs(stacked.form.x + stacked.form.width / 2 - 720)).toBeLessThan(1)
-  expect(stacked.form.y + stacked.form.height).toBeLessThan(stacked.explore.y)
+  for (const [width, height] of [
+    [1440, 900],
+    [1024, 540],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const { intro, form, explore } = await bounds()
+    expect(intro.x + intro.width).toBeLessThan(form.x)
+    expect(Math.abs(intro.y + intro.height / 2 - (form.y + form.height / 2))).toBeLessThan(1)
+    expect(form.y + form.height).toBeLessThan(explore.y)
+  }
 
   for (const [width, height] of [
     [390, 1050],
