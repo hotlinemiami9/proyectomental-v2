@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte panel comparten el formulario y la carta. La versión se guarda en `pm.design` y la tipografía de Horizonte en `pm.horizonTypography`.
+- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Horizonte y Horizonte panel comparten el formulario y la carta. La versión se guarda en `pm.design` y las tipografías de Horizonte en `pm.horizonTypography` y `pm.horizonBodyTypography`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -112,4 +112,4 @@ Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.
 
 En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte el texto lleva una sombra discreta y cada campo tiene un fondo translúcido. El paisaje se ve entre los campos.
 
-Horizonte panel recupera el formulario con recuadro. Las dos versiones permiten comparar Manrope, Georgia y Fraunces en los títulos con la misma imagen. La barra superior puede plegarse para ocultar los controles visuales y dejar a mano el inicio y las cartas guardadas.
+Horizonte panel recupera el formulario con recuadro. Las dos versiones permiten combinar Manrope, Inter, la fuente del sistema, Source Serif 4, Georgia y Fraunces en los títulos y el texto con la misma imagen. La barra superior puede plegarse para ocultar los controles visuales y dejar a mano el inicio y las cartas guardadas.

@@ -1,6 +1,8 @@
 @import '@fontsource-variable/fraunces/standard.css';
 @import '@fontsource-variable/fraunces/standard-italic.css';
 @import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
@@ -165,13 +167,27 @@ summary {
   gap: 6px;
 }
 .typography-picker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 344px);
   font-size: 12px;
   color: var(--color-moon-100);
 }
+.typography-picker > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 380px) {
+  .typography-picker > div {
+    display: grid;
+    gap: 2px;
+  }
+}
 .typography-picker select {
+  flex: 1;
+  min-width: 0;
   border: 1px solid var(--line);
   padding: 3px 8px;
   border-radius: 6px;
@@ -1089,28 +1105,19 @@ summary {
   }
 }
 
-/* Compare the same headings and landscape with either form treatment. */
-[data-typography='manrope'] {
-  --horizon-heading: var(--font-sans);
-  --horizon-heading-weight: 630;
-  --horizon-accent-style: normal;
+/* The reading font stays independent from the display font in both layouts. */
+[data-typography] main {
+  font-family: var(--horizon-body);
 }
-[data-typography='georgia'] {
-  --horizon-heading: Georgia, 'Times New Roman', serif;
-  --horizon-heading-weight: 400;
-  --horizon-accent-style: normal;
-}
-[data-typography='fraunces'] {
-  --horizon-heading: var(--font-serif);
-  --horizon-heading-weight: 420;
-  --horizon-accent-style: italic;
-}
-[data-typography] :is(.intro h1, .intro em, .birth h2) {
+[data-typography] :is(.intro h1, .intro em, .birth h2, .guide h2) {
   font-family: var(--horizon-heading);
   font-weight: var(--horizon-heading-weight);
 }
 [data-typography] .intro em {
-  font-style: var(--horizon-accent-style);
+  font-style: normal;
+}
+[data-typography='fraunces'] .intro em {
+  font-style: italic;
 }
 [data-design='horizon-panel'] .birth {
   background: var(--glass);
@@ -1199,6 +1206,11 @@ summary {
   }
   .library-link {
     gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .universe[data-typography] {
+    --head: 191px;
   }
 }
 .universe[data-compact-nav] {
