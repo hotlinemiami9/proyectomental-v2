@@ -8,7 +8,6 @@ const variants = [
   ['aura', 'Aura'],
   ['sol', 'Sol'],
   ['galaxy', 'Vía Láctea'],
-  ['orion', 'Orión'],
   ['horizon', 'Horizonte'],
 ] as const
 </script>

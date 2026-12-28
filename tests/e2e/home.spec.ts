@@ -74,8 +74,15 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
+  await page.evaluate(() => localStorage.setItem('pm.design', 'orion'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Horizonte', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.getByRole('button', { name: 'Orión', exact: true })).toHaveCount(0)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Orión', 'Horizonte', 'Sol']) {
+  for (const name of ['Aura', 'Luna', 'Vía Láctea', 'Horizonte', 'Sol']) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -92,11 +99,11 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
-  for (const name of ['Vía Láctea', 'Horizonte', 'Orión']) {
+  for (const name of ['Vía Láctea', 'Horizonte']) {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.getByRole('button', { name, exact: true }).click()
     const plane = page.locator('.star-plane')
-    await expect(plane.locator(name === 'Orión' ? 'canvas' : 'img')).toBeVisible()
+    await expect(plane.locator('img')).toBeVisible()
     const light = plane.locator('i').first()
     await expect(light).toHaveCSS('animation-name', 'scintillate')
     await expect(plane.locator('i').nth(1)).not.toHaveCSS(
@@ -115,7 +122,7 @@ test('animates only the star highlights and respects reduced motion', async ({ p
     await expect(light).toHaveCSS('animation-name', 'none')
   }
   await page.getByRole('link', { name: 'Mis cartas' }).click()
-  await expect(page.locator('.star-plane canvas')).toBeVisible()
+  await expect(page.locator('.star-plane img')).toBeVisible()
   await page.getByRole('button', { name: 'Luna', exact: true }).click()
   await expect(page.locator('.star-sky')).toHaveCount(0)
 })

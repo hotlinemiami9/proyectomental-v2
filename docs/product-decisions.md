@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Una identidad nocturna con seis versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea, Orión y Horizonte comparten el formulario y la carta. Solo la preferencia visual se guarda en `pm.design`.
+- Una identidad nocturna con cinco versiones comparables desde el menú superior. Luna, Aura, Sol, Vía Láctea y Horizonte comparten el formulario y la carta. Solo la preferencia visual se guarda en `pm.design`.
 - Subtle cinematic motion, with reduced-motion support.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
@@ -101,7 +101,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
 
-## Criterios de interfaz para las seis versiones
+## Criterios de interfaz para las cinco versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar el orden de los pasos.
 - Cada paso presenta un título, el progreso y una acción principal. La ayuda sobre la hora aproximada aparece al seleccionarla. Los errores se asocian al campo correspondiente.
@@ -109,3 +109,5 @@ Decisions captured during the initial discovery interview. Change them through a
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
+
+En Sol el formulario se sitúa a un lado en pantallas amplias para dejar el centro de la imagen a la vista. En Horizonte los campos se apoyan directamente sobre el paisaje, con un degradado local para mantener el contraste.

@@ -2,7 +2,8 @@
 const design = useState('design', () => 'luna')
 onMounted(() => {
   try {
-    design.value = localStorage.getItem('pm.design') || 'luna'
+    const savedDesign = localStorage.getItem('pm.design')
+    design.value = savedDesign === 'orion' ? 'horizon' : savedDesign || 'luna'
   } catch {
     /* Storage is optional. */
   }
@@ -19,7 +20,7 @@ watch(design, (value) => {
   <UApp>
     <div class="universe dark" :data-design="design">
       <LazyStarSky
-        v-if="design === 'orion' || design === 'galaxy' || design === 'horizon'"
+        v-if="design === 'galaxy' || design === 'horizon'"
         :key="design"
         :design="design"
       />

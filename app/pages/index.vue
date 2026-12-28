@@ -3,7 +3,6 @@ import { typeLabels } from '~/data/chart-labels'
 import { typeContent } from '~/data/interpretations'
 
 const { t } = useI18n()
-const design = useState<string>('design')
 
 useSeoMeta({
   title: formatPageTitle('Tu carta de Diseño Humano'),
@@ -41,12 +40,6 @@ const types = Object.entries(typeContent)
         <p>{{ content.body }}</p>
       </details>
       <UButton to="#birth" variant="link" icon="i-lucide-arrow-up">Volver al formulario</UButton>
-      <a
-        v-if="design === 'orion'"
-        href="/orion-creditos.txt"
-        class="block text-xs text-moon-500 underline-offset-4 hover:underline"
-        >Datos estelares de HYG · Créditos y licencia</a
-      >
     </section>
   </main>
 </template>
