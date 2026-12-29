@@ -117,3 +117,5 @@ Horizonte tiene campos redondeados al 14 % de opacidad. Horizonte archivo recupe
 En escritorio, Horizonte centra el bloque del título y el formulario entre sí. Archivo alinea el título con el encabezado del formulario. Vía Láctea coloca el título a la izquierda y el formulario a la derecha, centrados entre sí. En móviles, las tres variantes se apilan y la página crece si hace falta.
 
 La fecha y la hora admiten escritura directa y selección por columnas desde los iconos de calendario y reloj. Los cambios del selector se aplican al aceptar. El día se ajusta al mes y al año elegidos.
+
+Los selectores de fecha y hora comparten la transparencia y el desenfoque del buscador de localidades. Cada columna conserva su desplazamiento al cambiar otra. En pantallas táctiles, el difuminado de los extremos indica que hay más opciones. En escritorio, la barra aparece al pasar el puntero o navegar con el teclado.

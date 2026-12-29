@@ -34,10 +34,10 @@ const columns = computed(() =>
       ]
     : [column('hour', 'Horas', 0, 23), column('minute', 'Minutos', 0, 59)],
 )
-const lists = useTemplateRef<HTMLElement[]>('lists')
+const columnsEl = useTemplateRef<HTMLElement>('columnsEl')
 function center() {
   nextTick(() =>
-    lists.value?.forEach((list) => {
+    columnsEl.value?.querySelectorAll<HTMLElement>('[role=listbox]').forEach((list) => {
       const item = list.querySelector<HTMLElement>('[aria-selected=true]')
       if (item) list.scrollTop = item.offsetTop - (list.clientHeight - item.offsetHeight) / 2
     }),
@@ -61,7 +61,6 @@ function pick(key: Part, n: number) {
   parts[key] = n
   parts.month = Math.min(parts.month, maxMonth.value)
   parts.day = Math.min(parts.day, maxDay.value)
-  center()
 }
 let digits = ''
 let lastKey = ''
@@ -99,7 +98,11 @@ function navigate(event: KeyboardEvent, col: ReturnType<typeof column>) {
       if (n < col.min || n > col.max) return
   }
   event.preventDefault()
-  if (event.key !== 'Enter') pick(col.key, Math.max(col.min, Math.min(n, col.max)))
+  if (event.key !== 'Enter') {
+    pick(col.key, Math.max(col.min, Math.min(n, col.max)))
+    const list = event.currentTarget as HTMLElement
+    nextTick(() => list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }))
+  }
 }
 function confirmChoice() {
   emit(
@@ -117,11 +120,16 @@ function confirmChoice() {
       <UIcon :name="date ? 'i-lucide-calendar-days' : 'i-lucide-clock'" />
     </button>
     <template #content>
-      <div class="picker-columns" :class="{ 'picker-date': date }" @vue:mounted="center">
+      <div
+        ref="columnsEl"
+        class="picker-columns"
+        :class="{ 'picker-date': date }"
+        @vue:mounted="center"
+      >
         <div v-for="col in columns" :key="col.key">
           <div class="picker-label">{{ col.label }}</div>
-          <div
-            ref="lists"
+          <UScrollArea
+            :shadow="{ size: 14 }"
             role="listbox"
             tabindex="0"
             :aria-label="col.label"
@@ -138,7 +146,7 @@ function confirmChoice() {
             >
               {{ col.key === 'month' ? months[n - 1] : pad(n) }}
             </div>
-          </div>
+          </UScrollArea>
         </div>
       </div>
       <div class="picker-actions">
