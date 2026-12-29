@@ -62,7 +62,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
 - El menú Cielo permite comparar Original, Natural, Atmosférico (inicial), Nocturno e Intenso sin cambiar el formulario. La intensidad, la velocidad, el porcentaje de estrellas animadas y el resplandor se guardan en `pm.sky` para este navegador. Restablecer recupera los valores del modo seleccionado. La preferencia de movimiento reducido mantiene el cielo estático.
 - Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
-- Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural.
+- Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. El menú Cielo permite comparar el desvanecimiento original, lineal uniforme, de cabeza a cola, de cola a cabeza y desde los extremos al centro. La opción elegida se guarda en `pm.meteorFade`.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
 - CSS/canvas visuals, no stock photography.
@@ -106,7 +106,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Criterios de interfaz para las cuatro versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
-- Todos los campos se muestran en el mismo formulario. La fecha se muestra como DD/MM/AAAA y la hora en formato de 24 horas. La ciudad de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
+- Todos los campos se muestran en el mismo formulario. La fecha y la hora insertan automáticamente los separadores de DD/MM/AAAA y HH:MM en formato de 24 horas. Los rangos se comprueban al escribir y los datos incompletos al salir del campo. El lugar de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
 - La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 

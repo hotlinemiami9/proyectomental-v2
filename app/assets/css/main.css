@@ -1170,11 +1170,25 @@ summary {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
+  .sky-panel .meteor-fade,
   .meteor-rate,
   .meteor-controls,
   .meteor {
     display: none;
   }
+}
+.meteor-fade {
+  display: block;
+  margin-top: 10px;
+}
+.meteor-fade select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 30%, transparent);
+  border-radius: 6px;
+  background: var(--color-night-900);
 }
 .meteor-rate {
   margin-top: 10px;
@@ -1232,11 +1246,16 @@ summary {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px;
-  background: color-mix(in srgb, var(--color-night-950) 58%, transparent);
-  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--color-night-950) 30%, transparent);
+  backdrop-filter: blur(9px);
   border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-night-950) 26%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-night-950) 14%, transparent);
+}
+/* Keep the light submit button from showing through a downward list. */
+.birth:has(.place-popup:not(.place-above)) .actions {
+  opacity: 0;
+  pointer-events: none;
 }
 .place-popup.place-above {
   inset: auto 0 calc(100% + 6px);

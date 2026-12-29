@@ -2,7 +2,8 @@
 import { useChartsStore } from '~/stores/charts'
 import type { LocationResult } from '~/types/location'
 import type { ChartData } from '~/types/chart'
-import { formatBirthDate, parseBirthDate, parseBirthTime } from '~~/shared/utils/birth-formats'
+import { entryError, formatEntry, type BirthField } from '~/utils/birth-entry'
+import { parseBirthDate, parseBirthTime } from '~~/shared/utils/birth-formats'
 
 const store = useChartsStore()
 const hydrated = ref(false)
@@ -23,24 +24,46 @@ onMounted(() => {
   hydrated.value = true
 })
 
-const today = new Date().toISOString().slice(0, 10)
-
-function normalizeDateField() {
-  const date = parseBirthDate(form.date)
-  if (date) form.date = formatBirthDate(date)
+function editEntry(field: BirthField, event: Event) {
+  const input = event.target as HTMLInputElement
+  const raw = input.value
+  const cursor = input.selectionStart ?? raw.length
+  const previous = form[field]
+  const next = formatEntry(field, raw.trim(), cursor < raw.length)
+  if (
+    (event as InputEvent).inputType === 'deleteContentBackward' &&
+    '/:'.includes(previous[cursor] ?? ' ') &&
+    raw.length === previous.length - 1 &&
+    cursor < raw.length
+  ) {
+    input.value = previous
+    input.setSelectionRange(cursor, cursor)
+    return
+  }
+  if (next === null) {
+    input.value = previous
+    const position = Math.max(0, cursor + previous.length - raw.length)
+    input.setSelectionRange(position, position)
+    return
+  }
+  form[field] = next
+  if (raw !== next) {
+    input.value = next
+    const position = Math.max(0, cursor + next.length - raw.length)
+    input.setSelectionRange(position, position)
+  }
+  errors[field] = entryError(field, next, false)
 }
 
-function normalizeTimeField() {
-  const time = parseBirthTime(form.time)
-  if (time) form.time = time
+function finishEntry(field: BirthField) {
+  form[field] = formatEntry(field, form[field]) ?? form[field]
+  errors[field] = entryError(field, form[field], true)
 }
 
-function validateDetails(date: string | null, time: string | null) {
+function validateDetails() {
   errors.name = form.name.trim() ? '' : 'Escribe tu nombre.'
-  errors.date = date ? '' : form.date ? 'Fecha no válida.' : 'Escribe la fecha.'
-  if (date && date > today) errors.date = 'Fecha futura.'
-  if (date && date < '1900-01-01') errors.date = 'Desde 1900.'
-  errors.time = time ? '' : form.time ? 'De 00:00 a 23:59.' : 'Escribe la hora.'
+  errors.date = entryError('date', form.date, true)
+  errors.time = entryError('time', form.time, true)
   return !errors.name && !errors.date && !errors.time
 }
 
@@ -65,7 +88,7 @@ async function submit() {
   const location = selectedLocation.value
   const date = parseBirthDate(form.date)
   const time = parseBirthTime(form.time)
-  const detailsValid = validateDetails(date, time)
+  const detailsValid = validateDetails()
   const cityValid = validateCity()
   if (!detailsValid || !cityValid || !location || !date || !time) {
     await focusFirstError()
@@ -123,7 +146,7 @@ async function submit() {
             type="text"
             maxlength="80"
             autocomplete="name"
-            placeholder="Ej. Ana"
+            placeholder="Nombre y apellidos"
             @input="errors.name = ''"
           />
           <p id="error-name" role="alert" class="field-error">
@@ -136,7 +159,7 @@ async function submit() {
             <label for="birth-date" class="field-title">Fecha</label>
             <input
               id="birth-date"
-              v-model="form.date"
+              :value="form.date"
               :aria-invalid="Boolean(errors.date)"
               :aria-describedby="errors.date ? 'error-date' : undefined"
               class="field"
@@ -144,10 +167,9 @@ async function submit() {
               type="text"
               inputmode="numeric"
               autocomplete="bday"
-              maxlength="10"
               placeholder="DD/MM/AAAA"
-              @input="errors.date = ''"
-              @blur="normalizeDateField"
+              @input="editEntry('date', $event)"
+              @blur="finishEntry('date')"
             />
             <p id="error-date" role="alert" class="field-error">
               {{ errors.date }}
@@ -157,17 +179,16 @@ async function submit() {
             <label for="birth-time" class="field-title">Hora (24h)</label>
             <input
               id="birth-time"
-              v-model="form.time"
+              :value="form.time"
               :aria-invalid="Boolean(errors.time)"
               :aria-describedby="errors.time ? 'error-time' : undefined"
               class="field"
               required
               type="text"
               inputmode="numeric"
-              maxlength="5"
               placeholder="HH:MM"
-              @input="errors.time = ''"
-              @blur="normalizeTimeField"
+              @input="editEntry('time', $event)"
+              @blur="finishEntry('time')"
             />
             <p id="error-time" role="alert" class="field-error">
               {{ errors.time }}

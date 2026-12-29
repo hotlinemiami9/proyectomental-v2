@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { createMeteor } from '~/utils/meteor'
+import { createMeteor, fadeModes, useMeteorFade } from '~/utils/meteor'
+const fade = useMeteorFade()
 const rate = useState('meteor-preview-rate', () => 100)
 const enabled = useState<boolean>('meteors', () => true)
 const preview = useState('meteor-preview', () => 0)
@@ -58,6 +59,7 @@ function launch(test: boolean) {
     sample(470, 760),
     sample(0.82, 1.1),
     sample(0, Math.PI * 2),
+    fade.value,
   )
   // Scale the entire preview clock so motion, diffusion and fading stay in sync.
   let previous = performance.now()
@@ -76,6 +78,8 @@ function refresh() {
 }
 onMounted(() => {
   try {
+    const saved = localStorage.getItem('pm.meteorFade')
+    fade.value = fadeModes.find((mode) => mode === saved) ?? 'original'
     enabled.value = localStorage.getItem('pm.meteors') !== 'off'
   } catch {
     /* Optional storage. */
@@ -88,6 +92,13 @@ onMounted(() => {
     schedule()
   })
   observer.observe(canvas.value!.parentElement!)
+})
+watch(fade, (mode) => {
+  try {
+    localStorage.setItem('pm.meteorFade', mode)
+  } catch {
+    /* Optional storage. */
+  }
 })
 watch(enabled, () => {
   try {

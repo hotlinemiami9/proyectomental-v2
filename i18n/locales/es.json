@@ -20,6 +20,14 @@
     "reset": "Restablecer",
     "meteors": "Estrellas fugaces",
     "preview": "Probar una",
+    "fadeLabel": "Desvanecimiento",
+    "fade": {
+      "original": "Original",
+      "linear": "Lineal uniforme",
+      "headFirst": "Cabeza a cola",
+      "tailFirst": "Cola a cabeza",
+      "endsFirst": "Extremos al centro"
+    },
     "previewSpeed": "Velocidad de prueba",
     "reduced": "El movimiento reducido del dispositivo mantiene el cielo estático."
   }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { fadeModes, useMeteorFade } from '~/utils/meteor'
 import { skyModes, skyPreset, type SkySettings } from '~/utils/sky-settings'
 
+const fade = useMeteorFade()
 const rate = useState('meteor-preview-rate', () => 100)
 const sky = useState<SkySettings>('sky')
 const meteors = useState('meteors', () => true)
@@ -53,6 +55,14 @@ const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.titl
         <USwitch v-model="meteors" :label="t('sky.meteors')" size="sm" />
         <button type="button" @click="showMeteor">{{ t('sky.preview') }}</button>
       </div>
+      <label class="meteor-fade">
+        {{ t('sky.fadeLabel') }}
+        <select v-model="fade">
+          <option v-for="mode in fadeModes" :key="mode" :value="mode">
+            {{ t('sky.fade.' + mode) }}
+          </option>
+        </select>
+      </label>
       <label class="sky-slider meteor-rate">
         {{ t('sky.previewSpeed') }}
         <span aria-hidden="true">{{ rate }} %</span>
