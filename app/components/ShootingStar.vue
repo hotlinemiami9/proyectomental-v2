@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { createMeteor, meteorStyles, useMeteorStyle } from '~/utils/meteor-styles'
-const style = useMeteorStyle()
+import { createMeteor } from '~/utils/meteor'
+const rate = useState('meteor-preview-rate', () => 100)
 const enabled = useState<boolean>('meteors', () => true)
 const preview = useState('meteor-preview', () => 0)
 const canvas = useTemplateRef('trail')
@@ -24,7 +24,6 @@ function schedule(test = false) {
 }
 
 function launch(test: boolean) {
-  const kind = style.value
   const sample = test ? (min: number, max: number) => (min + max) / 2 : random
   const el = canvas.value
   const ctx = el?.getContext('2d')
@@ -54,16 +53,19 @@ function launch(test: boolean) {
   el.style.transform = 'rotate(' + Math.atan2(dy, direction * dx) + 'rad)'
   const render = createMeteor(
     ctx,
-    kind,
     length,
     scale,
     sample(470, 760),
     sample(0.82, 1.1),
     sample(0, Math.PI * 2),
   )
-  const start = performance.now()
+  // Scale the entire preview clock so motion, diffusion and fading stay in sync.
+  let previous = performance.now()
+  let elapsed = 0
   function draw(now: number) {
-    if (!render(Math.max(0, now - start))) return schedule()
+    elapsed += Math.max(0, now - previous) * (test ? rate.value / 100 : 1)
+    previous = now
+    if (!render(elapsed)) return schedule()
     frame = requestAnimationFrame(draw)
   }
   frame = requestAnimationFrame(draw)
@@ -74,8 +76,6 @@ function refresh() {
 }
 onMounted(() => {
   try {
-    const saved = localStorage.getItem('pm.meteorStyle')
-    style.value = meteorStyles.find((id) => id === saved) ?? 'classic'
     enabled.value = localStorage.getItem('pm.meteors') !== 'off'
   } catch {
     /* Optional storage. */
@@ -88,13 +88,6 @@ onMounted(() => {
     schedule()
   })
   observer.observe(canvas.value!.parentElement!)
-})
-watch(style, (value) => {
-  try {
-    localStorage.setItem('pm.meteorStyle', value)
-  } catch {
-    /* Optional storage. */
-  }
 })
 watch(enabled, () => {
   try {

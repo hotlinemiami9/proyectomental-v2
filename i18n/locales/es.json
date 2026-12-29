@@ -20,10 +20,7 @@
     "reset": "Restablecer",
     "meteors": "Estrellas fugaces",
     "preview": "Probar una",
-    "meteorStyle": "Tipo de estrella fugaz",
-    "classic": "Original",
-    "persistent": "Estela persistente",
-    "flare": "Destello final",
+    "previewSpeed": "Velocidad de prueba",
     "reduced": "El movimiento reducido del dispositivo mantiene el cielo estático."
   }
 }

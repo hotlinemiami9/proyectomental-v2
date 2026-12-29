@@ -308,7 +308,7 @@ test('adjusts the sky independently of the form and restores the current preset'
     await lights.first().evaluate((el) => getComputedStyle(el, '::before').animationName),
   ).toBe('scintillate')
   const count = await lights.count()
-  const slider = (name: string) => page.getByRole('slider', { name })
+  const slider = (name: string) => page.getByRole('slider', { name, exact: true })
   await slider('Velocidad').press('End')
   expect(
     await lights.first().evaluate((el) => getComputedStyle(el, '::before').animationDuration),
@@ -433,31 +433,31 @@ test('previews a single meteor with automatic appearances turned off', async ({ 
   await expect(canvas).toBeHidden()
 })
 
-test('compares meteor styles along one path without changing twinkle settings', async ({
-  page,
-}) => {
+test('slows the entire persistent trail without changing the twinkle speed', async ({ page }) => {
   await page.goto('/')
   const canvas = page.locator('canvas.meteor')
   await expect(canvas).toHaveAttribute('width', '0')
   const trigger = page.getByRole('button', { name: 'Cielo', exact: true })
-  const picker = page.getByRole('combobox', { name: 'Tipo de estrella fugaz' })
-  let path = ''
-  for (const id of ['classic', 'persistent', 'flare']) {
-    await trigger.click()
-    await expect(picker.locator('option')).toHaveCount(3)
-    await picker.selectOption(id)
-    await page.getByRole('button', { name: 'Probar una' }).click()
-    await expect(canvas).not.toHaveAttribute('width', '0')
-    const geometry = await canvas.evaluate((el) => el.getAttribute('style'))
-    if (!path) path = geometry!
-    expect(geometry).toBe(path)
-    await expect(canvas).toHaveAttribute('width', '0')
-  }
-  await page.reload()
-  await page.locator('[data-hydrated="true"]').waitFor()
+  const rate = page.getByRole('slider', { name: 'Velocidad de prueba' })
+  const twinkle = page.getByRole('slider', { name: 'Velocidad', exact: true })
   await trigger.click()
-  await expect(picker).toHaveValue('flare')
-  await expect(page.locator('.star-plane')).toHaveAttribute('data-mode', 'atmospheric')
+  const speed = await twinkle.inputValue()
+  await expect(rate).toHaveValue('100')
+  await rate.press('Home')
+  await expect(rate).toHaveValue('5')
+  await page.getByRole('button', { name: 'Probar una' }).click()
+  await expect(canvas).not.toHaveAttribute('width', '0')
+  // A normal preview finishes in under two seconds, including the fading trail.
+  const start = await page.evaluate(() => performance.now())
+  await page.waitForFunction((t) => performance.now() - t > 2150, start)
+  await expect(canvas).not.toHaveAttribute('width', '0')
+  await trigger.click()
+  await expect(twinkle).toHaveValue(speed)
+  await expect(rate).toHaveValue('5')
+  await rate.press('End')
+  await expect(canvas).toHaveAttribute('width', '0')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(rate).toBeHidden()
 })
 
 test('keeps the title, fields and action stable throughout place selection', async ({ page }) => {
@@ -484,11 +484,16 @@ test('keeps the title, fields and action stable throughout place selection', asy
     const initial = await bounds()
     await page.locator('.forward').click()
     await expect(page.locator('#error-city')).toBeVisible()
+    await expect(page.locator('#birth-name')).toHaveCSS('outline-style', 'none')
+    const message = (await page.locator('#error-name').boundingBox())!
+    const label = (await page.locator('label[for="birth-date"]').boundingBox())!
+    expect(label.y - message.y - message.height).toBeGreaterThanOrEqual(10)
     expect(await bounds()).toEqual(initial)
     await place.scrollIntoViewIfNeeded()
     await place.fill('Madrid')
     await expect(page.getByRole('option').first()).toBeVisible()
     expect(await bounds()).toEqual(initial)
+    await expect(popup.locator('..')).toHaveCSS('backdrop-filter', /blur/)
     const menu = (await popup.locator('..').boundingBox())!
     expect(menu.y).toBeGreaterThanOrEqual(0)
     expect(menu.y + menu.height).toBeLessThanOrEqual(height)

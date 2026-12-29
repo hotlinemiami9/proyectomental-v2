@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { meteorStyles, useMeteorStyle } from '~/utils/meteor-styles'
 import { skyModes, skyPreset, type SkySettings } from '~/utils/sky-settings'
 
-const style = useMeteorStyle()
+const rate = useState('meteor-preview-rate', () => 100)
 const sky = useState<SkySettings>('sky')
 const meteors = useState('meteors', () => true)
 const preview = useState('meteor-preview', () => 0)
@@ -54,9 +53,19 @@ const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.titl
         <USwitch v-model="meteors" :label="t('sky.meteors')" size="sm" />
         <button type="button" @click="showMeteor">{{ t('sky.preview') }}</button>
       </div>
-      <select v-model="style" class="meteor-style" :aria-label="t('sky.meteorStyle')">
-        <option v-for="id in meteorStyles" :key="id" :value="id">{{ t('sky.' + id) }}</option>
-      </select>
+      <label class="sky-slider meteor-rate">
+        {{ t('sky.previewSpeed') }}
+        <span aria-hidden="true">{{ rate }} %</span>
+        <input
+          v-model.number="rate"
+          type="range"
+          min="5"
+          max="100"
+          step="5"
+          :style="{ '--fill': ((rate - 5) / 95) * 100 + '%' }"
+          :aria-valuetext="rate + ' %'"
+        />
+      </label>
       <p class="hidden motion-reduce:block">{{ t('sky.reduced') }}</p>
     </template>
   </UPopover>

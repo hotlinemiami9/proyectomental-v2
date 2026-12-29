@@ -238,6 +238,8 @@ summary {
   margin-top: 8px;
 }
 .sky-slider input {
+  outline-offset: -1px;
+  border-radius: 4px;
   width: 100%;
   height: 26px;
   accent-color: var(--color-moon-100);
@@ -324,7 +326,7 @@ summary {
 .personal-fields {
   display: grid;
   min-width: 0;
-  gap: 3px;
+  gap: 11px;
 }
 .field-title {
   font-size: 14px;
@@ -348,8 +350,18 @@ summary {
   color-scheme: dark;
 }
 .field:focus {
-  outline: 2px solid var(--color-aurora-300);
-  outline-offset: 1px;
+  outline: none;
+  --field-focus: var(--color-aurora-300);
+  box-shadow: inset 0 -1px var(--field-focus);
+}
+.field:focus[aria-invalid='true'] {
+  --field-focus: var(--color-red-300);
+}
+@media (forced-colors: active) {
+  .field:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
@@ -363,7 +375,7 @@ summary {
 }
 .actions {
   gap: 12px;
-  margin-top: 5px;
+  margin-top: 11px;
 }
 .forward {
   justify-content: center;
@@ -497,7 +509,7 @@ summary {
 @media (max-width: 370px) {
   .dates {
     grid-template-columns: 1fr;
-    row-gap: 3px;
+    row-gap: 11px;
   }
   .brand {
     font-size: 18px;
@@ -1002,6 +1014,14 @@ summary {
 [data-design='horizon-panel'] .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
 }
+.universe .birth .field:focus {
+  border-color: var(--field-focus);
+}
+:is([data-design='horizon'], [data-design='horizon-galaxy']) .field:focus {
+  box-shadow: none;
+  border-width: 2px;
+  padding-inline: 11px;
+}
 [data-design='horizon-galaxy'] .birth {
   background: color-mix(in srgb, var(--color-night-950) 38%, transparent);
   border-radius: 18px;
@@ -1150,21 +1170,14 @@ summary {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
-  .meteor-style,
+  .meteor-rate,
   .meteor-controls,
   .meteor {
     display: none;
   }
 }
-.meteor-style {
-  width: 100%;
+.meteor-rate {
   margin-top: 10px;
-  padding: 8px;
-  background: var(--color-night-900);
-  color: var(--color-moon-100);
-  border: 1px solid color-mix(in srgb, var(--color-moon-300) 30%, transparent);
-  border-radius: 6px;
-  font-size: 14px;
 }
 
 .field-error {
@@ -1219,10 +1232,11 @@ summary {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 4px;
-  background: var(--color-night-900);
+  background: color-mix(in srgb, var(--color-night-950) 58%, transparent);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--line);
   border-radius: 10px;
-  box-shadow: 0 8px 26px color-mix(in srgb, var(--color-night-950) 50%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--color-night-950) 26%, transparent);
 }
 .place-popup.place-above {
   inset: auto 0 calc(100% + 6px);
