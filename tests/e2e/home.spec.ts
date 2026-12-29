@@ -498,6 +498,36 @@ test('keeps the title, fields and action stable throughout place selection', asy
   }
 })
 
+test('keeps the combined form rows equally spaced with validation messages', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const gaps = () =>
+    page.locator('#birth').evaluate((form) => {
+      const bounds = (selector: string) => form.querySelector(selector)!.getBoundingClientRect()
+      const gap = (above: string, below: string) => bounds(below).top - bounds(above).bottom
+      const stacked = bounds('#birth-time').top > bounds('#birth-date').bottom
+      return [
+        gap('#birth-heading', '[for=birth-name]'),
+        gap('#birth-name', '[for=birth-date]'),
+        ...(stacked ? [gap('#birth-date', '[for=birth-time]')] : []),
+        gap('#birth-time', '[for=birth-city]'),
+        gap('#birth-city', '.forward'),
+        gap('[for=birth-name]', '#birth-name'),
+      ]
+    })
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await page.locator('[data-hydrated=true]').waitFor()
+    await page.getByRole('button', { name: 'Horizonte combinado', exact: true }).click()
+    await page.evaluate(() => document.fonts.ready)
+    const expected = width === 320 ? [33, 33, 33, 33, 33, 3] : [33, 33, 33, 33, 3]
+    expect(await gaps()).toEqual(expected)
+    await page.getByRole('button', { name: 'Calcular mi carta' }).click()
+    await expect(page.locator('#error-city')).toBeVisible()
+    expect(await gaps()).toEqual(expected)
+  }
+})
+
 test('formats and validates birth details while typing and editing', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()

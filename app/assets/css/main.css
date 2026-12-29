@@ -316,14 +316,23 @@ summary {
   border-radius: var(--radius);
 }
 .birth {
+  --form-heading-gap: 18px;
+  --form-row-gap: 11px;
+  --form-error-space: 1.7em;
   padding: var(--birth-padding);
   min-width: 0;
   background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
   border: 1px solid var(--line);
   border-radius: 4px;
 }
+[data-design='horizon-combined'] .birth {
+  --form-spacing: 33px;
+  --form-error-space: 22px;
+  --form-heading-gap: var(--form-spacing);
+  --form-row-gap: calc(var(--form-spacing) - var(--form-error-space));
+}
 .form-heading {
-  margin-bottom: 18px;
+  margin-bottom: var(--form-heading-gap);
 }
 .birth h2,
 .guide h2 {
@@ -333,7 +342,7 @@ summary {
 .personal-fields {
   display: grid;
   min-width: 0;
-  gap: 11px;
+  gap: var(--form-row-gap);
 }
 .field-title {
   font-size: 14px;
@@ -385,7 +394,7 @@ summary {
 }
 .actions {
   gap: 12px;
-  margin-top: 11px;
+  margin-top: var(--form-row-gap);
 }
 .forward {
   position: relative;
@@ -1102,7 +1111,7 @@ summary {
 }
 
 .field-error {
-  min-height: 1.7em;
+  min-height: var(--form-error-space);
   padding-top: 0.25em;
   color: var(--color-red-300);
   font-size: 13px;
