@@ -30,7 +30,7 @@ Decisions captured during the initial discovery interview. Change them through a
 
 - Dates from 1900 through today.
 - El formulario pide la hora exacta. Las cartas guardadas con hora aproximada conservan su indicación de incertidumbre.
-- City search with autocomplete and confirmation; country and region included.
+- «Lugar de nacimiento» admite ciudades y municipios. Las sugerencias se superponen al contenido y el valor elegido se edita en el mismo espacio. Cada campo reserva una línea de validación para mantener el título y el formulario estables.
 - Historical timezone resolved automatically without an extra confirmation screen.
 - Un formulario con los datos de nacimiento y una sola acción para calcular la carta.
 - Name is required; aliases are not used.

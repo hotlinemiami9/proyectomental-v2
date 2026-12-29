@@ -111,7 +111,7 @@ Las cuatro variantes comparten un paisaje de montaña visto desde tierra. Solo v
 
 La aplicación carga una vez la imagen local al abrir la página. El modo Original conserva la atenuación por CSS. Los demás combinan atenuación y resplandor con periodos independientes en cada estrella. En Atmosférico influyen también el contraste local y la cercanía al horizonte. La preferencia de movimiento reducido desactiva ambas animaciones. La capa decorativa queda fuera del gráfico exportado.
 
-Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
+Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Cada punto del recorrido conserva su instante de paso para calcular el brillo, el enfriamiento y la difusión de la estela. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
 
 ## Búsqueda de localidades
 

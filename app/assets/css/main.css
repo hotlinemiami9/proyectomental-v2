@@ -324,7 +324,7 @@ summary {
 .personal-fields {
   display: grid;
   min-width: 0;
-  gap: 14px;
+  gap: 3px;
 }
 .field-title {
   font-size: 14px;
@@ -363,7 +363,7 @@ summary {
 }
 .actions {
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 5px;
 }
 .forward {
   justify-content: center;
@@ -493,13 +493,11 @@ summary {
   .intro .lead {
     max-width: 360px;
   }
-  .personal-fields {
-    gap: 18px;
-  }
 }
 @media (max-width: 370px) {
   .dates {
     grid-template-columns: 1fr;
+    row-gap: 3px;
   }
   .brand {
     font-size: 18px;
@@ -1127,6 +1125,7 @@ summary {
 }
 
 .meteor {
+  mix-blend-mode: screen;
   position: absolute;
   height: 24px;
   max-width: none;
@@ -1166,4 +1165,82 @@ summary {
   border: 1px solid color-mix(in srgb, var(--color-moon-300) 30%, transparent);
   border-radius: 6px;
   font-size: 14px;
+}
+
+.field-error {
+  min-height: 1.7em;
+  padding-top: 0.25em;
+  color: var(--color-red-300);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.place-control {
+  position: relative;
+  margin-top: 3px;
+}
+.place-control .field {
+  margin-top: 0;
+}
+.place-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+.place-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.place-summary span + span {
+  color: var(--color-moon-300);
+  font-size: 14px;
+  max-width: 52%;
+  flex-shrink: 0;
+}
+.place-summary span + span::before {
+  content: '· ';
+}
+.place-summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.place-choice .iconify {
+  font-size: 16px;
+  color: var(--color-aurora-300);
+}
+.place-popup {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  z-index: 4;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  background: var(--color-night-900);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--color-night-950) 50%, transparent);
+}
+.place-popup.place-above {
+  inset: auto 0 calc(100% + 6px);
+}
+.place-popup li,
+.place-popup p {
+  padding: 8px 10px;
+  font-size: 15px;
+}
+.place-popup li {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.place-popup li:is(:hover, [aria-selected='true']) {
+  background: color-mix(in srgb, var(--color-aurora-300) 14%, transparent);
+}
+.place-popup small {
+  display: block;
+  color: var(--color-moon-300);
+  font-size: 13px;
 }

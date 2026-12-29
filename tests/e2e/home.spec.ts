@@ -24,11 +24,11 @@ test('calculates, saves and opens a chart', async ({ page }) => {
   await page.locator('#birth-name').fill('Prueba E2E')
   await page.locator('#birth-date').fill('15051990')
   await page.locator('#birth-time').fill('1430')
-  await page.getByLabel('Ciudad de nacimiento').fill('Madrid')
+  await page.getByLabel('Lugar de nacimiento').fill('Madrid')
   await expect(page.locator('#birth-date')).toHaveValue('15/05/1990')
   await expect(page.locator('#birth-time')).toHaveValue('14:30')
   await page
-    .getByRole('button', { name: /Madrid/ })
+    .getByRole('option', { name: /Madrid/ })
     .first()
     .click()
   await page.getByRole('button', { name: 'Calcular mi carta' }).click()
@@ -342,19 +342,17 @@ test('directs keyboard users to invalid fields and city selection', async ({ pag
   await expect(page.getByText('Elige una localidad de los resultados.')).toHaveCount(0)
   await submit.click()
   await expect(page.getByLabel('Nombre')).toBeFocused()
-  await expect(page.getByLabel('Nombre')).toHaveAccessibleDescription(
-    'Escribe el nombre que aparecerá en la carta.',
-  )
+  await expect(page.getByLabel('Nombre')).toHaveAccessibleDescription('Escribe tu nombre.')
   await page.getByLabel('Nombre').fill('Ejemplo')
   await page.getByLabel('Fecha').fill('15/05/1990')
   await page.getByLabel('Hora (24h)', { exact: true }).fill('14:30')
   await submit.click()
-  const city = page.getByRole('searchbox', { name: 'Ciudad de nacimiento' })
+  const city = page.getByRole('combobox', { name: 'Lugar de nacimiento' })
   await expect(city).toBeFocused()
-  await expect(city).toHaveAccessibleDescription('Selecciona una ciudad de la lista.')
+  await expect(city).toHaveAccessibleDescription('Elige un lugar de la lista.')
   await city.fill('Teguise')
   await page
-    .getByRole('button', { name: /Teguise/ })
+    .getByRole('option', { name: /Teguise/ })
     .first()
     .click()
   const changeCity = page.getByRole('button', { name: 'Cambiar lugar' })
@@ -371,10 +369,10 @@ test('compares the four forms without losing birth data', async ({ page }) => {
   await page.getByLabel('Nombre').fill('Ejemplo')
   await page.getByLabel('Fecha').fill('15/05/1990')
   await page.getByLabel('Hora (24h)', { exact: true }).fill('14:30')
-  const city = page.getByRole('searchbox', { name: 'Ciudad de nacimiento' })
+  const city = page.getByRole('combobox', { name: 'Lugar de nacimiento' })
   await city.fill('Teguise')
   await page
-    .getByRole('button', { name: /Teguise/ })
+    .getByRole('option', { name: /Teguise/ })
     .first()
     .click()
   await page.evaluate(() => document.fonts.ready)
@@ -460,4 +458,48 @@ test('compares meteor styles along one path without changing twinkle settings', 
   await trigger.click()
   await expect(picker).toHaveValue('flare')
   await expect(page.locator('.star-plane')).toHaveAttribute('data-mode', 'atmospheric')
+})
+
+test('keeps the title, fields and action stable throughout place selection', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated=true]').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const bounds = () =>
+    page.evaluate(() =>
+      Array.from(document.querySelectorAll('.intro, #birth, .field, .forward'), (el) => {
+        const r = el.getBoundingClientRect()
+        return [r.x + scrollX, r.y + scrollY, r.width, r.height]
+      }),
+    )
+  const place = page.getByRole('combobox', { name: 'Lugar de nacimiento' })
+  const popup = page.getByRole('listbox')
+  for (const [width, height] of [
+    [1280, 720],
+    [1440, 1000],
+    [375, 800],
+    [320, 568],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => window.scrollTo(0, 0))
+    const initial = await bounds()
+    await page.locator('.forward').click()
+    await expect(page.locator('#error-city')).toBeVisible()
+    expect(await bounds()).toEqual(initial)
+    await place.scrollIntoViewIfNeeded()
+    await place.fill('Madrid')
+    await expect(page.getByRole('option').first()).toBeVisible()
+    expect(await bounds()).toEqual(initial)
+    const menu = (await popup.locator('..').boundingBox())!
+    expect(menu.y).toBeGreaterThanOrEqual(0)
+    expect(menu.y + menu.height).toBeLessThanOrEqual(height)
+    await place.press('Escape')
+    await expect(popup).toBeHidden()
+    await place.press('ArrowDown')
+    await expect(place).toHaveAttribute('aria-activedescendant', 'place-0')
+    await place.press('Enter')
+    await expect(page.getByRole('button', { name: 'Cambiar lugar' })).toBeFocused()
+    expect(await bounds()).toEqual(initial)
+    await page.getByRole('button', { name: 'Cambiar lugar' }).click()
+    expect(await bounds()).toEqual(initial)
+  }
 })
