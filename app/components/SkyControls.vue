@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { meteorStyles, useMeteorStyle } from '~/utils/meteor-styles'
 import { skyModes, skyPreset, type SkySettings } from '~/utils/sky-settings'
 
+const style = useMeteorStyle()
 const sky = useState<SkySettings>('sky')
 const meteors = useState('meteors', () => true)
 const preview = useState('meteor-preview', () => 0)
@@ -52,6 +54,9 @@ const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.titl
         <USwitch v-model="meteors" :label="t('sky.meteors')" size="sm" />
         <button type="button" @click="showMeteor">{{ t('sky.preview') }}</button>
       </div>
+      <select v-model="style" class="meteor-style" :aria-label="t('sky.meteorStyle')">
+        <option v-for="id in meteorStyles" :key="id" :value="id">{{ t('sky.' + id) }}</option>
+      </select>
       <p class="hidden motion-reduce:block">{{ t('sky.reduced') }}</p>
     </template>
   </UPopover>

@@ -1140,6 +1140,9 @@ summary {
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--color-moon-300) 24%, transparent);
 }
+.meteor-controls label {
+  color: var(--color-moon-100);
+}
 .meteor-controls > button {
   font-size: 13px;
   color: var(--color-moon-300);
@@ -1148,8 +1151,19 @@ summary {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
+  .meteor-style,
   .meteor-controls,
   .meteor {
     display: none;
   }
+}
+.meteor-style {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: var(--color-night-900);
+  color: var(--color-moon-100);
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 30%, transparent);
+  border-radius: 6px;
+  font-size: 14px;
 }

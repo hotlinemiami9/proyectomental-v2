@@ -434,3 +434,29 @@ test('previews a single meteor with automatic appearances turned off', async ({ 
   await expect(toggle).toBeHidden()
   await expect(canvas).toBeHidden()
 })
+
+test('compares meteor styles along one path without changing twinkle settings', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const canvas = page.locator('canvas.meteor')
+  await expect(canvas).toHaveAttribute('width', '0')
+  const trigger = page.getByRole('button', { name: 'Cielo', exact: true })
+  const picker = page.getByRole('combobox', { name: 'Tipo de estrella fugaz' })
+  let path = ''
+  for (const id of ['classic', 'swift', 'persistent', 'flare', 'fragments']) {
+    await trigger.click()
+    await picker.selectOption(id)
+    await page.getByRole('button', { name: 'Probar una' }).click()
+    await expect(canvas).not.toHaveAttribute('width', '0')
+    const geometry = await canvas.evaluate((el) => el.getAttribute('style'))
+    if (!path) path = geometry!
+    expect(geometry).toBe(path)
+    await expect(canvas).toHaveAttribute('width', '0')
+  }
+  await page.reload()
+  await page.locator('[data-hydrated="true"]').waitFor()
+  await trigger.click()
+  await expect(picker).toHaveValue('fragments')
+  await expect(page.locator('.star-plane')).toHaveAttribute('data-mode', 'atmospheric')
+})
