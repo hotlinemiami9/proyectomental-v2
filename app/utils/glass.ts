@@ -1,12 +1,12 @@
 import type { Design } from './designs'
-import { profiles, type Profile } from './glass-geometry'
+import { profiles, type GlassFinish, type Profile } from './glass-geometry'
 
 // Supersample the small curved surfaces, not the whole background.
 export const scale = 4
 export const padding = 40
 
 export interface GlassInput {
-  design: Design
+  finish: GlassFinish
   width: number
   height: number
   size: number
@@ -63,7 +63,10 @@ export function prepareGlass(
   const { width, height } = box
   if (!scene.width || !width || !height || !sky.naturalWidth) return
   const style = getComputedStyle(host)
-  const mask = text ? lettering(width, height, profiles[design].cut, style, text) : undefined
+  let finish: GlassFinish
+  if (design === 'horizon-combined') finish = text ? 'horizon-galaxy' : 'horizon'
+  else finish = design
+  const mask = text ? lettering(width, height, profiles[finish].cut, style, text) : undefined
   if (text && !mask) return
 
   // Keep the crop registered with the photo. The smaller panorama is seen in
@@ -88,7 +91,7 @@ export function prepareGlass(
   const local = ctx.getImageData(0, 0, cropWidth, cropHeight)
   ctx.drawImage(sky, 0, 0, envWidth, envHeight)
   return {
-    design,
+    finish,
     width,
     height,
     mask,

@@ -932,13 +932,13 @@ summary {
 [data-design='horizon'] .field {
   background: color-mix(in srgb, var(--color-night-950) 14%, transparent);
 }
-[data-design='horizon-panel'] .field {
+:is([data-design='horizon-panel'], [data-design='horizon-combined']) .field {
   border-radius: 10px;
   padding-inline: 9px;
   background: color-mix(in srgb, var(--color-night-900) 38%, transparent);
   border-bottom-color: color-mix(in srgb, var(--color-aurora-300) 60%, transparent);
 }
-[data-design='horizon-panel'] .field[aria-invalid='true'] {
+:is([data-design='horizon-panel'], [data-design='horizon-combined']) .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
 }
 .universe .birth .field:focus {
@@ -954,10 +954,10 @@ summary {
   border-radius: 18px;
 }
 @media (min-width: 961px) {
-  [data-design='horizon-panel'] .hero {
+  :is([data-design='horizon-panel'], [data-design='horizon-combined']) .hero {
     align-items: start;
   }
-  [data-design='horizon-panel'] .intro {
+  :is([data-design='horizon-panel'], [data-design='horizon-combined']) .intro {
     padding-block-start: var(--birth-padding);
   }
 }
@@ -983,7 +983,7 @@ summary {
 .intro em {
   font-style: normal;
 }
-@media (max-width: 1150px) {
+@media (max-width: 1250px) {
   .universe {
     --head: 112px;
   }
@@ -999,7 +999,7 @@ summary {
     transform: translateX(-50%);
   }
 }
-@media (min-width: 1151px) and (max-width: 1279px), (min-width: 541px) and (max-width: 720px) {
+@media (min-width: 1251px) and (max-width: 1279px), (min-width: 541px) and (max-width: 720px) {
   .switcher button {
     font-size: 12px;
     padding-inline: 7px;
@@ -1032,9 +1032,6 @@ summary {
   }
   .design-controls {
     width: min(100%, 440px);
-  }
-  .switcher button:first-child {
-    grid-column: 1/-1;
   }
   .switcher {
     min-width: 0;

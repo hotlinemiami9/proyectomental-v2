@@ -146,13 +146,13 @@ function render({
   width: cw,
   height: ch,
   mask,
-  design,
+  finish,
   size,
   radius,
   local,
   environment: env,
 }: GlassInput) {
-  const profile = profiles[design]
+  const profile = profiles[finish]
   const { cut } = profile
   const bevel = mask ? profile.stroke * size : profile.shoulder
   const result = mask ?? new ImageData(Math.round(cw * scale), Math.round(ch * scale))

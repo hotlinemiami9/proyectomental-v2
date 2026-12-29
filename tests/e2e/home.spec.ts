@@ -79,9 +79,14 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
     page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
   const variants = page.getByRole('group', { name: 'Versión del diseño' }).getByRole('button')
-  await expect(variants).toHaveCount(3)
+  await expect(variants).toHaveCount(4)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of ['Horizonte', 'Horizonte archivo', 'Horizonte Vía Láctea']) {
+  for (const name of [
+    'Horizonte',
+    'Horizonte archivo',
+    'Horizonte Vía Láctea',
+    'Horizonte combinado',
+  ]) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -90,7 +95,7 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
   }
   await page.reload()
   await expect(
-    page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }),
+    page.getByRole('button', { name: 'Horizonte combinado', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
 })
 
@@ -649,6 +654,11 @@ test('draws distinct glass profiles and keeps the material neutral over a grey p
       .toBe(true)
     seen.add(await signature())
   }
+  await page.getByRole('button', { name: 'Horizonte combinado', exact: true }).click()
+  await expect.poll(corners).toEqual([false, true, true])
+  await expect.poll(signature).toBe([...seen][2])
+  await expect(page.getByLabel('Nombre')).toHaveCSS('border-top-width', '0px')
+  await expect(page.getByLabel('Nombre')).toHaveCSS('border-bottom-width', '1px')
   await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
   await expect.poll(corners).toEqual([false, true, true])
   await expect.poll(signature).toBe([...seen][0])

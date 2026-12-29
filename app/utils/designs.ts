@@ -2,6 +2,7 @@ export const designs = [
   ['horizon', 'Horizonte'],
   ['horizon-panel', 'Horizonte archivo'],
   ['horizon-galaxy', 'Horizonte Vía Láctea'],
+  ['horizon-combined', 'Horizonte combinado'],
 ] as const
 
 export type Design = (typeof designs)[number][0]

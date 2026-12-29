@@ -1,16 +1,12 @@
-import type { Design } from './designs'
-
 // Stroke and thickness are fractions of the lettering size. Shoulder is the
 // width of the curved edge of the button in CSS pixels.
 export const profiles = {
   horizon: { cut: 'polished', stroke: 0.052, shoulder: 7, thickness: 0.18 },
   'horizon-panel': { cut: 'bevel', stroke: 0.031, shoulder: 3, thickness: 0.12 },
   'horizon-galaxy': { cut: 'lens', stroke: 0.095, shoulder: 10, thickness: 0.32 },
-} as const satisfies Record<
-  Design,
-  { cut: string; stroke: number; shoulder: number; thickness: number }
->
-export type Profile = (typeof profiles)[Design]
+} as const
+export type GlassFinish = keyof typeof profiles
+export type Profile = (typeof profiles)[GlassFinish]
 
 // Distance to the nearest ink edge, in supersampled pixels. Solve |grad d| = 1
 // from the anti-aliased boundary in both directions, including at thin serifs.
