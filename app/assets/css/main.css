@@ -876,108 +876,15 @@ summary {
     linear-gradient(rgb(1 6 19 / 33%), transparent 65%);
 }
 
-.star-plane i {
+.starlight {
   position: absolute;
-  transform: translate(-50%, -50%);
-  aspect-ratio: 1;
-  opacity: var(--strength);
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .star-plane i::before,
-  .star-plane i::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle, rgb(0 3 12) 0%, rgb(0 3 12 / 70%) 22%, transparent 62%);
-    animation: dim-star calc(var(--period) / var(--speed)) ease-in-out var(--delay) infinite;
-  }
-  .star-plane[data-mode='original'] i::before {
-    animation-name: scintillate;
-  }
-  .star-plane i::after {
-    inset: -35%;
-    background: radial-gradient(
-      circle,
-      rgb(245 249 255 / var(--glow)),
-      rgb(207 227 255 / calc(var(--glow) * 0.62)) 14%,
-      rgb(181 213 255 / calc(var(--glow) * 0.16)) 40%,
-      transparent 70%
-    );
-    animation-name: brighten-star;
-    animation-duration: calc(var(--spark) / var(--speed));
-  }
-  .star-plane[data-glow='0'] i::after {
-    content: none;
-  }
-}
-/* Different periods keep brief glints from repeating in step with the slower dips. */
-@keyframes dim-star {
-  0%,
-  19%,
-  34%,
-  48%,
-  74%,
-  89%,
-  100% {
-    opacity: 0.04;
-  }
-  8%,
-  44%,
-  94% {
-    opacity: 0.57;
-  }
-  26%,
-  67% {
-    opacity: 0.88;
-  }
-  53%,
-  82% {
-    opacity: 0.36;
-  }
-}
-@keyframes brighten-star {
-  0%,
-  9%,
-  17%,
-  35%,
-  46%,
-  68%,
-  77%,
-  100% {
-    opacity: 0;
-  }
-  6%,
-  40%,
-  73% {
-    opacity: 1;
-  }
-  13%,
-  54%,
-  92% {
-    opacity: 0.52;
-  }
-  28%,
-  60%,
-  85% {
-    opacity: 0.24;
-  }
-}
-@keyframes scintillate {
-  0%,
-  100% {
-    opacity: 0.13;
-  }
-  29% {
-    opacity: 0.56;
-  }
-  47% {
-    opacity: 0.28;
-  }
-  64% {
-    opacity: 0.74;
-  }
-  83% {
-    opacity: 0.35;
+@media (prefers-reduced-motion: reduce) {
+  .starlight {
+    display: none;
   }
 }
 @media (max-width: 1180px) {
@@ -1435,5 +1342,46 @@ summary {
   }
   .picker-trigger {
     width: 32px;
+  }
+}
+
+.intro em,
+.forward {
+  position: relative;
+  isolation: isolate;
+}
+.glass-surface {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (forced-colors: none) {
+  .glass-surface {
+    display: block;
+    visibility: hidden;
+  }
+  .glass-ready .glass-surface {
+    visibility: visible;
+  }
+  .intro em.glass-ready {
+    background: none;
+    color: transparent;
+    -webkit-text-stroke: 0;
+    filter: drop-shadow(0 1px 2px rgb(var(--midnight) / 55%));
+  }
+  .forward.glass-ready {
+    background: transparent;
+    backdrop-filter: none;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgb(var(--midnight) / 25%);
+  }
+  .forward .glass-surface {
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
   }
 }

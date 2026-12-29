@@ -1,61 +1,75 @@
 <script setup lang="ts">
 import type { SkySettings } from '~/utils/sky-settings'
-import type { Light } from '~/utils/star-sky'
-import { findHighlights } from '~/utils/star-sky'
+import { prepareStars, drawStars } from '~/utils/star-sky'
 
 const sky = useState<SkySettings>('sky')
-const lights = shallowRef<Light[]>([])
 const image = useTemplateRef('image')
-
+const layer = useTemplateRef('layer')
+const visible = ref(false)
+const reduced = ref(true)
+const active = ref(false)
+const field = shallowRef<ReturnType<typeof prepareStars>>()
 function updateLights() {
-  const skyImage = image.value
-  if (!skyImage?.complete || !skyImage.naturalWidth || lights.value.length) return
-  lights.value = findHighlights(skyImage)
+  const el = image.value
+  if (!el?.naturalWidth || field.value || reduced.value) return
+  field.value = prepareStars(el)
 }
-
-const stars = computed(() => {
-  const { mode, amount, intensity } = sky.value
-  return lights.value.flatMap(({ x, y, size, contrast }, index) => {
-    // Distribute the selection over the sky without reassigning phases as the slider moves.
-    if ((index * 0.618034) % 1 >= amount / 100) return []
-    const horizon = y / 68
-    const weight =
-      mode === 'atmospheric'
-        ? 0.38 + 0.48 * contrast + 0.42 * horizon
-        : mode === 'night'
-          ? 0.3 + contrast
-          : 1
-    const period = 3.4 + ((index * 37) % 47) / 10
-    return [
-      {
-        index,
-        style: {
-          left: x + '%',
-          top: y + '%',
-          width: size + 'px',
-          '--strength': Math.min(1, (weight * intensity) / 100),
-          '--period': (mode === 'original' ? period : period * 1.35) + 's',
-          '--spark':
-            (4.1 + ((index * 71) % 59) / 10) / (mode === 'atmospheric' ? 0.8 + horizon * 0.6 : 1) +
-            's',
-          '--delay': -((index * 13) % 83) / 10 + 's',
-        },
-      },
-    ]
+let seconds = 0
+onMounted(() => {
+  const media = matchMedia('(prefers-reduced-motion: reduce)')
+  const sync = () => {
+    reduced.value = media.matches
+    active.value = !document.hidden
+  }
+  sync()
+  media.addEventListener('change', sync)
+  document.addEventListener('visibilitychange', sync)
+  const observer = new IntersectionObserver((entries) => {
+    visible.value = !!entries[0]?.isIntersecting
+  })
+  observer.observe(image.value!)
+  onBeforeUnmount(() => {
+    observer.disconnect()
+    media.removeEventListener('change', sync)
+    document.removeEventListener('visibilitychange', sync)
+  })
+  watch(reduced, updateLights, { immediate: true })
+  watchEffect((onCleanup) => {
+    const stars = field.value
+    const canvas = layer.value
+    const ctx = canvas?.getContext('2d')
+    if (
+      !stars ||
+      !ctx ||
+      !canvas ||
+      !visible.value ||
+      reduced.value ||
+      !active.value ||
+      !sky.value.intensity ||
+      !sky.value.amount
+    )
+      return
+    let last = performance.now()
+    let frame: number
+    const paint = (now: number) => {
+      frame = requestAnimationFrame(paint)
+      const delta = now - last
+      if (delta < 1000 / 40 - 1) return
+      last = now
+      seconds += (Math.min(delta, 65) * sky.value.speed) / 100000
+      drawStars(ctx, stars, sky.value, seconds)
+    }
+    frame = requestAnimationFrame(paint)
+    onCleanup(() => {
+      cancelAnimationFrame(frame)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+    })
   })
 })
-
-onMounted(updateLights)
 </script>
-
 <template>
   <div class="star-sky" aria-hidden="true">
-    <div
-      class="star-plane"
-      :data-mode="sky.mode"
-      :data-glow="sky.glow"
-      :style="{ '--speed': sky.speed / 100, '--glow': sky.glow / 100 }"
-    >
+    <div class="star-plane" :data-mode="sky.mode" :data-glow="sky.glow">
       <img
         ref="image"
         src="/horizonte.webp"
@@ -64,7 +78,13 @@ onMounted(updateLights)
         height="941"
         @load="updateLights"
       />
-      <i v-for="star in stars" :key="star.index" :style="star.style" />
+      <canvas
+        v-if="field"
+        ref="layer"
+        class="starlight"
+        :width="field.width"
+        :height="field.height"
+      />
     </div>
     <ShootingStar />
   </div>

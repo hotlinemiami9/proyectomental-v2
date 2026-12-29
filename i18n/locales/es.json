@@ -8,7 +8,7 @@
   "sky": {
     "title": "Cielo",
     "mode": "Centelleo",
-    "original": "Original",
+    "original": "Sereno",
     "natural": "Natural",
     "atmospheric": "Atmosférico",
     "night": "Nocturno",
@@ -16,7 +16,7 @@
     "intensity": "Intensidad",
     "speed": "Velocidad",
     "amount": "Estrellas animadas",
-    "glow": "Resplandor",
+    "glow": "Brillo de la estrella",
     "reset": "Restablecer",
     "meteors": "Estrellas fugaces",
     "preview": "Probar una",

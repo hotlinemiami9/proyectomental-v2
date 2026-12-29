@@ -14,11 +14,11 @@ const skySchema = z.object({
 export type SkySettings = z.infer<typeof skySchema>
 
 const presets: Record<SkyMode, Omit<SkySettings, 'mode'>> = {
-  original: { intensity: 57, speed: 100, amount: 100, glow: 0 },
-  natural: { intensity: 48, speed: 80, amount: 72, glow: 24 },
-  atmospheric: { intensity: 78, speed: 100, amount: 92, glow: 53 },
-  night: { intensity: 86, speed: 70, amount: 78, glow: 75 },
-  intense: { intensity: 100, speed: 135, amount: 100, glow: 95 },
+  original: { intensity: 45, speed: 88, amount: 100, glow: 55 },
+  natural: { intensity: 60, speed: 96, amount: 72, glow: 65 },
+  atmospheric: { intensity: 78, speed: 100, amount: 92, glow: 80 },
+  night: { intensity: 86, speed: 90, amount: 78, glow: 75 },
+  intense: { intensity: 100, speed: 112, amount: 100, glow: 95 },
 }
 
 export function skyPreset(mode: SkyMode): SkySettings {

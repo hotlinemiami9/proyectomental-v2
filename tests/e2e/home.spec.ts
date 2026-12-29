@@ -249,28 +249,21 @@ test('animates only the star highlights and respects reduced motion', async ({ p
   const sky = plane.locator('img')
   await expect(sky).toHaveAttribute('src', '/horizonte.webp')
   await expect(plane).toHaveAttribute('data-mode', 'atmospheric')
-  const light = plane.locator('i').first()
-  const animations = () =>
-    light.evaluate((el) =>
-      ['::before', '::after'].map((pseudo) => getComputedStyle(el, pseudo).animationName),
-    )
-  await expect.poll(animations).toEqual(['dim-star', 'brighten-star'])
-  const durations = await plane
-    .locator('i')
-    .evaluateAll((lights) => lights.map((el) => getComputedStyle(el, '::before').animationDuration))
-  expect(new Set(durations).size).toBeGreaterThan(1)
-  const lowestStarY = await plane
-    .locator('i')
-    .evaluateAll((lights) =>
-      Math.max(...lights.map((light) => parseFloat((light as HTMLElement).style.top))),
-    )
-  expect(lowestStarY).toBeLessThan(68)
+  const light = plane.locator('canvas.starlight')
+  await expect(light).toBeVisible()
+  expect(
+    await light.evaluate((el) => el.clientHeight / el.parentElement!.clientHeight),
+  ).toBeLessThan(0.69)
+  const frame = () => light.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  const first = await frame()
+  await expect.poll(async () => (await frame()) !== first).toBe(true)
+  await expect(page.locator('.glass-ready')).toHaveCount(2)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect.poll(animations).toEqual(['none', 'none'])
+  await expect(light).toBeHidden()
   await page.getByRole('link', { name: 'Mis cartas' }).click()
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
   await expect(sky).toHaveAttribute('src', '/horizonte.webp')
-  await expect.poll(animations).toEqual(['none', 'none'])
+  await expect(light).toBeHidden()
 })
 
 test('adjusts the sky independently of the form and restores the current preset', async ({
@@ -281,30 +274,35 @@ test('adjusts the sky independently of the form and restores the current preset'
   await page.locator('[data-hydrated="true"]').waitFor()
   const trigger = page.getByRole('button', { name: 'Cielo', exact: true })
   const plane = page.locator('.star-plane')
-  const lights = plane.locator('i')
+  const light = plane.locator('.starlight')
+  const illuminated = () =>
+    light.evaluate((el) => {
+      const canvas = el as HTMLCanvasElement
+      return canvas
+        .getContext('2d')!
+        .getImageData(0, 0, canvas.width, canvas.height)
+        .data.some((value) => value !== 0)
+    })
   await page.getByLabel('Nombre').fill('Ejemplo')
   const form = await page.locator('#birth').boundingBox()
   await trigger.click()
-  for (const mode of ['Atmosférico', 'Natural', 'Nocturno', 'Intenso', 'Original']) {
+  for (const mode of ['Atmosférico', 'Natural', 'Nocturno', 'Intenso', 'Sereno']) {
     const option = page.getByRole('button', { name: mode, exact: true })
     await option.click()
     await expect(option).toHaveAttribute('aria-pressed', 'true')
   }
   expect(await page.locator('#birth').boundingBox()).toEqual(form)
-  expect(
-    await lights.first().evaluate((el) => getComputedStyle(el, '::before').animationName),
-  ).toBe('scintillate')
-  const count = await lights.count()
+  await expect.poll(illuminated).toBe(true)
   const slider = (name: string) => page.getByRole('slider', { name, exact: true })
   await slider('Velocidad').press('End')
-  expect(
-    await lights.first().evaluate((el) => getComputedStyle(el, '::before').animationDuration),
-  ).toBe('1.7s')
+  await expect(slider('Velocidad')).toHaveValue('200')
   await slider('Intensidad').press('Home')
-  await expect(lights.first()).toHaveCSS('opacity', '0')
+  await expect.poll(illuminated).toBe(false)
+  await slider('Intensidad').press('End')
+  await expect.poll(illuminated).toBe(true)
   await slider('Estrellas animadas').press('Home')
-  await expect(lights).toHaveCount(0)
-  await slider('Resplandor').press('End')
+  await expect.poll(illuminated).toBe(false)
+  await slider('Brillo de la estrella').press('End')
   await expect(plane).toHaveAttribute('data-glow', '100')
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Horizonte archivo' }).click()
@@ -312,12 +310,12 @@ test('adjusts the sky independently of the form and restores the current preset'
   await page.reload()
   await expect(plane).toHaveAttribute('data-mode', 'original')
   await trigger.click()
-  await expect(slider('Resplandor')).toHaveValue('100')
+  await expect(slider('Brillo de la estrella')).toHaveValue('100')
   await page.getByRole('button', { name: 'Restablecer' }).click()
-  await expect(lights).toHaveCount(count)
-  await expect(slider('Resplandor')).toHaveValue('0')
-  await expect(slider('Velocidad')).toHaveValue('100')
-  await expect(slider('Intensidad')).toHaveValue('57')
+  await expect.poll(illuminated).toBe(true)
+  await expect(slider('Brillo de la estrella')).toHaveValue('55')
+  await expect(slider('Velocidad')).toHaveValue('88')
+  await expect(slider('Intensidad')).toHaveValue('45')
 })
 
 test('directs keyboard users to invalid fields and city selection', async ({ page }) => {
@@ -537,6 +535,7 @@ test('custom pickers support keyboard, leap years and cancel on mobile', async (
   await list('Año').press('ArrowDown')
   await expect(list('Día').getByRole('option')).toHaveCount(28)
   await page.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(page.getByRole('dialog', { name: 'Elegir fecha' })).toBeHidden()
   await expect(date).toHaveValue('29/02/2000')
   await page.getByRole('button', { name: 'Elegir hora' }).click()
   await list('Horas').press('End')

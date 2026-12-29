@@ -109,7 +109,9 @@ El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posici
 
 Las tres variantes comparten un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
 
-La aplicación carga una vez la imagen local al abrir la página. El modo Original conserva la atenuación por CSS. Los demás combinan atenuación y resplandor con periodos independientes en cada estrella. En Atmosférico influyen también el contraste local y la cercanía al horizonte. La preferencia de movimiento reducido desactiva ambas animaciones. La capa decorativa queda fuera del gráfico exportado.
+La aplicación detecta los máximos locales de la imagen del cielo. En un lienzo superpuesto interpola entre dos exposiciones de cada estrella en una zona de 5 × 5 píxeles de la imagen original. El tamaño se mantiene fijo. La fase y amplitud cambian de manera continua, con una cadencia acotada. Al ocultarse el cielo o la pestaña se suspende el dibujo. La preferencia de movimiento reducido deja la fotografía estática.
+
+El título y el botón simulan cristal a partir de una máscara de su contorno. Las normales de la superficie desplazan la muestra del paisaje y determinan los reflejos. El acabado se recalcula al cambiar el tamaño, la fuente o la variante, independientemente de la animación del cielo. El texto sigue en el documento y conserva una alternativa en CSS.
 
 Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Cada punto del recorrido conserva su instante de paso para calcular el brillo, el enfriamiento y la difusión de la estela. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
 
