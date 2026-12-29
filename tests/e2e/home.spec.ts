@@ -444,8 +444,9 @@ test('compares meteor styles along one path without changing twinkle settings', 
   const trigger = page.getByRole('button', { name: 'Cielo', exact: true })
   const picker = page.getByRole('combobox', { name: 'Tipo de estrella fugaz' })
   let path = ''
-  for (const id of ['classic', 'swift', 'persistent', 'flare', 'fragments']) {
+  for (const id of ['classic', 'persistent', 'flare']) {
     await trigger.click()
+    await expect(picker.locator('option')).toHaveCount(3)
     await picker.selectOption(id)
     await page.getByRole('button', { name: 'Probar una' }).click()
     await expect(canvas).not.toHaveAttribute('width', '0')
@@ -457,6 +458,6 @@ test('compares meteor styles along one path without changing twinkle settings', 
   await page.reload()
   await page.locator('[data-hydrated="true"]').waitFor()
   await trigger.click()
-  await expect(picker).toHaveValue('fragments')
+  await expect(picker).toHaveValue('flare')
   await expect(page.locator('.star-plane')).toHaveAttribute('data-mode', 'atmospheric')
 })

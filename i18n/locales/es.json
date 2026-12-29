@@ -22,10 +22,8 @@
     "preview": "Probar una",
     "meteorStyle": "Tipo de estrella fugaz",
     "classic": "Original",
-    "swift": "Trazo rápido",
     "persistent": "Estela persistente",
     "flare": "Destello final",
-    "fragments": "Fragmentación",
     "reduced": "El movimiento reducido del dispositivo mantiene el cielo estático."
   }
 }

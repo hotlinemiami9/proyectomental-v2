@@ -48,7 +48,7 @@ function launch(test: boolean) {
   const top = sample(upper, lower - dy)
   const scale = Math.min(3, Math.max(2, window.devicePixelRatio))
   const duration = sample(460, 840) / profile.speed
-  const peak = kind === 'flare' ? 0.8 : sample(0.52, 0.72)
+  const peak = kind === 'flare' ? 0.93 : sample(0.52, 0.72)
   const power = sample(0.78, 1)
   el.width = Math.ceil((length + 24) * scale)
   el.height = 24 * scale
@@ -66,8 +66,9 @@ function launch(test: boolean) {
     const rise = Math.min(1, t / peak)
     const fall = Math.max(0, (t - peak) / (1 - peak))
     if (kind === 'flare') {
-      const flash = Math.exp(-(((t - peak) / 0.055) ** 2))
-      return Math.min(1, power * (0.54 * rise + 0.7 * flash) * (1 - fall))
+      // Build up along the path, then extinguish within the last few frames.
+      const surge = Math.exp(-(((t - peak) / 0.088) ** 2))
+      return power * (0.62 * rise ** 0.85 + 0.38 * surge) * (1 - fall) ** 2
     }
     return (
       power * rise ** 1.4 * (1 - fall ** 1.5) * (0.8 + 0.2 * Math.exp(-(((t - peak) / 0.07) ** 2)))
@@ -98,20 +99,22 @@ function launch(test: boolean) {
       const size = thickness * profile.width
       ctx.fillRect(tail * length, -size / 2, (head - tail) * length, size)
     }
-    // Fragments separate near peak brightness and lag behind the main body.
-    if (kind === 'fragments' && time > 0.56 && time < 1.12) {
-      ctx.fillStyle = 'rgb(255,230,190)'
-      for (const [split, drag, drift] of [
-        [0.56, 0.5, 4],
-        [0.61, 0.32, -5],
-        [0.67, 0.72, 1.8],
-      ] as const) {
-        const age = (time - split) / 0.44
-        if (age <= 0 || age >= 1) continue
-        const x = length * (time - drag * age * age * 0.44)
-        ctx.globalAlpha = Math.sin(Math.PI * age) ** 0.8 * 0.88
-        ctx.fillRect(x - 1.6, drift * age - 0.55, 2.4, 1.1)
-      }
+    // The short-lived bloom stays at the burn-out point as the head fades.
+    if (kind === 'flare' && time > peak - 0.12) {
+      const age = time - peak
+      const bloom = age < 0 ? Math.exp(-((age / 0.052) ** 2)) : Math.exp(-age * 18)
+      ctx.save()
+      ctx.translate(length * Math.min(head, peak), 0)
+      ctx.scale(1.7, 1)
+      ctx.globalAlpha = power * bloom
+      const flash = ctx.createRadialGradient(0, 0, 0, 0, 0, 11)
+      flash.addColorStop(0, 'white')
+      flash.addColorStop(0.13, 'rgba(255,249,228,0.9)')
+      flash.addColorStop(0.36, 'rgba(255,227,187,0.24)')
+      flash.addColorStop(1, 'rgba(255,216,180,0)')
+      ctx.fillStyle = flash
+      ctx.fillRect(-11, -11, 22, 22)
+      ctx.restore()
     }
     ctx.globalAlpha = light(time)
     const x = head * length
