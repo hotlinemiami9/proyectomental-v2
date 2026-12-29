@@ -258,8 +258,8 @@ test('animates only the star highlights and respects reduced motion', async ({ p
   const first = await frame()
   await expect.poll(async () => (await frame()) !== first).toBe(true)
   await expect(page.locator('.intro em.glass-ready .glass-surface')).toBeVisible()
-  await expect(page.locator('.forward canvas')).toHaveCount(0)
-  await expect(page.locator('.forward')).toHaveCSS('border-width', '1px')
+  await expect(page.locator('.forward.glass-ready canvas')).toBeVisible()
+  await expect(page.locator('.forward')).toHaveCSS('border-width', '0px')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(light).toBeHidden()
   await page.getByRole('link', { name: 'Mis cartas' }).click()
@@ -588,7 +588,11 @@ test('reserves space outside the options for dropdown scrollbars', async ({ page
   }
 })
 
-test('keeps the glass lettering neutral over a grey panorama', async ({ page }) => {
+test('draws distinct glass profiles and keeps the material neutral over a grey panorama', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.route('**/horizonte.webp', (route) =>
     route.fulfill({
       contentType: 'image/svg+xml',
@@ -598,19 +602,68 @@ test('keeps the glass lettering neutral over a grey panorama', async ({ page }) 
   await page.goto('/')
   const title = page.locator('.intro em.glass-ready canvas')
   await expect(title).toBeVisible()
-  const range = await title.evaluate((el) => {
-    const canvas = el as HTMLCanvasElement
-    const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
-    let min = 255,
-      max = 0
-    for (let i = 0; i < pixels.length; i += 4) {
-      if (pixels[i + 3] !== 255) continue
-      const value = pixels[i]!
-      if (pixels[i + 1] !== value || pixels[i + 2] !== value) throw new Error('Tinted reflection')
-      min = Math.min(min, value)
-      max = Math.max(max, value)
-    }
-    return max - min
-  })
-  expect(range).toBeGreaterThan(80)
+  const button = page.locator('.forward.glass-ready canvas')
+  await expect(button).toBeVisible()
+  const corners = () =>
+    button.evaluate((el) => {
+      const canvas = el as HTMLCanvasElement
+      const ratio = canvas.width / canvas.clientWidth
+      const ctx = canvas.getContext('2d')!
+      // The diagonal of the actual rendered corner crosses the three radii
+      // at different points. This catches stale pixels after a variant switch.
+      return [3, 5, 9].map((distance) => {
+        const p = Math.round(ratio * distance)
+        return ctx.getImageData(p, p, 1, 1).data[3]! > 127
+      })
+    })
+  const signature = () =>
+    title.evaluate((el) => {
+      const canvas = el as HTMLCanvasElement
+      const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+      let min = 255,
+        max = 0,
+        total = 0
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] !== 255) continue
+        const value = pixels[i]!
+        if (pixels[i + 1] !== value || pixels[i + 2] !== value) throw new Error('Tinted reflection')
+        min = Math.min(min, value)
+        max = Math.max(max, value)
+        total += value
+      }
+      return max - min > 80 ? total : 0
+    })
+  const seen = new Set<number>()
+  for (const [name, expected] of [
+    ['Horizonte', [false, true, true]],
+    ['Horizonte archivo', [true, true, true]],
+    ['Horizonte Vía Láctea', [false, false, true]],
+  ] as const) {
+    await page.getByRole('button', { name, exact: true }).click()
+    await expect.poll(corners).toEqual(expected)
+    await expect
+      .poll(async () => {
+        const value = await signature()
+        return value > 0 && !seen.has(value)
+      })
+      .toBe(true)
+    seen.add(await signature())
+  }
+  await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
+  await expect.poll(corners).toEqual([false, true, true])
+  await expect.poll(signature).toBe([...seen][0])
+  await page.getByRole('button', { name: 'Calcular mi carta' }).click()
+  await expect(page.getByLabel('Nombre')).toBeFocused()
+})
+
+test('keeps the title and submit action usable without a graphics worker', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }))
+  await page.goto('/')
+  await page.locator('[data-hydrated=true]').waitFor()
+  const heading = page.getByRole('heading', { level: 1 })
+  await expect(heading).toContainText('Diseño Humano')
+  await expect(heading.locator('em')).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.glass-ready')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Calcular mi carta' }).click()
+  await expect(page.getByLabel('Nombre')).toBeFocused()
 })

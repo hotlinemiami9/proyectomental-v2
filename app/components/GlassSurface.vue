@@ -1,41 +1,118 @@
 <script setup lang="ts">
-import { renderGlass } from '~/utils/glass'
+import type { Design } from '~/utils/designs'
+import { prepareGlass, resolveGlass } from '~/utils/glass'
 
-const props = defineProps<{ text: string }>()
+const props = defineProps<{ text?: string }>()
+const design = useState<Design>('design')
 const surface = useTemplateRef('surface')
 onMounted(() => {
   const canvas = surface.value!
   const host = canvas.parentElement!
   const sky = document.querySelector<HTMLImageElement>('.star-plane img')
-  if (!sky) return
-  let frame = 0
-  const paint = () => {
-    if (!canvas.isConnected || !sky.naturalWidth) return
-    host.classList.toggle('glass-ready', renderGlass(canvas, host, sky, props.text))
+  if (!sky || typeof Worker === 'undefined') return
+
+  let worker: Worker
+  try {
+    worker = new Worker(new URL('../workers/glass.ts', import.meta.url), { type: 'module' })
+  } catch {
+    // Keep the native heading and CSS button when workers are unavailable.
+    return
   }
-  const refresh = () => {
+  let frame = 0
+  let available = true
+  const cache = new Map<Design, { key: string; image: HTMLCanvasElement }>()
+  let job: { variant: Design; key: string } | undefined
+  let pending = false
+
+  function display(image: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    canvas.width = image.width
+    canvas.height = image.height
+    ctx.drawImage(image, 0, 0)
+    host.classList.add('glass-ready')
+  }
+
+  function paint() {
+    if (!available || !canvas.isConnected || !sky) return
+    // Cache one finished image per design while comparing the same viewport.
+    const variant = design.value
+    const box = host.getBoundingClientRect()
+    const scene = sky.getBoundingClientRect()
+    const key = [
+      box.width,
+      box.height,
+      box.x - scene.x,
+      box.y - scene.y,
+      scene.width,
+      window.devicePixelRatio,
+      props.text,
+    ].join('/')
+    const saved = cache.get(variant)
+    if (saved?.key === key) {
+      display(saved.image)
+      return
+    }
+    const input = prepareGlass(host, sky, variant, props.text)
+    if (!input) {
+      host.classList.remove('glass-ready')
+      return
+    }
+    const buffers = [input.local.data.buffer, input.environment.data.buffer]
+    if (input.mask) buffers.push(input.mask.data.buffer)
+    job = { variant, key }
+    worker.postMessage(input, buffers)
+  }
+  function refresh() {
+    // Coalesce resize events or quick switches into one redraw of the latest layout.
+    if (job) {
+      pending = true
+      return
+    }
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(paint)
   }
+  worker.onmessage = ({ data }: MessageEvent<ImageData>) => {
+    const completed = job
+    job = undefined
+    if (pending) {
+      pending = false
+      refresh()
+      return
+    }
+    if (!completed) return
+    const image = resolveGlass(data)
+    if (image) {
+      cache.set(completed.variant, { key: completed.key, image })
+      display(image)
+    }
+  }
+
+  worker.onerror = () => {
+    available = false
+    host.classList.remove('glass-ready')
+    worker.terminate()
+  }
+
+  function reset() {
+    cache.clear()
+    refresh()
+  }
   const observer = new ResizeObserver(refresh)
-  window.addEventListener('resize', refresh)
   observer.observe(host)
   observer.observe(sky)
-  const variant = new MutationObserver(refresh)
-  variant.observe(host.closest('.universe')!, {
-    attributes: true,
-    attributeFilter: ['data-design'],
-  })
-  sky.addEventListener('load', refresh)
-  document.fonts.addEventListener('loadingdone', refresh)
-  watch(() => props.text, refresh)
+  window.addEventListener('resize', refresh)
+  sky.addEventListener('load', reset)
+  document.fonts.addEventListener('loadingdone', reset)
+  watch([design, () => props.text], refresh, { flush: 'post' })
+
   onBeforeUnmount(() => {
     cancelAnimationFrame(frame)
-    window.removeEventListener('resize', refresh)
+    worker.terminate()
     observer.disconnect()
-    variant.disconnect()
-    sky.removeEventListener('load', refresh)
-    document.fonts.removeEventListener('loadingdone', refresh)
+    window.removeEventListener('resize', refresh)
+    sky.removeEventListener('load', reset)
+    document.fonts.removeEventListener('loadingdone', reset)
   })
 })
 </script>

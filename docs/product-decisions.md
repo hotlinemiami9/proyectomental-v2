@@ -120,4 +120,6 @@ La fecha y la hora admiten escritura directa y selección por columnas desde los
 
 Los selectores de fecha y hora comparten la transparencia y el desenfoque del buscador de localidades. Cada columna conserva su desplazamiento al cambiar otra. En pantallas táctiles, el difuminado de los extremos indica que hay más opciones. En escritorio, la barra aparece al pasar el puntero o navegar con el teclado.
 
-Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección. La segunda parte del título simula cristal sin tinte, con el color del paisaje y reflejos blancos. El botón «Calcular mi carta» utiliza un fondo translúcido neutro y un solo borde fino.
+Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección.
+
+La segunda parte del título y el botón «Calcular mi carta» comparten el mismo tipo de cristal en cada versión. El color procede del paisaje, con reflejos blancos. Horizonte usa cristal pulido y un botón de esquinas suaves. Archivo tiene una cara plana con bisel y esquinas más cerradas. Vía Láctea usa una superficie convexa y un botón en forma de cápsula. El selector existente cambia ambos acabados a la vez y conserva los datos del formulario.
