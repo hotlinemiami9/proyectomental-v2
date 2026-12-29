@@ -112,7 +112,7 @@ Decisions captured during the initial discovery interview. Change them through a
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-Horizonte tiene campos redondeados al 14 % de opacidad. Horizonte archivo recupera los campos rectos con línea inferior sobre un fondo al 38 % de opacidad. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Las tres usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.
+Horizonte tiene campos redondeados al 14 % de opacidad. Horizonte archivo conserva solo la línea inferior y redondea las esquinas de los campos sobre un fondo al 38 % de opacidad. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Las tres usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.
 
 En escritorio, Horizonte centra el bloque del título y el formulario entre sí. Archivo alinea el título con el encabezado del formulario. Vía Láctea coloca el título a la izquierda y el formulario a la derecha, centrados entre sí. En móviles, las tres variantes se apilan y la página crece si hace falta.
 
@@ -120,4 +120,4 @@ La fecha y la hora admiten escritura directa y selección por columnas desde los
 
 Los selectores de fecha y hora comparten la transparencia y el desenfoque del buscador de localidades. Cada columna conserva su desplazamiento al cambiar otra. En pantallas táctiles, el difuminado de los extremos indica que hay más opciones. En escritorio, la barra aparece al pasar el puntero o navegar con el teclado.
 
-Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección. La segunda línea del título y el botón «Calcular mi carta» comparten reflejos de cristal sobre el paisaje.
+Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección. La segunda parte del título simula cristal sin tinte, con el color del paisaje y reflejos blancos. El botón «Calcular mi carta» utiliza un fondo translúcido neutro y un solo borde fino.

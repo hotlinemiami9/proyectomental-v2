@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { renderGlass } from '~/utils/glass'
 
-const props = defineProps<{ text?: string }>()
+const props = defineProps<{ text: string }>()
 const surface = useTemplateRef('surface')
 onMounted(() => {
   const canvas = surface.value!
@@ -18,6 +18,7 @@ onMounted(() => {
     frame = requestAnimationFrame(paint)
   }
   const observer = new ResizeObserver(refresh)
+  window.addEventListener('resize', refresh)
   observer.observe(host)
   observer.observe(sky)
   const variant = new MutationObserver(refresh)
@@ -30,6 +31,7 @@ onMounted(() => {
   watch(() => props.text, refresh)
   onBeforeUnmount(() => {
     cancelAnimationFrame(frame)
+    window.removeEventListener('resize', refresh)
     observer.disconnect()
     variant.disconnect()
     sky.removeEventListener('load', refresh)

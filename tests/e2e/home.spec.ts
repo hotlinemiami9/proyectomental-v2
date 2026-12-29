@@ -257,7 +257,9 @@ test('animates only the star highlights and respects reduced motion', async ({ p
   const frame = () => light.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
   const first = await frame()
   await expect.poll(async () => (await frame()) !== first).toBe(true)
-  await expect(page.locator('.glass-ready')).toHaveCount(2)
+  await expect(page.locator('.intro em.glass-ready .glass-surface')).toBeVisible()
+  await expect(page.locator('.forward canvas')).toHaveCount(0)
+  await expect(page.locator('.forward')).toHaveCSS('border-width', '1px')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(light).toBeHidden()
   await page.getByRole('link', { name: 'Mis cartas' }).click()
@@ -368,7 +370,7 @@ test('compares the three forms without losing birth data', async ({ page }) => {
   await expect(page.getByLabel('Versión del formulario')).toHaveCount(0)
   await expect(page.locator('#birth')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
   const name = page.getByLabel('Nombre')
-  await expect(name).toHaveCSS('border-radius', '0px')
+  await expect(name).toHaveCSS('border-radius', '10px')
   await expect(name).toHaveCSS('border-top-width', '0px')
   await expect(name).toHaveCSS('border-bottom-width', '1px')
   await expect(name).toHaveCSS('background-color', /\/ 0\.38\)/)
@@ -584,4 +586,31 @@ test('reserves space outside the options for dropdown scrollbars', async ({ page
     await page.keyboard.press('Escape')
     await expect(page.getByRole('option').first()).toBeHidden()
   }
+})
+
+test('keeps the glass lettering neutral over a grey panorama', async ({ page }) => {
+  await page.route('**/horizonte.webp', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941"><rect width="100%" height="100%" fill="#444"/></svg>',
+    }),
+  )
+  await page.goto('/')
+  const title = page.locator('.intro em.glass-ready canvas')
+  await expect(title).toBeVisible()
+  const range = await title.evaluate((el) => {
+    const canvas = el as HTMLCanvasElement
+    const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+    let min = 255,
+      max = 0
+    for (let i = 0; i < pixels.length; i += 4) {
+      if (pixels[i + 3] !== 255) continue
+      const value = pixels[i]!
+      if (pixels[i + 1] !== value || pixels[i + 2] !== value) throw new Error('Tinted reflection')
+      min = Math.min(min, value)
+      max = Math.max(max, value)
+    }
+    return max - min
+  })
+  expect(range).toBeGreaterThan(80)
 })

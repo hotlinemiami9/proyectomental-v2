@@ -71,7 +71,6 @@ body {
   --ui-text: var(--color-moon-100);
   --line: rgb(209 222 255 / 22%);
   --ice: 209 228 255;
-  --glint: 246 252 255;
   --midnight: 5 10 20;
   --glass: rgb(8 19 39 / 75%);
   --radius: 12px;
@@ -295,8 +294,10 @@ summary {
   margin-bottom: 26px;
 }
 .intro em {
+  position: relative;
+  isolation: isolate;
   display: block;
-  color: var(--color-aurora-300);
+  color: inherit;
   font-weight: 370;
   letter-spacing: -0.028em;
 }
@@ -390,25 +391,16 @@ summary {
   max-width: 100%;
   padding: 0 16px;
   color: var(--color-moon-100);
-  background:
-    radial-gradient(ellipse 75% 55% at 75% 110%, rgb(var(--ice) / 38%), transparent),
-    linear-gradient(115deg, transparent 9%, rgb(var(--glint) / 14%) 24%, transparent 34%),
-    linear-gradient(174deg, rgb(var(--glint) / 36%), rgb(var(--ice) / 8%) 45%, transparent 47%),
-    rgb(var(--midnight) / 22%);
-  border: 1px solid;
-  border-color: rgb(var(--glint) / 82%) rgb(var(--ice) / 42%) rgb(var(--ice) / 68%);
-  box-shadow:
-    inset 0 1px 3px rgb(var(--glint) / 48%),
-    inset 0 -2px 6px rgb(var(--ice) / 24%),
-    0 4px 14px rgb(var(--midnight) / 22%);
-  backdrop-filter: blur(5px) saturate(165%) contrast(115%);
-  text-shadow: 0 1px 3px var(--color-night-950);
+  background: linear-gradient(rgb(255 255 255 / 15%), rgb(255 255 255 / 5%)), rgb(0 0 0 / 36%);
+  border: 1px solid rgb(255 255 255 / 48%);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 55%);
   font-weight: 600;
-  border-radius: 14px;
-  transition: filter 0.2s;
+  transition: border-color 0.2s;
 }
 .forward:hover {
-  filter: brightness(1.09);
+  border-color: rgb(255 255 255 / 80%);
 }
 .forward:disabled {
   opacity: 0.6;
@@ -934,6 +926,7 @@ summary {
   background: color-mix(in srgb, var(--color-night-950) 14%, transparent);
 }
 [data-design='horizon-panel'] .field {
+  border-radius: 10px;
   padding-inline: 9px;
   background: color-mix(in srgb, var(--color-night-900) 38%, transparent);
   border-bottom-color: color-mix(in srgb, var(--color-aurora-300) 60%, transparent);
@@ -982,34 +975,6 @@ summary {
 }
 .intro em {
   font-style: normal;
-}
-@supports (background-clip: text) {
-  @media (forced-colors: none) {
-    .intro em {
-      background:
-        linear-gradient(
-          115deg,
-          transparent 10%,
-          rgb(var(--glint) / 52%) 15%,
-          transparent 21% 60%,
-          rgb(var(--glint) / 32%) 66%,
-          transparent 72%
-        ),
-        linear-gradient(
-          177deg,
-          rgb(var(--glint) / 96%) 12%,
-          rgb(var(--ice) / 54%) 43%,
-          rgb(var(--ice) / 24%) 46%,
-          rgb(var(--ice) / 37%) 63%,
-          rgb(var(--glint) / 93%) 86%
-        );
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: clamp(0.55px, 0.012em, 1px) rgb(var(--glint) / 82%);
-      filter: drop-shadow(0 1px 1px rgb(var(--midnight) / 55%))
-        drop-shadow(0 0 5px rgb(var(--ice) / 14%));
-    }
-  }
 }
 @media (max-width: 1150px) {
   .universe {
@@ -1345,43 +1310,20 @@ summary {
   }
 }
 
-.intro em,
-.forward {
-  position: relative;
-  isolation: isolate;
-}
 .glass-surface {
-  display: none;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: -1;
+  visibility: hidden;
 }
 @media (forced-colors: none) {
-  .glass-surface {
-    display: block;
-    visibility: hidden;
+  .intro em.glass-ready {
+    color: transparent;
   }
   .glass-ready .glass-surface {
     visibility: visible;
-  }
-  .intro em.glass-ready {
-    background: none;
-    color: transparent;
-    -webkit-text-stroke: 0;
-    filter: drop-shadow(0 1px 2px rgb(var(--midnight) / 55%));
-  }
-  .forward.glass-ready {
-    background: transparent;
-    backdrop-filter: none;
-    border-color: transparent;
-    box-shadow: 0 3px 10px rgb(var(--midnight) / 25%);
-  }
-  .forward .glass-surface {
-    inset: -1px;
-    width: calc(100% + 2px);
-    height: calc(100% + 2px);
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 55%));
   }
 }

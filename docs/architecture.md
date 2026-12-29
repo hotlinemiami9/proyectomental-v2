@@ -111,7 +111,7 @@ Las tres variantes comparten un paisaje de montaña visto desde tierra. Solo var
 
 La aplicación detecta los máximos locales de la imagen del cielo. En un lienzo superpuesto interpola entre dos exposiciones de cada estrella en una zona de 5 × 5 píxeles de la imagen original. El tamaño se mantiene fijo. La fase y amplitud cambian de manera continua, con una cadencia acotada. Al ocultarse el cielo o la pestaña se suspende el dibujo. La preferencia de movimiento reducido deja la fotografía estática.
 
-El título y el botón simulan cristal a partir de una máscara de su contorno. Las normales de la superficie desplazan la muestra del paisaje y determinan los reflejos. El acabado se recalcula al cambiar el tamaño, la fuente o la variante, independientemente de la animación del cielo. El texto sigue en el documento y conserva una alternativa en CSS.
+La segunda parte del título simula cristal sin tinte. A partir de la máscara del texto se calcula una superficie curva. La refracción toma muestras del cielo local y la reflexión usa una vista más amplia de la misma fotografía. Se recalcula al cambiar el tamaño, la fuente o la variante, independientemente de la animación del cielo. El texto sigue en el documento y permanece visible si el navegador no puede dibujar el efecto. El botón utiliza CSS y desenfoca el fondo.
 
 Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Cada punto del recorrido conserva su instante de paso para calcular el brillo, el enfriamiento y la difusión de la estela. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
 

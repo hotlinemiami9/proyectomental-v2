@@ -220,7 +220,6 @@ async function submit() {
 
       <div class="actions">
         <button type="submit" class="forward" :disabled="submitting">
-          <GlassSurface />
           {{ submitting ? 'Calculando…' : 'Calcular mi carta' }}
         </button>
       </div>
