@@ -563,3 +563,26 @@ test('keeps picker columns independent and shares the place popup glass', async 
   await page.getByRole('combobox', { name: 'Lugar de nacimiento' }).fill('Madrid')
   await expect(page.locator('.place-popup')).toHaveCSS('background-color', glass)
 })
+
+test('reserves space outside the options for dropdown scrollbars', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated=true]').waitFor()
+  for (const field of ['fecha', 'hora', 'lugar']) {
+    if (field === 'lugar')
+      await page.getByRole('combobox', { name: 'Lugar de nacimiento' }).fill('San')
+    else await page.getByRole('button', { name: 'Elegir ' + field }).click()
+    await expect(page.getByRole('option').first()).toBeVisible()
+    const gaps = await page
+      .locator('.picker-columns [role=listbox],.place-scroll')
+      .evaluateAll((lists) =>
+        lists.map((list) => {
+          const option = list.querySelector('[role=option]')!
+          return list.getBoundingClientRect().right - option.getBoundingClientRect().right
+        }),
+      )
+    expect(gaps).toHaveLength(field === 'fecha' ? 3 : field === 'hora' ? 2 : 1)
+    for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(12)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('option').first()).toBeHidden()
+  }
+})

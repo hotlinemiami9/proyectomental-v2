@@ -119,3 +119,5 @@ En escritorio, Horizonte centra el bloque del título y el formulario entre sí.
 La fecha y la hora admiten escritura directa y selección por columnas desde los iconos de calendario y reloj. Los cambios del selector se aplican al aceptar. El día se ajusta al mes y al año elegidos.
 
 Los selectores de fecha y hora comparten la transparencia y el desenfoque del buscador de localidades. Cada columna conserva su desplazamiento al cambiar otra. En pantallas táctiles, el difuminado de los extremos indica que hay más opciones. En escritorio, la barra aparece al pasar el puntero o navegar con el teclado.
+
+Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección. La segunda línea del título y el botón «Calcular mi carta» comparten reflejos de cristal sobre el paisaje.
