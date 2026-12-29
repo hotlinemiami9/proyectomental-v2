@@ -1,7 +1,6 @@
 export const designs = [
   ['horizon', 'Horizonte'],
   ['horizon-panel', 'Horizonte archivo'],
-  ['horizon-previous', 'Horizonte anterior'],
   ['horizon-galaxy', 'Horizonte Vía Láctea'],
 ] as const
 

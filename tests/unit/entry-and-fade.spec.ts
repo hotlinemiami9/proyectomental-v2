@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { formatEntry, entryError } from '~/utils/birth-entry'
-import { fadeModes, trainBrightness } from '~/utils/meteor'
+import { trainBrightness } from '~/utils/meteor'
 import { birthInputSchema } from '../../shared/validation/birth'
 
 describe('birth entry', () => {
@@ -34,22 +34,11 @@ describe('birth entry', () => {
 })
 
 describe('meteor train', () => {
-  it('preserves the original exponential fade and halves linear brightness halfway', () => {
-    expect(trainBrightness('original', 285, 0.5, 0)).toBeCloseTo(Math.exp(-1))
-    expect(trainBrightness('linear', 627.5, 0.5, 427.5)).toBeCloseTo(
-      trainBrightness('linear', 200, 0.5, 0) / 2,
-    )
-  })
-  it('sweeps the trail in the selected direction and finishes in all modes', () => {
-    expect(trainBrightness('headFirst', 500, 0.8, 427.5)).toBeLessThan(
-      trainBrightness('headFirst', 800, 0.2, 427.5),
-    )
-    expect(trainBrightness('tailFirst', 500, 0.8, 427.5)).toBeGreaterThan(
-      trainBrightness('tailFirst', 800, 0.2, 427.5),
-    )
-    expect(trainBrightness('endsFirst', 650, 0.5, 427.5)).toBeGreaterThan(
-      trainBrightness('endsFirst', 500, 0.9, 427.5),
-    )
-    for (const mode of fadeModes) expect(trainBrightness(mode, 1500, 0.6, 1000)).toBeLessThan(0.01)
+  it('cools continuously from passage and leaves the newest segment brightest', () => {
+    expect(trainBrightness(0)).toBe(1)
+    for (let age = 0; age < 680; age += 16)
+      expect(trainBrightness(age + 16)).toBeLessThan(trainBrightness(age))
+    expect(trainBrightness(340)).toBeLessThan(0.06)
+    expect(trainBrightness(680)).toBeLessThan(0.001)
   })
 })

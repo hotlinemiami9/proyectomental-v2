@@ -79,14 +79,9 @@ test('keeps form data and design selection on a narrow screen', async ({ page })
     page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
   const variants = page.getByRole('group', { name: 'Versión del diseño' }).getByRole('button')
-  await expect(variants).toHaveCount(4)
+  await expect(variants).toHaveCount(3)
   await page.getByLabel('Nombre').fill('Ejemplo')
-  for (const name of [
-    'Horizonte',
-    'Horizonte archivo',
-    'Horizonte anterior',
-    'Horizonte Vía Láctea',
-  ]) {
+  for (const name of ['Horizonte', 'Horizonte archivo', 'Horizonte Vía Láctea']) {
     const choice = page.getByRole('button', { name, exact: true })
     await choice.click()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
@@ -208,20 +203,12 @@ test('centres the landing content and allows it to grow on short screens', async
   }
 
   await page.setViewportSize({ width: 1440, height: 900 })
-  const baseline = (await bounds()).form
   await page.getByRole('button', { name: 'Horizonte archivo', exact: true }).click()
   const archiveTitle = (await page.locator('.intro h1').boundingBox())!
   const formHeading = (await page
     .getByRole('heading', { name: 'Datos de nacimiento' })
     .boundingBox())!
   expect(Math.abs(archiveTitle.y - formHeading.y)).toBeLessThan(1)
-
-  await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
-  const earlier = await bounds()
-  expect(earlier.form.y).toBeLessThan(baseline.y - 20)
-  expect(
-    Math.abs(earlier.form.y + earlier.form.height / 2 - earlier.intro.y - earlier.intro.height / 2),
-  ).toBeLessThan(1)
 
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
   for (const [width, height] of [
@@ -320,7 +307,7 @@ test('adjusts the sky independently of the form and restores the current preset'
   await slider('Resplandor').press('End')
   await expect(plane).toHaveAttribute('data-glow', '100')
   await page.keyboard.press('Escape')
-  await page.getByRole('button', { name: 'Horizonte anterior' }).click()
+  await page.getByRole('button', { name: 'Horizonte archivo' }).click()
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
   await page.reload()
   await expect(plane).toHaveAttribute('data-mode', 'original')
@@ -344,7 +331,7 @@ test('directs keyboard users to invalid fields and city selection', async ({ pag
   await expect(page.getByLabel('Nombre')).toBeFocused()
   await expect(page.getByLabel('Nombre')).toHaveAccessibleDescription('Escribe tu nombre.')
   await page.getByLabel('Nombre').fill('Ejemplo')
-  await page.getByLabel('Fecha').fill('15/05/1990')
+  await page.getByLabel('Fecha', { exact: true }).fill('15/05/1990')
   await page.getByLabel('Hora (24h)', { exact: true }).fill('14:30')
   await submit.click()
   const city = page.getByRole('combobox', { name: 'Lugar de nacimiento' })
@@ -362,12 +349,12 @@ test('directs keyboard users to invalid fields and city selection', async ({ pag
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
 })
 
-test('compares the four forms without losing birth data', async ({ page }) => {
+test('compares the three forms without losing birth data', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()
   await page.getByRole('button', { name: 'Horizonte', exact: true }).click()
   await page.getByLabel('Nombre').fill('Ejemplo')
-  await page.getByLabel('Fecha').fill('15/05/1990')
+  await page.getByLabel('Fecha', { exact: true }).fill('15/05/1990')
   await page.getByLabel('Hora (24h)', { exact: true }).fill('14:30')
   const city = page.getByRole('combobox', { name: 'Lugar de nacimiento' })
   await city.fill('Teguise')
@@ -387,16 +374,13 @@ test('compares the four forms without losing birth data', async ({ page }) => {
   await expect(name).toHaveCSS('border-top-width', '0px')
   await expect(name).toHaveCSS('border-bottom-width', '1px')
   await expect(name).toHaveCSS('background-color', /\/ 0\.38\)/)
-  await page.getByRole('button', { name: 'Horizonte anterior', exact: true }).click()
-  await expect(name).toHaveCSS('border-radius', '0px')
-  await expect(name).toHaveCSS('background-color', /\/ 0\.64\)/)
   expect((await page.locator('#birth').boundingBox())?.width).toBe(formBounds?.width)
   await page.getByRole('button', { name: 'Horizonte Vía Láctea', exact: true }).click()
   await expect(page.locator('#birth')).toHaveCSS('background-color', /\/ 0\.38\)/)
   await expect(page.locator('#birth')).toHaveCSS('border-radius', '18px')
   await expect(name).toHaveCSS('border-radius', '10px')
   await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
-  await expect(page.getByLabel('Fecha')).toHaveValue('15/05/1990')
+  await expect(page.getByLabel('Fecha', { exact: true })).toHaveValue('15/05/1990')
   await expect(page.getByLabel('Hora (24h)', { exact: true })).toHaveValue('14:30')
   await expect(page.getByRole('button', { name: 'Cambiar lugar' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Calcular mi carta' })).toBeVisible()
@@ -493,8 +477,8 @@ test('keeps the title, fields and action stable throughout place selection', asy
     await place.fill('Madrid')
     await expect(page.getByRole('option').first()).toBeVisible()
     expect(await bounds()).toEqual(initial)
-    await expect(popup.locator('..')).toHaveCSS('backdrop-filter', /blur/)
-    const menu = (await popup.locator('..').boundingBox())!
+    await expect(page.locator('.place-popup')).toHaveCSS('backdrop-filter', /blur/)
+    const menu = (await page.locator('.place-popup').boundingBox())!
     expect(menu.y).toBeGreaterThanOrEqual(0)
     expect(menu.y + menu.height).toBeLessThanOrEqual(height)
     await place.press('Escape')
@@ -535,19 +519,28 @@ test('formats and validates birth details while typing and editing', async ({ pa
   await expect(time).toHaveAttribute('aria-invalid', 'false')
 })
 
-test('remembers the selected meteor fade independently of preview speed', async ({ page }) => {
+test('custom pickers support keyboard, leap years and cancel on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 })
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
-  const sky = page.getByRole('button', { name: 'Cielo', exact: true })
-  const picker = page.getByRole('combobox', { name: 'Desvanecimiento' })
-  await sky.click()
-  await expect(picker.locator('option')).toHaveCount(5)
-  await picker.selectOption('headFirst')
-  await page.getByRole('button', { name: 'Probar una' }).click()
-  await expect(page.locator('canvas.meteor')).not.toHaveAttribute('width', '0')
-  await page.reload()
-  await page.locator('[data-hydrated=true]').waitFor()
-  await sky.click()
-  await expect(picker).toHaveValue('headFirst')
-  await expect(page.getByRole('slider', { name: 'Velocidad de prueba' })).toHaveValue('100')
+  const date = page.locator('#birth-date')
+  const time = page.locator('#birth-time')
+  const list = (name: string) => page.getByRole('listbox', { name, exact: true })
+  const accept = page.getByRole('button', { name: 'Aceptar', exact: true })
+  await page.getByRole('button', { name: 'Elegir fecha' }).click()
+  await list('Año').pressSequentially('2000')
+  await list('Mes').getByRole('option', { name: 'febrero' }).click()
+  await list('Día').press('End')
+  await accept.click()
+  await expect(date).toHaveValue('29/02/2000')
+  await page.getByRole('button', { name: 'Elegir fecha' }).click()
+  await list('Año').press('ArrowDown')
+  await expect(list('Día').getByRole('option')).toHaveCount(28)
+  await page.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(date).toHaveValue('29/02/2000')
+  await page.getByRole('button', { name: 'Elegir hora' }).click()
+  await list('Horas').press('End')
+  await list('Minutos').press('End')
+  await accept.click()
+  await expect(time).toHaveValue('23:59')
 })

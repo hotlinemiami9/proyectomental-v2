@@ -1,27 +1,9 @@
-export const fadeModes = ['original', 'linear', 'headFirst', 'tailFirst', 'endsFirst'] as const
-export type FadeMode = (typeof fadeModes)[number]
-
-export function useMeteorFade() {
-  return useState<FadeMode>('meteor-fade', () => 'original')
-}
-
 // Times are in milliseconds. The narrow luminous wake fades much faster than the diffuse train.
-const profile = { speed: 0.99, wake: 82, train: 285, haze: 0.32, drag: 0.06 }
+const profile = { speed: 0.99, wake: 54, train: 170, haze: 0.28, drag: 0.06 }
 
-// Position runs from the beginning of the path (tail) to its end (head).
-export function trainBrightness(mode: FadeMode, age: number, position: number, sinceEnd: number) {
-  if (mode === 'original') return Math.exp(-age / profile.train)
-  const progress = Math.max(0, sinceEnd) / (profile.train * 3)
-  const residual = Math.exp(-(age - Math.max(0, sinceEnd)) / 820)
-  if (mode === 'linear') return residual * Math.max(0, 1 - progress)
-  const order =
-    mode === 'headFirst'
-      ? 1 - position
-      : mode === 'tailFirst'
-        ? position
-        : 1 - Math.abs(2 * position - 1)
-  const fade = Math.min(1, Math.max(0, (progress - 0.64 * order) / 0.36))
-  return residual * (1 - fade * fade * (3 - 2 * fade))
+// Each segment cools from the moment the meteor reaches it, including during flight.
+export function trainBrightness(age: number) {
+  return Math.exp(-age / profile.train - (age / 340) ** 2)
 }
 
 function bell(distance: number, radius: number) {
@@ -36,10 +18,9 @@ export function createMeteor(
   flight: number,
   power: number,
   phase: number,
-  mode: FadeMode,
 ) {
   const duration = flight / profile.speed
-  const peak = 0.63 + 0.055 * Math.sin(phase)
+  const peak = 0.78 + 0.035 * Math.sin(phase)
   const frame = ctx.createImageData(ctx.canvas.width, ctx.canvas.height)
   const { width, height, data } = frame
   const origin = height / 2
@@ -53,12 +34,12 @@ export function createMeteor(
     const t = (2 * u) / (b + Math.sqrt(b * b - 4 * profile.drag * u))
     const rise = Math.min(1, t / peak)
     const fall = Math.max(0, (t - peak) / (1 - peak))
-    const envelope = Math.sin((rise * Math.PI) / 2) ** 1.55 * Math.cos((fall * Math.PI) / 2) ** 2
+    const envelope =
+      Math.sin((rise * Math.PI) / 2) ** 1.55 * Math.cos((fall ** 3 * Math.PI) / 2) ** 2
     const flicker = 1 + 0.035 * Math.sin(39 * t + phase) + 0.018 * Math.sin(91 * t - phase)
     const intensity = power * envelope * flicker * (0.72 + 0.29 * bell(t - peak, 0.12))
     return {
       x,
-      position: u,
       arrival: t * duration,
       intensity,
       drift: Math.sin(11 * u + phase) + 0.4 * Math.sin(22 * u),
@@ -66,25 +47,20 @@ export function createMeteor(
   })
 
   return (elapsed: number) => {
-    if (elapsed >= duration + profile.train * (mode === 'original' ? 4 : 3)) return false
+    if (elapsed >= duration + profile.train * 4) return false
     const head = length * path(Math.min(1, elapsed / duration))
     data.fill(0)
     for (let i = 0; i < width; i++) {
-      const { x, position, arrival, intensity, drift } = columns[i]!
+      const { x, arrival, intensity, drift } = columns[i]!
       const age = Math.max(0, elapsed - arrival)
       const distance = x - head
-      if (distance > 9 || (mode === 'original' && age > 4 * profile.train) || intensity < 0.001)
-        continue
+      if (distance > 9 || age > 4 * profile.train || intensity < 0.001) continue
       const wake = Math.exp(-age / profile.wake) * bell(Math.max(0, distance), 0.62)
-      const train =
-        profile.haze *
-        trainBrightness(mode, age, position, elapsed - duration) *
-        bell(Math.max(0, distance), 1.2)
+      const train = profile.haze * trainBrightness(age) * bell(Math.max(0, distance), 1.2)
       // Integrate the bright point over a short exposure to soften motion on long paths.
       const core = bell(distance, distance < 0 ? exposure : 1.2) * Math.exp(-age / 25)
       const halo = bell(distance, 3.8) * Math.exp(-age / 46)
-      // Freeze the train shape during a controlled wipe so the fading light cannot spread and brighten.
-      const spread = (mode === 'original' ? age : Math.min(age, duration - arrival)) / profile.train
+      const spread = age / profile.train
       const offset = drift * spread * 0.45
       const radius = 0.35 + 0.16 * intensity + 0.18 * core
       const extent = Math.ceil(scale * (5 + 2 * halo + 1.5 * spread))

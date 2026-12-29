@@ -55,6 +55,12 @@ function editEntry(field: BirthField, event: Event) {
   errors[field] = entryError(field, next, false)
 }
 
+function chooseEntry(field: BirthField, value: string) {
+  form[field] = value
+  serverError.value = ''
+  finishEntry(field)
+}
+
 function finishEntry(field: BirthField) {
   form[field] = formatEntry(field, form[field]) ?? form[field]
   errors[field] = entryError(field, form[field], true)
@@ -157,39 +163,45 @@ async function submit() {
         <div class="dates grid grid-cols-2 gap-4">
           <div>
             <label for="birth-date" class="field-title">Fecha</label>
-            <input
-              id="birth-date"
-              :value="form.date"
-              :aria-invalid="Boolean(errors.date)"
-              :aria-describedby="errors.date ? 'error-date' : undefined"
-              class="field"
-              required
-              type="text"
-              inputmode="numeric"
-              autocomplete="bday"
-              placeholder="DD/MM/AAAA"
-              @input="editEntry('date', $event)"
-              @blur="finishEntry('date')"
-            />
+            <div class="picker-field">
+              <input
+                id="birth-date"
+                :value="form.date"
+                :aria-invalid="Boolean(errors.date)"
+                :aria-describedby="errors.date ? 'error-date' : undefined"
+                class="field"
+                required
+                type="text"
+                inputmode="numeric"
+                autocomplete="bday"
+                placeholder="DD/MM/AAAA"
+                @input="editEntry('date', $event)"
+                @blur="finishEntry('date')"
+              />
+              <BirthPicker field="date" :value="form.date" @choose="chooseEntry('date', $event)" />
+            </div>
             <p id="error-date" role="alert" class="field-error">
               {{ errors.date }}
             </p>
           </div>
           <div>
             <label for="birth-time" class="field-title">Hora (24h)</label>
-            <input
-              id="birth-time"
-              :value="form.time"
-              :aria-invalid="Boolean(errors.time)"
-              :aria-describedby="errors.time ? 'error-time' : undefined"
-              class="field"
-              required
-              type="text"
-              inputmode="numeric"
-              placeholder="HH:MM"
-              @input="editEntry('time', $event)"
-              @blur="finishEntry('time')"
-            />
+            <div class="picker-field">
+              <input
+                id="birth-time"
+                :value="form.time"
+                :aria-invalid="Boolean(errors.time)"
+                :aria-describedby="errors.time ? 'error-time' : undefined"
+                class="field"
+                required
+                type="text"
+                inputmode="numeric"
+                placeholder="HH:MM"
+                @input="editEntry('time', $event)"
+                @blur="finishEntry('time')"
+              />
+              <BirthPicker field="time" :value="form.time" @choose="chooseEntry('time', $event)" />
+            </div>
             <p id="error-time" role="alert" class="field-error">
               {{ errors.time }}
             </p>

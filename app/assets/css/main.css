@@ -58,7 +58,8 @@ body {
   }
 }
 
-.universe {
+.universe,
+.birth-picker {
   --color-night-950: #050a14;
   --color-night-900: #101d34;
   --color-moon-300: #d8d4e4;
@@ -71,6 +72,8 @@ body {
   --line: rgb(209 222 255 / 22%);
   --glass: rgb(8 19 39 / 75%);
   --radius: 12px;
+}
+.universe {
   --head: 92px;
   min-height: 100svh;
   position: relative;
@@ -1007,7 +1010,11 @@ summary {
 :is([data-design='horizon'], [data-design='horizon-galaxy']) .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
 }
+[data-design='horizon'] .field {
+  background: color-mix(in srgb, var(--color-night-950) 14%, transparent);
+}
 [data-design='horizon-panel'] .field {
+  padding-inline: 13px;
   background: color-mix(in srgb, var(--color-night-900) 38%, transparent);
   border-bottom-color: color-mix(in srgb, var(--color-aurora-300) 60%, transparent);
 }
@@ -1026,18 +1033,12 @@ summary {
   background: color-mix(in srgb, var(--color-night-950) 38%, transparent);
   border-radius: 18px;
 }
-[data-design='horizon-previous'] .field {
-  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
-}
 @media (min-width: 961px) {
   [data-design='horizon-panel'] .hero {
     align-items: start;
   }
   [data-design='horizon-panel'] .intro {
     padding-block-start: var(--birth-padding);
-  }
-  [data-design='horizon-previous'] .hero {
-    padding-block-end: calc(var(--hero-padding) + clamp(0px, (100svh - 640px) * 0.32, 112px));
   }
 }
 @media (max-width: 960px) {
@@ -1112,6 +1113,9 @@ summary {
   .design-controls {
     width: min(100%, 440px);
   }
+  .switcher button:first-child {
+    grid-column: 1/-1;
+  }
   .switcher {
     min-width: 0;
     width: 100%;
@@ -1170,25 +1174,11 @@ summary {
   text-decoration: underline;
 }
 @media (prefers-reduced-motion: reduce) {
-  .sky-panel .meteor-fade,
   .meteor-rate,
   .meteor-controls,
   .meteor {
     display: none;
   }
-}
-.meteor-fade {
-  display: block;
-  margin-top: 10px;
-}
-.meteor-fade select {
-  display: block;
-  width: 100%;
-  margin-top: 5px;
-  padding: 7px;
-  border: 1px solid color-mix(in srgb, var(--color-moon-300) 30%, transparent);
-  border-radius: 6px;
-  background: var(--color-night-900);
 }
 .meteor-rate {
   margin-top: 10px;
@@ -1243,9 +1233,8 @@ summary {
   position: absolute;
   inset: calc(100% + 6px) 0 auto;
   z-index: 4;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 4px;
+  overflow: hidden;
+  padding: 6px 4px;
   background: color-mix(in srgb, var(--color-night-950) 30%, transparent);
   backdrop-filter: blur(9px);
   border: 1px solid var(--line);
@@ -1256,6 +1245,13 @@ summary {
 .birth:has(.place-popup:not(.place-above)) .actions {
   opacity: 0;
   pointer-events: none;
+}
+.place-scroll {
+  max-height: calc(var(--menu-height) - 14px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-moon-500) transparent;
 }
 .place-popup.place-above {
   inset: auto 0 calc(100% + 6px);
@@ -1276,4 +1272,100 @@ summary {
   display: block;
   color: var(--color-moon-300);
   font-size: 13px;
+}
+.picker-field {
+  position: relative;
+  margin-top: 3px;
+}
+.birth .picker-field .field {
+  margin-top: 0;
+  padding-inline-end: 38px;
+}
+.picker-trigger {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--color-moon-300);
+  font-size: 18px;
+  border-radius: 8px;
+  outline-offset: -4px;
+}
+.picker-trigger:is(:hover, [aria-expanded='true']) {
+  color: var(--color-aurora-300);
+}
+.birth-picker {
+  width: min(296px, calc(100vw - 24px));
+  max-height: var(--reka-popover-content-available-height);
+  overflow: auto;
+  padding: 12px;
+  color: var(--color-moon-100);
+  font:
+    400 15px 'Geist Variable',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--color-night-900) 85%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-moon-300) 25%, transparent);
+  border-radius: 14px;
+}
+.picker-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  text-align: center;
+}
+.picker-date {
+  grid-template-columns: 0.75fr 1.65fr 1fr;
+}
+.picker-label {
+  font-size: 13px;
+  color: var(--color-moon-300);
+  margin-bottom: 6px;
+}
+.picker-columns [role='listbox'] {
+  position: relative;
+  height: clamp(108px, 30dvh, 180px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-moon-500) transparent;
+  border-radius: 6px;
+}
+.picker-columns [role='option'] {
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.picker-columns [role='option']:hover,
+.picker-actions button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.picker-columns [aria-selected='true'],
+.picker-actions button:last-child {
+  color: var(--color-night-950);
+  background: var(--color-aurora-300);
+}
+.picker-columns [aria-selected='true']:hover {
+  background: var(--color-aurora-300);
+}
+.picker-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+.picker-actions button {
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+@media (max-width: 420px) {
+  .birth .picker-field .field {
+    padding-inline-end: 32px;
+  }
+  .picker-trigger {
+    width: 32px;
+  }
 }

@@ -190,29 +190,31 @@ async function clearLocation() {
         v-if="open"
         class="place-popup"
         :class="{ 'place-above': above }"
-        :style="{ maxHeight: available + 'px' }"
+        :style="{ '--menu-height': available + 'px' }"
         @mousedown.prevent
       >
-        <ul id="place-list" role="listbox" aria-label="Localidades">
-          <li
-            v-for="(location, index) in locationResults"
-            :id="'place-' + index"
-            :key="location.id"
-            role="option"
-            :aria-selected="index === active"
-            @click="selectLocation(location)"
-          >
-            <span>{{ location.city }}</span>
-            <small>{{ [location.province, location.country].filter(Boolean).join(', ') }}</small>
-          </li>
-        </ul>
-        <p v-if="!locationResults.length" role="status">
-          {{
-            searching
-              ? 'Buscando…'
-              : searchError || 'No encontramos esa localidad. Prueba con otro nombre.'
-          }}
-        </p>
+        <div class="place-scroll">
+          <ul id="place-list" role="listbox" aria-label="Localidades">
+            <li
+              v-for="(location, index) in locationResults"
+              :id="'place-' + index"
+              :key="location.id"
+              role="option"
+              :aria-selected="index === active"
+              @click="selectLocation(location)"
+            >
+              <span>{{ location.city }}</span>
+              <small>{{ [location.province, location.country].filter(Boolean).join(', ') }}</small>
+            </li>
+          </ul>
+          <p v-if="!locationResults.length" role="status">
+            {{
+              searching
+                ? 'Buscando…'
+                : searchError || 'No encontramos esa localidad. Prueba con otro nombre.'
+            }}
+          </p>
+        </div>
       </div>
     </template>
   </div>

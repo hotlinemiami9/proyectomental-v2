@@ -59,10 +59,10 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
-- El menú Cielo permite comparar Original, Natural, Atmosférico (inicial), Nocturno e Intenso sin cambiar el formulario. La intensidad, la velocidad, el porcentaje de estrellas animadas y el resplandor se guardan en `pm.sky` para este navegador. Restablecer recupera los valores del modo seleccionado. La preferencia de movimiento reducido mantiene el cielo estático.
+- Tres versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
+- La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.
 - Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
-- Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. El menú Cielo permite comparar el desvanecimiento original, lineal uniforme, de cabeza a cola, de cola a cabeza y desde los extremos al centro. La opción elegida se guarda en `pm.meteorFade`.
+- Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
 - CSS/canvas visuals, no stock photography.
@@ -103,7 +103,7 @@ Decisions captured during the initial discovery interview. Change them through a
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
 
-## Criterios de interfaz para las cuatro versiones
+## Criterios de interfaz para las tres versiones
 
 - La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
 - Todos los campos se muestran en el mismo formulario. La fecha y la hora insertan automáticamente los separadores de DD/MM/AAAA y HH:MM en formato de 24 horas. Los rangos se comprueban al escribir y los datos incompletos al salir del campo. El lugar de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
@@ -112,6 +112,8 @@ Decisions captured during the initial discovery interview. Change them through a
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-Horizonte tiene campos redondeados y translúcidos. Horizonte archivo recupera los campos rectos con línea inferior sobre un fondo al 38 % de opacidad y Horizonte anterior conserva el 64 %. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Las cuatro usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.
+Horizonte tiene campos redondeados al 14 % de opacidad. Horizonte archivo recupera los campos rectos con línea inferior sobre un fondo al 38 % de opacidad. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Las tres usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.
 
-En escritorio, Horizonte centra el bloque del título y el formulario entre sí. Archivo alinea el título con el encabezado del formulario. Anterior centra los dos bloques y los sitúa un poco más arriba cuando hay altura. Vía Láctea coloca el título a la izquierda y el formulario a la derecha, centrados entre sí. En móviles, las cuatro variantes se apilan y la página crece si hace falta.
+En escritorio, Horizonte centra el bloque del título y el formulario entre sí. Archivo alinea el título con el encabezado del formulario. Vía Láctea coloca el título a la izquierda y el formulario a la derecha, centrados entre sí. En móviles, las tres variantes se apilan y la página crece si hace falta.
+
+La fecha y la hora admiten escritura directa y selección por columnas desde los iconos de calendario y reloj. Los cambios del selector se aplican al aceptar. El día se ajusta al mes y al año elegidos.
