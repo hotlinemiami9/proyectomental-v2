@@ -608,6 +608,40 @@ test('draws the curved button and keeps the title neutral over a grey panorama',
   await expect(page.getByLabel('Nombre')).toBeFocused()
 })
 
+test('keeps the initial glass geometry when external fonts load after a reload', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let releaseFonts!: () => void
+  const fontGate = new Promise<void>((resolve) => (releaseFonts = resolve))
+  await page.route('**/*.woff2', async (route) => {
+    await fontGate
+    await route.continue()
+  })
+
+  const boxes = () =>
+    page.evaluate(() =>
+      ['.intro h1', '.intro em', '.forward'].map((selector) => {
+        const { x, y, width, height } = document.querySelector(selector)!.getBoundingClientRect()
+        return { x, y, width, height }
+      }),
+    )
+
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    const initial = await boxes()
+    releaseFonts()
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('.intro .glass-ready canvas')).toBeVisible()
+    await expect(page.locator('.forward.glass-ready canvas')).toBeVisible()
+    expect(await boxes()).toEqual(initial)
+  } finally {
+    releaseFonts()
+  }
+})
+
 test('shows the initial glass and keeps the submit action usable without a graphics worker', async ({
   page,
 }) => {
