@@ -288,8 +288,12 @@ summary {
   padding-block: var(--hero-padding);
   align-items: center;
 }
+.intro {
+  container-type: inline-size;
+  width: 100%;
+}
 .intro h1 {
-  font: 380 clamp(56px, min(6.25vw, 10svh), 88px)/1.02 var(--font-serif);
+  font: 380 min(14cqw, clamp(56px, min(6.25vw, 10svh), 88px))/1.02 var(--font-serif);
   letter-spacing: -0.033em;
   margin-bottom: 26px;
 }
@@ -297,6 +301,9 @@ summary {
   position: relative;
   isolation: isolate;
   display: block;
+  /* Keep the same proportions while the previous reflection scales with the type. */
+  width: 7.12em;
+  white-space: nowrap;
   color: inherit;
   font-weight: 370;
   letter-spacing: -0.028em;
@@ -499,6 +506,9 @@ summary {
   .intro h1 {
     font-size: clamp(36px, 10.4vw, 55px);
     margin-bottom: 14px;
+  }
+  .intro em {
+    margin-inline: auto;
   }
   .intro .lead {
     margin: auto;

@@ -25,30 +25,29 @@ function lettering(
   style: CSSStyleDeclaration,
   text: string,
 ) {
-  const lineHeight = parseFloat(style.lineHeight)
-  const lines = height > lineHeight * 1.5 ? text.split(' ') : [text]
-  if (Math.abs(lines.length * lineHeight - height) > 2) return
+  // Measure at a fixed size so font hinting cannot move the baseline on resize.
+  const fontSize = parseFloat(style.fontSize)
+  const referenceSize = 88
+  const ratio = fontSize / referenceSize
   const source = document.createElement('canvas')
   source.width = Math.round(width * scale)
   source.height = Math.round(height * scale)
   const ctx = source.getContext('2d')
   if (!ctx) return
-  ctx.scale(scale, scale)
-  ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily
-  ctx.letterSpacing = style.letterSpacing
+  ctx.scale(scale * ratio, scale * ratio)
+  ctx.font = style.fontWeight + ' ' + referenceSize + 'px ' + style.fontFamily
+  ctx.letterSpacing = parseFloat(style.letterSpacing) / ratio + 'px'
   ctx.textAlign = style.textAlign === 'center' ? 'center' : 'left'
   const metric = ctx.measureText(text)
-  const baseline = (lineHeight + metric.fontBoundingBoxAscent - metric.fontBoundingBoxDescent) / 2
+  const baseline =
+    (height / ratio + metric.fontBoundingBoxAscent - metric.fontBoundingBoxDescent) / 2
   if (!Number.isFinite(baseline)) return
   // Keep a continuous silhouette on the thinnest serifs, even at mobile sizes.
-  ctx.lineWidth = (parseFloat(style.fontSize) < 50 ? 0.46 : 0.28) + (cut === 'lens' ? 1.05 : 0)
+  ctx.lineWidth = ((fontSize < 50 ? 0.46 : 0.28) + (cut === 'lens' ? 1.05 : 0)) / ratio
   ctx.lineJoin = 'round'
-  lines.forEach((line, n) => {
-    const x = ctx.textAlign === 'center' ? width / 2 : 0
-    const y = baseline + n * lineHeight
-    ctx.strokeText(line, x, y, width)
-    ctx.fillText(line, x, y, width)
-  })
+  const x = ctx.textAlign === 'center' ? width / (2 * ratio) : 0
+  ctx.strokeText(text, x, baseline, width / ratio)
+  ctx.fillText(text, x, baseline, width / ratio)
   return ctx.getImageData(0, 0, source.width, source.height)
 }
 

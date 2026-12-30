@@ -246,6 +246,28 @@ test('centres the landing content and allows it to grow on short screens', async
   }
 })
 
+test('keeps the glass title proportional during scrolling and resizing', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('[data-hydrated=true]').waitFor()
+  await page.getByRole('button', { name: 'Horizonte combinado', exact: true }).click()
+  await page.evaluate(() => document.fonts.ready)
+  const glass = page.locator('.intro em.glass-ready canvas')
+  await expect(glass).toBeVisible()
+  const geometry = () =>
+    glass.evaluate((canvas) => {
+      const box = canvas.getBoundingClientRect()
+      return { top: box.top + scrollY, ratio: box.width / box.height }
+    })
+  const initial = await geometry()
+  await page.evaluate(() => window.scrollTo(0, 200))
+  expect(await geometry()).toEqual(initial)
+  for (const width of [1440, 1024, 961, 960, 375, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    expect((await geometry()).ratio).toBeCloseTo(initial.ratio, 2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
+})
+
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()

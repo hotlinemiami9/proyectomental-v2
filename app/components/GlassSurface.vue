@@ -19,17 +19,21 @@ onMounted(() => {
     return
   }
   let frame = 0
+  let resizeTimer = 0
+  let displayed: HTMLCanvasElement | undefined
   let available = true
   const cache = new Map<Design, { key: string; image: HTMLCanvasElement }>()
   let job: { variant: Design; key: string } | undefined
   let pending = false
 
   function display(image: HTMLCanvasElement) {
+    if (displayed === image) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     canvas.width = image.width
     canvas.height = image.height
     ctx.drawImage(image, 0, 0)
+    displayed = image
     host.classList.add('glass-ready')
   }
 
@@ -42,9 +46,10 @@ onMounted(() => {
     const key = [
       box.width,
       box.height,
-      box.x - scene.x,
-      box.y - scene.y,
+      Math.round(box.x - scene.x),
+      Math.round(box.y - scene.y),
       scene.width,
+      scene.height,
       window.devicePixelRatio,
       props.text,
     ].join('/')
@@ -55,7 +60,6 @@ onMounted(() => {
     }
     const input = prepareGlass(host, sky, variant, props.text)
     if (!input) {
-      host.classList.remove('glass-ready')
       return
     }
     const buffers = [input.local.data.buffer, input.environment.data.buffer]
@@ -64,6 +68,7 @@ onMounted(() => {
     worker.postMessage(input, buffers)
   }
   function refresh() {
+    clearTimeout(resizeTimer)
     // Coalesce resize events or quick switches into one redraw of the latest layout.
     if (job) {
       pending = true
@@ -71,6 +76,12 @@ onMounted(() => {
     }
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(paint)
+  }
+  function resize() {
+    if (!displayed) return refresh()
+    // Let CSS scale the existing image throughout a resize gesture.
+    clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(refresh, 140)
   }
   worker.onmessage = ({ data }: MessageEvent<ImageData>) => {
     const completed = job
@@ -98,19 +109,20 @@ onMounted(() => {
     cache.clear()
     refresh()
   }
-  const observer = new ResizeObserver(refresh)
+  const observer = new ResizeObserver(resize)
   observer.observe(host)
   observer.observe(sky)
-  window.addEventListener('resize', refresh)
+  window.addEventListener('resize', resize)
   sky.addEventListener('load', reset)
   document.fonts.addEventListener('loadingdone', reset)
   watch([design, () => props.text], refresh, { flush: 'post' })
 
   onBeforeUnmount(() => {
+    clearTimeout(resizeTimer)
     cancelAnimationFrame(frame)
     worker.terminate()
     observer.disconnect()
-    window.removeEventListener('resize', refresh)
+    window.removeEventListener('resize', resize)
     sky.removeEventListener('load', reset)
     document.fonts.removeEventListener('loadingdone', reset)
   })
