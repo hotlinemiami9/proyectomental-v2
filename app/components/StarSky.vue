@@ -5,6 +5,7 @@ import { prepareStars, drawStars } from '~/utils/star-sky'
 const sky = useState<SkySettings>('sky')
 const image = useTemplateRef('image')
 const layer = useTemplateRef('layer')
+const photoReady = ref(false)
 const visible = ref(false)
 const reduced = ref(true)
 const active = ref(false)
@@ -14,8 +15,21 @@ function updateLights() {
   if (!el?.naturalWidth || field.value || reduced.value) return
   field.value = prepareStars(el)
 }
+async function revealPhoto() {
+  const photo = image.value
+  if (!photo?.naturalWidth) return
+  try {
+    await photo.decode()
+  } catch {
+    return
+  }
+  if (image.value !== photo) return
+  photoReady.value = true
+  updateLights()
+}
 let seconds = 0
 onMounted(() => {
+  if (image.value?.complete) void revealPhoto()
   const media = matchMedia('(prefers-reduced-motion: reduce)')
   const sync = () => {
     reduced.value = media.matches
@@ -70,21 +84,25 @@ onMounted(() => {
 <template>
   <div class="star-sky" aria-hidden="true">
     <div class="star-plane" :data-mode="sky.mode" :data-glow="sky.glow">
-      <img
-        ref="image"
-        src="/horizonte.webp"
-        alt=""
-        width="1672"
-        height="941"
-        @load="updateLights"
-      />
-      <canvas
-        v-if="field"
-        ref="layer"
-        class="starlight"
-        :width="field.width"
-        :height="field.height"
-      />
+      <div class="star-detail" :class="{ 'star-detail-ready': photoReady }">
+        <img
+          ref="image"
+          src="/horizonte.webp"
+          alt=""
+          width="1672"
+          height="941"
+          fetchpriority="high"
+          decoding="async"
+          @load="revealPhoto"
+        />
+        <canvas
+          v-if="field"
+          ref="layer"
+          class="starlight"
+          :width="field.width"
+          :height="field.height"
+        />
+      </div>
     </div>
     <ShootingStar />
   </div>

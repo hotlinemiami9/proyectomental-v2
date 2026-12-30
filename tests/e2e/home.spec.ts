@@ -215,6 +215,31 @@ test('keeps the glass title proportional during scrolling and resizing', async (
   }
 })
 
+test('shows the same landscape while the full sky photograph loads', async ({ page }) => {
+  let releasePhoto!: () => void
+  const photoGate = new Promise<void>((resolve) => (releasePhoto = resolve))
+  await page.route('**/horizonte.webp', async (route) => {
+    await photoGate
+    await route.continue()
+  })
+
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const plane = page.locator('.star-plane')
+    const detail = plane.locator('.star-detail')
+    const button = page.getByRole('button', { name: 'Calcular mi carta' })
+    await expect(button).toBeVisible()
+    await expect(plane).toHaveCSS('background-image', /data:image\/webp/)
+    await expect(detail).toHaveCSS('opacity', '0')
+    const initial = await button.boundingBox()
+    releasePhoto()
+    await expect(detail).toHaveCSS('opacity', '1')
+    expect(await button.boundingBox()).toEqual(initial)
+  } finally {
+    releasePhoto()
+  }
+})
+
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated="true"]').waitFor()

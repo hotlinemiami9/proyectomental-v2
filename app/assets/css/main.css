@@ -891,6 +891,21 @@ summary {
   left: 0;
   top: 82%;
   transform: translateY(-82%);
+  background: url('../horizonte-preview.webp?inline') center / 100% 100% no-repeat;
+}
+.star-detail {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+.star-detail-ready {
+  opacity: 1;
+}
+@media (scripting: none) {
+  .star-detail {
+    opacity: 1;
+  }
 }
 .star-plane img {
   display: block;

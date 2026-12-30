@@ -109,6 +109,8 @@ El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posici
 
 La portada muestra un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
 
+La hoja de estilos incluye una imagen reducida del paisaje para la primera carga. La foto completa se solicita con prioridad alta y se funde sobre la imagen reducida al terminar de decodificarse.
+
 La aplicación detecta los máximos locales de la imagen del cielo. En un lienzo superpuesto interpola entre dos exposiciones de cada estrella en una zona de 5 × 5 píxeles de la imagen original. El tamaño se mantiene fijo. La fase y amplitud cambian de manera continua, con una cadencia acotada. Al ocultarse el cielo o la pestaña se suspende el dibujo. La preferencia de movimiento reducido deja la fotografía estática.
 
 La portada incluye imágenes WebP transparentes del cristal para móvil y escritorio. Los reflejos se generaron a partir del paisaje de Horizonte y se conservan en la imagen. El navegador escala estas imágenes con el título y el botón. Los modos de alto contraste muestran el texto y el botón con estilos CSS.
