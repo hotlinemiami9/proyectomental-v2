@@ -9,7 +9,7 @@ const skySchema = z.object({
   intensity: percent,
   speed: z.number().int().min(25).max(200),
   amount: percent,
-  glow: percent,
+  glow: z.number().int().min(0).max(200),
 })
 export type SkySettings = z.infer<typeof skySchema>
 

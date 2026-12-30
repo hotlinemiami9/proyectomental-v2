@@ -10,7 +10,12 @@ function showMeteor() {
   open.value = false
   preview.value++
 }
-const controls = ['intensity', 'speed', 'amount', 'glow'] as const
+const controls = [
+  { key: 'intensity', min: 0, max: 100 },
+  { key: 'speed', min: 25, max: 200 },
+  { key: 'amount', min: 0, max: 100 },
+  { key: 'glow', min: 0, max: 200 },
+] as const
 const { t } = useI18n()
 const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.title') }))
 </script>
@@ -37,15 +42,15 @@ const panel = computed(() => ({ align: 'end' as const, 'aria-label': t('sky.titl
           {{ t('sky.' + mode) }}
         </button>
       </div>
-      <label v-for="key in controls" :key="key" class="sky-slider">
+      <label v-for="{ key, min, max } in controls" :key="key" class="sky-slider">
         {{ t('sky.' + key) }}
         <span aria-hidden="true">{{ sky[key] }} %</span>
         <input
           v-model.number="sky[key]"
           type="range"
-          :min="key === 'speed' ? 25 : 0"
-          :max="key === 'speed' ? 200 : 100"
-          :style="{ '--fill': (key === 'speed' ? ((sky[key] - 25) / 175) * 100 : sky[key]) + '%' }"
+          :min="min"
+          :max="max"
+          :style="{ '--fill': ((sky[key] - min) / (max - min)) * 100 + '%' }"
           :aria-valuetext="sky[key] + ' %'"
         />
       </label>

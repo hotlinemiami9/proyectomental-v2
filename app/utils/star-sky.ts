@@ -80,7 +80,9 @@ export function prepareStars(image: HTMLImageElement) {
         const offset = 4 * ((y + j) * width + x + i)
         const dim = sky.map((value, c) => expose(pixels[offset + c]!, value, -1))
         const bright = sky.map((value, c) => expose(pixels[offset + c]!, value, 1.65))
-        patch.push({ offset, mask, dim, bright })
+        // Concentrate extra exposure on the core.
+        const boosted = sky.map((value, c) => expose(pixels[offset + c]!, value, 1.65 * (1 + mask)))
+        patch.push({ offset, mask, dim, bright, boosted })
       }
     }
     return patch
@@ -97,6 +99,7 @@ export function drawStars(
   const { intensity, glow, amount, mode } = settings
   const { frame, patches } = field
   const data = frame.data
+  const boost = Math.max(0, glow / 100 - 1)
   field.lights.forEach((star, index) => {
     const patch = patches[index]!
     if ((index * 0.618034) % 1 >= amount / 100) {
@@ -110,17 +113,19 @@ export function drawStars(
           ? 0.6 + 0.4 * star.contrast
           : 1
     const level = scintillation(star.phase, seconds)
-    const strength = (weight * intensity) / 100
-    // Blend the endpoints once per star, then update only its own pixels.
-    const dimWeight = 1 - level
-    const brightWeight = level * (glow / 100)
-    const opacity = dimWeight + brightWeight
-    const blend = opacity > 0 ? brightWeight / opacity : 0
-    for (const { offset, mask, dim, bright } of patch) {
+    // Crossfade the two peak exposures above 100%, keeping the dim end unchanged.
+    const dimWeight = (1 - level) * weight
+    const brightWeight = level * weight * Math.min(1, glow / 100) * (1 - boost)
+    const boostedWeight = level * boost
+    const opacity = dimWeight + brightWeight + boostedWeight
+    const scale = opacity > 0 ? 1 / opacity : 0
+    const alpha = 255 * (intensity / 100) * opacity
+    for (const { offset, mask, dim, bright, boosted } of patch) {
       for (let c = 0; c < 3; c++) {
-        data[offset + c] = dim[c]! + (bright[c]! - dim[c]!) * blend
+        data[offset + c] =
+          (dim[c]! * dimWeight + bright[c]! * brightWeight + boosted[c]! * boostedWeight) * scale
       }
-      data[offset + 3] = 255 * mask * strength * opacity
+      data[offset + 3] = mask * alpha
     }
   })
   ctx.putImageData(frame, 0, 0)
