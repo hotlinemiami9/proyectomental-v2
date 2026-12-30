@@ -98,3 +98,25 @@ Birth data is personal data. Do not store it in analytics, error payloads, logs,
 - Add Umami and GlitchTip services.
 - Add Cloudflare R2 backup workflow and restore drill.
 - Add Capacitor shell after web MVP.
+
+## Compatibilidad del cálculo y la interfaz
+
+El adaptador usa `free-human-design` 2.0.0 (MIT) porque el registro dejó de servir 1.0.1. Lee `bodygraph` en la respuesta del motor y conserva el formato de las cartas locales. La comparación completa con Jovian sigue pendiente.
+
+El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista.
+
+## Cielos estrellados
+
+La portada muestra un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
+
+La hoja de estilos incluye una imagen reducida del paisaje para la primera carga. La foto completa se solicita con prioridad alta y se funde sobre la imagen reducida al terminar de decodificarse.
+
+La aplicación detecta los máximos locales de la imagen del cielo. En un lienzo superpuesto interpola entre dos exposiciones de cada estrella en una zona de 5 × 5 píxeles de la imagen original. El tamaño se mantiene fijo. Cada región de 24 × 24 píxeles aporta como máximo un punto de luz. Se excluyen las zonas que se solapan. Horizonte utiliza una rampa lineal de brillo con un desfase fijo por posición. Ondas invierte el recorrido de las franjas de luz suavemente en cada extremo. Deriva interpola el brillo entre dos patrones de orientación y escala aleatorias, calculados una vez por recorrido. Al ocultarse el cielo o la pestaña se suspende el dibujo. La preferencia de movimiento reducido deja la fotografía estática.
+
+La portada incluye imágenes WebP transparentes del cristal para móvil y escritorio. Los reflejos se generaron a partir del paisaje de Horizonte y se conservan en la imagen. El navegador escala estas imágenes con el título y el botón. Los modos de alto contraste muestran el texto y el botón con estilos CSS.
+
+Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Cada punto del recorrido conserva su instante de paso para calcular el brillo, el enfriamiento y la difusión de la estela. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
+
+## Búsqueda de localidades
+
+El servidor consulta un catálogo local de 238.152 localidades adaptado de GeoNames. La búsqueda admite nombres sin tildes y términos como provincia o país. El catálogo incluye coordenadas y zonas horarias IANA. El navegador recibe hasta ocho coincidencias por consulta. Las fuentes y el proceso de actualización están en [GEONAMES.md](../server/assets/GEONAMES.md).

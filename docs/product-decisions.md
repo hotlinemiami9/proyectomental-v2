@@ -29,10 +29,10 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Birth data and results
 
 - Dates from 1900 through today.
-- Exact or approximate birth time; approximate results show uncertainty and stable/unstable fields.
-- City search with autocomplete and confirmation; country and region included.
+- El formulario pide la hora exacta. Las cartas guardadas con hora aproximada conservan su indicación de incertidumbre.
+- «Lugar de nacimiento» admite ciudades y municipios. Las sugerencias se superponen al contenido y el valor elegido se edita en el mismo espacio. Cada campo reserva una línea de validación para mantener el título y el formulario estables.
 - Historical timezone resolved automatically without an extra confirmation screen.
-- Three-step form with a final review.
+- Un formulario con los datos de nacimiento y una sola acción para calcular la carta.
 - Name is required; aliases are not used.
 - Results start with the chart and summary, then interpretations.
 - BodyGraph keeps the recognizable geometry with a new visual identity and a textual equivalent.
@@ -59,8 +59,10 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- One signature nocturnal theme, not multiple visual themes.
-- Subtle cinematic motion, with reduced-motion support.
+- Horizonte (/), Ondas (/ondas) y Deriva (/deriva) comparten el formulario de un paso y los controles de cielo. El selector superior cambia de versión sin borrar los datos introducidos. Al 100 % de velocidad, las franjas curvas de Ondas cambian de sentido cada ocho segundos. En Deriva, la dirección y la separación de las ondas varían aleatoriamente cada ocho segundos con una transición de dos segundos.
+- El centelleo varía la luz sobre la propia estrella. «Brillo de la estrella» permite subir la exposición hasta el 200 % sin ensanchar el punto. El 100 % conserva el máximo anterior. En Horizonte, todas las estrellas comparten el mismo ciclo lineal con inicios desfasados. Al 100 % de velocidad, cada subida y cada bajada dura dos segundos. Atmosférico es el ajuste predeterminado, con intensidad, cantidad y brillo al 100 %. Se respetan los ajustes guardados.
+- Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
+- Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.
 - Editorial serif for headings and a highly legible sans for body text.
 - Original celestial symbol and wordmark.
 - CSS/canvas visuals, no stock photography.
@@ -100,3 +102,24 @@ Decisions captured during the initial discovery interview. Change them through a
 - Code and commits in English; product, UI, and documentation in Spanish.
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
+
+## Criterios de interfaz
+
+- La portada nombra el servicio y explica qué datos se necesitan.
+- Todos los campos se muestran en el mismo formulario. La fecha y la hora insertan automáticamente los separadores de DD/MM/AAAA y HH:MM en formato de 24 horas. Los rangos se comprueban al escribir y los datos incompletos al salir del campo. El lugar de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
+- La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
+- Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
+
+Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
+
+El formulario tiene campos redondeados con un fondo al 38 % de opacidad y una línea inferior. La portada usa Spectral en los títulos y Geist en el texto. El control de cielo se puede ocultar sin mover la marca ni los enlaces.
+
+En escritorio, el título se alinea con el encabezado del formulario. En móviles, el formulario se sitúa debajo del título y la página crece si hace falta.
+
+La fecha y la hora admiten escritura directa y selección por columnas desde los iconos de calendario y reloj. Los cambios del selector se aplican al aceptar. El día se ajusta al mes y al año elegidos.
+
+Los selectores de fecha y hora comparten la transparencia y el desenfoque del buscador de localidades. Cada columna conserva su desplazamiento al cambiar otra. En pantallas táctiles, el difuminado de los extremos indica que hay más opciones. En escritorio, la barra aparece al pasar el puntero o navegar con el teclado.
+
+Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección.
+
+La segunda parte del título tiene cristal convexo. El botón «Calcular mi carta» tiene cristal pulido y esquinas suaves. El color procede del paisaje, con reflejos blancos.

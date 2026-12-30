@@ -74,7 +74,8 @@ function toActivation(activation: {
 }
 
 function buildChart(input: BirthInput, raw: ReturnType<typeof computeChart>): ChartData {
-  const hd = raw.humanDesign
+  const hd = raw.bodygraph
+  const authority = hd.authority.split(' (')[0] ?? hd.authority
   const definedKeys = new Set(hd.definedChannels.map((channel) => channel.key))
   const definition = definitionFrom(hd.definedCenters, hd.definedChannels)
 
@@ -121,8 +122,8 @@ function buildChart(input: BirthInput, raw: ReturnType<typeof computeChart>): Ch
       typeLabel: translateType(hd.type),
       strategy: getStrategy(hd.type),
       strategyLabel: getStrategy(hd.type),
-      authority: hd.authority,
-      authorityLabel: translateAuthority(hd.authority),
+      authority,
+      authorityLabel: translateAuthority(authority),
       profile: hd.profile,
       definition,
       definitionLabel: translateDefinition(definition),
