@@ -2,6 +2,9 @@
 import { typeLabels } from '~/data/chart-labels'
 import { typeContent } from '~/data/interpretations'
 
+// Keep the form mounted when switching between the two sky compositions.
+definePageMeta({ path: '/:skyVariant(ondas)?', key: 'landing' })
+
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()

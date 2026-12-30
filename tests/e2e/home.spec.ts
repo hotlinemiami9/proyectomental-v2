@@ -87,14 +87,25 @@ test('calculates, saves and opens a chart', async ({ page }) => {
   await expect(page.getByRole('article')).toHaveCount(2)
 })
 
-test('uses the single landing design with a legacy preference on narrow screens', async ({
+test('switches skies without losing form data or applying a legacy preference on narrow screens', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.addInitScript(() => localStorage.setItem('pm.design', 'galaxy'))
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
-  await expect(page.getByRole('group', { name: 'Versión del diseño' })).toHaveCount(0)
+  const versions = page.getByRole('navigation', { name: 'Versión del cielo' })
+  const horizon = versions.getByRole('link', { name: 'Horizonte' })
+  const waves = versions.getByRole('link', { name: 'Ondas' })
+  await expect(horizon).toHaveAttribute('aria-current', 'page')
+  await page.getByLabel('Nombre').fill('Ejemplo')
+  await waves.click()
+  await expect(page).toHaveURL(/\/ondas$/)
+  await expect(waves).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
+  await horizon.click()
+  await expect(horizon).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByLabel('Nombre')).toHaveValue('Ejemplo')
   await expect(page.getByLabel('Nombre')).toHaveCSS('border-bottom-width', '1px')
   await expect(page.getByLabel('Nombre')).toHaveCSS('border-top-width', '0px')
   await expect(page.getByLabel('Nombre')).toHaveCSS('background-color', /\/ 0\.38\)/)

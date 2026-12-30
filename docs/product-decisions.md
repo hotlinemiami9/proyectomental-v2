@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Horizonte combinado es la base única de la portada y conserva el formulario de un paso.
+- Horizonte (/) y Ondas (/ondas) comparten el formulario de un paso y los controles de cielo. El selector superior cambia de versión sin borrar los datos introducidos. En Ondas, el brillo recorre las estrellas de izquierda a derecha en franjas curvas.
 - El centelleo varía la luz sobre la propia estrella. «Brillo de la estrella» permite subir la exposición hasta el 200 % sin ensanchar el punto. El 100 % conserva el máximo anterior. Todas las estrellas comparten el mismo ciclo lineal con inicios desfasados. Al 100 % de velocidad, cada subida y cada bajada dura dos segundos. Atmosférico es el ajuste predeterminado, con intensidad, cantidad y brillo al 100 %. Se respetan los ajustes guardados.
 - Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
 - Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.

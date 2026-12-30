@@ -172,6 +172,7 @@ summary {
   display: flex;
   gap: 6px;
 }
+.sky-versions,
 .sky-trigger {
   padding: 3px;
   background: color-mix(in srgb, var(--color-night-900) 60%, transparent);
@@ -180,6 +181,25 @@ summary {
   border-radius: 8px;
   width: max-content;
   white-space: nowrap;
+}
+.sky-versions {
+  display: flex;
+  gap: 2px;
+  font-size: 13px;
+}
+.sky-versions a {
+  display: grid;
+  place-items: center;
+  padding: 4px 12px;
+  border-radius: 5px;
+  color: var(--color-moon-300);
+}
+.sky-versions a:hover {
+  color: var(--color-moon-100);
+}
+.sky-versions a[aria-current='page'] {
+  color: var(--color-aurora-300);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 .sky-trigger {
   display: flex;

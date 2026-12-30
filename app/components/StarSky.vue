@@ -2,6 +2,8 @@
 import type { SkySettings } from '~/utils/sky-settings'
 import { prepareStars, drawStars } from '~/utils/star-sky'
 
+const route = useRoute()
+const waves = computed(() => route.params.skyVariant === 'ondas')
 const sky = useState<SkySettings>('sky')
 const image = useTemplateRef('image')
 const layer = useTemplateRef('layer')
@@ -71,7 +73,7 @@ onMounted(() => {
       if (delta < 1000 / 40 - 1) return
       last = now
       seconds += (delta * sky.value.speed) / 100000
-      drawStars(ctx, stars, sky.value, seconds)
+      drawStars(ctx, stars, sky.value, seconds, waves.value)
     }
     frame = requestAnimationFrame(paint)
     onCleanup(() => {

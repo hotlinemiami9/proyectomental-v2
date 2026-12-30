@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
 
+const { t } = useI18n()
+const route = useRoute()
+const landing = computed(() => route.name === 'index')
+const versions = [
+  { path: '/', label: 'sky.horizon' },
+  { path: '/ondas', label: 'sky.waves' },
+]
 const store = useChartsStore()
 onMounted(() => store.hydrate())
 const compact = ref(false)
@@ -12,10 +19,15 @@ const compact = ref(false)
       <span>ProyectoMental</span>
     </NuxtLink>
     <div v-show="!compact" id="sky-controls" class="sky-controls">
+      <nav v-if="landing" class="sky-versions" :aria-label="t('sky.versions')">
+        <NuxtLink v-for="version in versions" :key="version.path" :to="version.path">
+          {{ t(version.label) }}
+        </NuxtLink>
+      </nav>
       <SkyControls v-if="!compact" />
     </div>
     <nav class="mast-actions" aria-label="Navegación principal">
-      <NuxtLink v-if="$route.path !== '/'" to="/" class="home-link">Inicio</NuxtLink>
+      <NuxtLink v-if="!landing" to="/" class="home-link">Inicio</NuxtLink>
       <NuxtLink to="/cartas" class="library-link"
         ><UIcon name="i-lucide-bookmark" />Mis cartas
         <span v-if="store.count">{{ store.count }}</span></NuxtLink

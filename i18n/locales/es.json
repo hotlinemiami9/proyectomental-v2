@@ -7,6 +7,9 @@
   },
   "sky": {
     "title": "Cielo",
+    "versions": "Versión del cielo",
+    "horizon": "Horizonte",
+    "waves": "Ondas",
     "mode": "Centelleo",
     "original": "Sereno",
     "natural": "Natural",

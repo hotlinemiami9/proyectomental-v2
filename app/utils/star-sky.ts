@@ -9,6 +9,14 @@ export interface Light {
   y: number
   contrast: number
   phase: number
+  wavePhase: number
+}
+
+// Curved fronts travel left to right across the fixed stars in the photograph.
+export function wavePhase(x: number, y: number) {
+  const bend = 0.26 * Math.sin((2 * Math.PI * y) / 440) + 0.08 * Math.sin((2 * Math.PI * y) / 810)
+  const phase = bend - x / 420
+  return phase - Math.floor(phase)
 }
 
 // Phase offsets stagger the peaks while every star follows the same linear ramp.
@@ -63,7 +71,11 @@ export function prepareStars(image: HTMLImageElement) {
       for (let row = y - side + 1; row < Math.min(limit, y + side); row++) {
         occupied.fill(1, row * width + x - side + 1, row * width + x + side)
       }
-      lights.push({ ...light, phase: (x * 0.75487766 + y * 0.56984029) % 1 })
+      lights.push({
+        ...light,
+        wavePhase: wavePhase(x, y),
+        phase: (x * 0.75487766 + y * 0.56984029) % 1,
+      })
     }
   }
 
@@ -95,6 +107,7 @@ export function drawStars(
   field: NonNullable<ReturnType<typeof prepareStars>>,
   settings: SkySettings,
   seconds: number,
+  waves = false,
 ) {
   const { intensity, glow, amount, mode } = settings
   const { frame, patches } = field
@@ -112,7 +125,7 @@ export function drawStars(
         : mode === 'night'
           ? 0.6 + 0.4 * star.contrast
           : 1
-    const level = scintillation(star.phase, seconds)
+    const level = scintillation(waves ? star.wavePhase : star.phase, seconds)
     // Crossfade the two peak exposures above 100%, keeping the dim end unchanged.
     const dimWeight = (1 - level) * weight
     const brightWeight = level * weight * Math.min(1, glow / 100) * (1 - boost)
