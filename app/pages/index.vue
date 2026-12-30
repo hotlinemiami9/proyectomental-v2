@@ -3,6 +3,21 @@ import { typeLabels } from '~/data/chart-labels'
 import { typeContent } from '~/data/interpretations'
 
 const { t } = useI18n()
+const route = useRoute()
+const router = useRouter()
+
+onMounted(async () => {
+  const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (navigation?.type !== 'reload') return
+
+  // Keep section links shareable, but start a refreshed landing at the top.
+  if (route.hash === '#explora' || route.hash === '#birth') {
+    await router.replace({ path: route.path, query: route.query, hash: '' })
+  } else if (route.hash) {
+    return
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' })
+})
 
 useSeoMeta({
   title: formatPageTitle('Tu carta de Diseño Humano'),

@@ -7,6 +7,24 @@ test('renders the application shell', async ({ page }) => {
   await expect(page.getByLabel('Nombre')).toBeVisible()
 })
 
+test('opens the guide from its link and returns to the top when reloaded', async ({ page }) => {
+  await page.goto('/?source=test#explora')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await page.reload()
+  await expect(page).toHaveURL(/\/?\?source=test$/)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.locator('.explore').click()
+  await expect(page).toHaveURL(/#explora$/)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  await page.reload()
+  await expect(page).toHaveURL(/\/?\?source=test$/)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.evaluate(() => window.scrollTo(0, 400))
+  await page.reload()
+  await page.locator('[data-hydrated=true]').waitFor()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+})
+
 test('exposes a healthy service endpoint', async ({ request }) => {
   const response = await request.get('/api/health')
 
