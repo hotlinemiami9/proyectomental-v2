@@ -70,7 +70,7 @@ onMounted(() => {
       const delta = now - last
       if (delta < 1000 / 40 - 1) return
       last = now
-      seconds += (Math.min(delta, 65) * sky.value.speed) / 100000
+      seconds += (delta * sky.value.speed) / 100000
       drawStars(ctx, stars, sky.value, seconds)
     }
     frame = requestAnimationFrame(paint)

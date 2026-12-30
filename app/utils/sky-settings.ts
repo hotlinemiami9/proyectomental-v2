@@ -16,7 +16,7 @@ export type SkySettings = z.infer<typeof skySchema>
 const presets: Record<SkyMode, Omit<SkySettings, 'mode'>> = {
   original: { intensity: 45, speed: 88, amount: 100, glow: 55 },
   natural: { intensity: 60, speed: 96, amount: 72, glow: 65 },
-  atmospheric: { intensity: 78, speed: 100, amount: 92, glow: 80 },
+  atmospheric: { intensity: 100, speed: 100, amount: 100, glow: 100 },
   night: { intensity: 86, speed: 90, amount: 78, glow: 75 },
   intense: { intensity: 100, speed: 112, amount: 100, glow: 95 },
 }

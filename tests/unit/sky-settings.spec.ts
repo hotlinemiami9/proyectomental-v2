@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { expose, exposureGain, scintillation } from '../../app/utils/star-sky'
+import { expose, scintillation } from '../../app/utils/star-sky'
 import { restoreSky, skyModes, skyPreset } from '../../app/utils/sky-settings'
 
 describe('sky settings', () => {
@@ -27,38 +27,17 @@ describe('stellar exposure', () => {
     expect(expose(80, 20, 1)).toBe(140)
     expect(expose(200, 20, 1)).toBe(255)
   })
-  it('keeps the light moving at both ends of the brightness slider', () => {
-    for (const glow of [0, 50, 100]) {
-      expect(exposureGain(-1, glow)).toBeCloseTo(-0.62)
-      expect(exposureGain(1, glow)).toBeCloseTo(glow / 100)
-      expect(exposureGain(0.9, glow)).toBeLessThan(exposureGain(1, glow))
-    }
+  it('brightens and dims linearly without pauses at either end', () => {
+    const levels = Array.from({ length: 9 }, (_, i) => scintillation(0, i / 2))
+    expect(levels).toEqual([0, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0])
   })
-  it('has bounded, continuous cycles without clustered peaks or long gaps', () => {
-    for (const seed of [0, 1.5, 3, 4.5, 6]) {
-      const light = {
-        x: 0,
-        y: 0,
-        contrast: 1,
-        phase: 2 * seed,
-        seed,
-        frequency: 1.04 + seed * 0.035,
-      }
-      let previous = scintillation(light, 0)
-      let last = 0
-      for (let i = 1; i <= 1800; i++) {
+  it('uses the same four-second period at every phase', () => {
+    for (const phase of [0, 0.15, 0.4, 0.8]) {
+      for (let i = 0; i < 240; i++) {
         const t = i / 60
-        const n = scintillation(light, t)
-        if (previous < 0 && n >= 0) {
-          if (last) {
-            expect(t - last).toBeGreaterThan(0.6)
-            expect(t - last).toBeLessThan(1.35)
-          }
-          last = t
-        }
-        previous = n
+        expect(scintillation(phase, t)).toBeCloseTo(scintillation(0, t + phase * 4))
+        expect(scintillation(phase, t)).toBeCloseTo(scintillation(phase, t + 4))
       }
-      expect(last).toBeGreaterThan(28)
     }
   })
 })

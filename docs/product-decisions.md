@@ -60,7 +60,7 @@ Decisions captured during the initial discovery interview. Change them through a
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
 - Horizonte combinado es la base única de la portada y conserva el formulario de un paso.
-- El centelleo varía la luz sobre la propia estrella. «Brillo de la estrella» controla la exposición máxima sin ensanchar el punto. Los cinco ajustes comparten este comportamiento y Atmosférico es el predeterminado.
+- El centelleo varía la luz sobre la propia estrella. «Brillo de la estrella» controla la exposición máxima sin ensanchar el punto. Todas las estrellas comparten el mismo ciclo lineal con inicios desfasados. Al 100 % de velocidad, cada subida y cada bajada dura dos segundos. Atmosférico es el ajuste predeterminado, con intensidad, cantidad y brillo al 100 %. Se respetan los ajustes guardados.
 - Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
 - Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.
 - Editorial serif for headings and a highly legible sans for body text.
