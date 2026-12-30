@@ -301,7 +301,7 @@ summary {
   position: relative;
   isolation: isolate;
   display: block;
-  /* Keep the same proportions while the previous reflection scales with the type. */
+  /* The glass plate scales with the font and never wraps. */
   width: 7.12em;
   white-space: nowrap;
   color: inherit;
@@ -1362,6 +1362,10 @@ summary {
   }
   .forward:active:enabled .glass-surface {
     filter: brightness(0.9);
+  }
+  .intro h1 {
+    /* Composite both lines together while scrolling. */
+    transform: translateZ(0);
   }
   .intro .glass-surface {
     filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 55%));

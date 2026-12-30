@@ -21,6 +21,8 @@ onMounted(() => {
   let frame = 0
   let resizeTimer = 0
   let displayed: HTMLCanvasElement | undefined
+  const isTitle = !!props.text
+  let fontReady = !isTitle
   let available = true
   const cache = new Map<Design, { key: string; image: HTMLCanvasElement }>()
   let job: { variant: Design; key: string } | undefined
@@ -38,21 +40,22 @@ onMounted(() => {
   }
 
   function paint() {
-    if (!available || !canvas.isConnected || !sky) return
-    // Cache one finished image per design while comparing the same viewport.
+    if (!available || !canvas.isConnected || !sky || !fontReady) return
+    // The title scales as one image. Only the button tracks the crop on resize.
     const variant = design.value
     const box = host.getBoundingClientRect()
     const scene = sky.getBoundingClientRect()
-    const key = [
-      box.width,
-      box.height,
-      Math.round(box.x - scene.x),
-      Math.round(box.y - scene.y),
-      scene.width,
-      scene.height,
-      window.devicePixelRatio,
-      props.text,
-    ].join('/')
+    const key = isTitle
+      ? props.text!
+      : [
+          box.width,
+          box.height,
+          Math.round(box.x - scene.x),
+          Math.round(box.y - scene.y),
+          scene.width,
+          scene.height,
+          window.devicePixelRatio,
+        ].join('/')
     const saved = cache.get(variant)
     if (saved?.key === key) {
       display(saved.image)
@@ -110,11 +113,23 @@ onMounted(() => {
     refresh()
   }
   const observer = new ResizeObserver(resize)
-  observer.observe(host)
-  observer.observe(sky)
-  window.addEventListener('resize', resize)
+  if (isTitle) {
+    // Wait for the actual face before baking the lettering, even on a cold load.
+    const style = getComputedStyle(host)
+    document.fonts
+      .load(style.fontWeight + ' 88px ' + style.fontFamily, props.text)
+      .catch(() => undefined)
+      .then(() => {
+        fontReady = true
+        if (canvas.isConnected) refresh()
+      })
+  } else {
+    observer.observe(host)
+    observer.observe(sky)
+    window.addEventListener('resize', resize)
+  }
   sky.addEventListener('load', reset)
-  document.fonts.addEventListener('loadingdone', reset)
+  if (!isTitle) document.fonts.addEventListener('loadingdone', reset)
   watch([design, () => props.text], refresh, { flush: 'post' })
 
   onBeforeUnmount(() => {

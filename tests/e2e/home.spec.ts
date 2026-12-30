@@ -247,12 +247,14 @@ test('centres the landing content and allows it to grow on short screens', async
 })
 
 test('keeps the glass title proportional during scrolling and resizing', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pm.design', 'horizon-combined'))
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
-  await page.getByRole('button', { name: 'Horizonte combinado', exact: true }).click()
   await page.evaluate(() => document.fonts.ready)
   const glass = page.locator('.intro em.glass-ready canvas')
   await expect(glass).toBeVisible()
+  const reflection = () => glass.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  const original = await reflection()
   const geometry = () =>
     glass.evaluate((canvas) => {
       const box = canvas.getBoundingClientRect()
@@ -266,6 +268,9 @@ test('keeps the glass title proportional during scrolling and resizing', async (
     expect((await geometry()).ratio).toBeCloseTo(initial.ratio, 2)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
+  // Check after deferred resize work, not just during the gesture.
+  await page.waitForTimeout(800)
+  expect((await reflection()) === original).toBe(true)
 })
 
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
