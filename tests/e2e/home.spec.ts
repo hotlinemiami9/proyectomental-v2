@@ -608,13 +608,24 @@ test('draws the curved button and keeps the title neutral over a grey panorama',
   await expect(page.getByLabel('Nombre')).toBeFocused()
 })
 
-test('keeps the title and submit action usable without a graphics worker', async ({ page }) => {
+test('shows the initial glass and keeps the submit action usable without a graphics worker', async ({
+  page,
+}) => {
   await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }))
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
   const heading = page.getByRole('heading', { level: 1 })
   await expect(heading).toContainText('Diseño Humano')
-  await expect(heading.locator('em')).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)')
+  for (const selector of ['.intro em', '.forward']) {
+    const preview = page.locator(selector + ' .glass-preview img')
+    await expect(preview).toBeVisible()
+    await expect
+      .poll(() => preview.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0)
+    expect(await preview.evaluate((img) => (img as HTMLImageElement).currentSrc)).toMatch(
+      /^data:image\/webp/,
+    )
+  }
   await expect(page.locator('.glass-ready')).toHaveCount(0)
   await page.getByRole('button', { name: 'Calcular mi carta' }).click()
   await expect(page.getByLabel('Nombre')).toBeFocused()

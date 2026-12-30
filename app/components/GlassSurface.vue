@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import buttonPreview from '~/assets/glass/button.webp?inline'
+import mobileButtonPreview from '~/assets/glass/button-mobile.webp?inline'
+import titlePreview from '~/assets/glass/title.webp?inline'
+import mobileTitlePreview from '~/assets/glass/title-mobile.webp?inline'
 import { prepareGlass, resolveGlass } from '~/utils/glass'
 
 const props = defineProps<{ text?: string }>()
@@ -13,7 +17,7 @@ onMounted(() => {
   try {
     worker = new Worker(new URL('../workers/glass.ts', import.meta.url), { type: 'module' })
   } catch {
-    // Keep the native heading and CSS button when workers are unavailable.
+    // Keep the initial glass images when workers are unavailable.
     return
   }
   let frame = 0
@@ -136,4 +140,10 @@ onMounted(() => {
   })
 })
 </script>
-<template><canvas ref="surface" class="glass-surface" aria-hidden="true" /></template>
+<template>
+  <picture class="glass-preview" aria-hidden="true">
+    <source media="(max-width: 960px)" :srcset="text ? mobileTitlePreview : mobileButtonPreview" />
+    <img :src="text ? titlePreview : buttonPreview" alt="" />
+  </picture>
+  <canvas ref="surface" class="glass-surface" aria-hidden="true" />
+</template>
