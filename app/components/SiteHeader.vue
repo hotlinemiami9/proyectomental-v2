@@ -7,6 +7,7 @@ const landing = computed(() => route.name === 'index')
 const versions = [
   { path: '/', label: 'sky.horizon' },
   { path: '/ondas', label: 'sky.waves' },
+  { path: '/deriva', label: 'sky.drift' },
 ]
 const store = useChartsStore()
 onMounted(() => store.hydrate())

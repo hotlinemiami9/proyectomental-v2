@@ -25,6 +25,47 @@ export function scintillation(phase: number, seconds: number) {
   return 1 - Math.abs(2 * progress - 1)
 }
 
+// Round only the turns so the middle of each pass retains its linear speed.
+export function waveTime(seconds: number) {
+  const leg = 8
+  const distance = leg - Math.abs((seconds % (2 * leg)) - leg)
+  const turn = Math.min(distance, leg - distance)
+  const easing = Math.max(0, 0.5 - turn) ** 2
+  return distance + (distance < leg / 2 ? easing : -easing)
+}
+
+// Rotate the whole wave field together. Sample randomness only when planning a new pass.
+export function createDrift(lights: Pick<Light, 'x' | 'y'>[], random = Math.random) {
+  let angle = random() * 2 * Math.PI
+  function newPass() {
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+    const scale = 0.85 + random() * 0.3
+    angle += Math.PI * (0.35 + random() * 1.3)
+    return lights.map(({ x, y }) =>
+      wavePhase((x * cos + y * sin) * scale, (y * cos - x * sin) * scale),
+    )
+  }
+  let current = newPass()
+  let next = newPass()
+  let pass = 0
+  return (seconds: number) => {
+    const index = Math.floor(seconds / 8)
+    if (pass !== index) {
+      current = next
+      next = newPass()
+      pass = index
+    }
+    // Fade between two moving patterns over the last two seconds of each pass.
+    const t = Math.max(0, ((seconds % 8) - 6) / 2)
+    const mix = t * t * (3 - 2 * t)
+    return (i: number) => {
+      const level = scintillation(current[i]!, seconds)
+      return level + mix * (scintillation(next[i]!, seconds) - level)
+    }
+  }
+}
+
 // Preserve the local sky. Only the signal above the sky level changes exposure.
 export function expose(value: number, sky: number, gain: number) {
   return Math.min(255, value + Math.max(0, value - sky) * gain)
@@ -99,7 +140,7 @@ export function prepareStars(image: HTMLImageElement) {
     }
     return patch
   })
-  return { lights, patches, frame, width, height: frame.height }
+  return { lights, patches, frame, width, height: frame.height, drift: createDrift(lights) }
 }
 
 export function drawStars(
@@ -107,11 +148,13 @@ export function drawStars(
   field: NonNullable<ReturnType<typeof prepareStars>>,
   settings: SkySettings,
   seconds: number,
-  waves = false,
+  pattern: 'horizonte' | 'ondas' | 'deriva' = 'horizonte',
 ) {
   const { intensity, glow, amount, mode } = settings
   const { frame, patches } = field
   const data = frame.data
+  const time = pattern === 'ondas' ? waveTime(seconds) : seconds
+  const drift = pattern === 'deriva' ? field.drift(seconds) : undefined
   const boost = Math.max(0, glow / 100 - 1)
   field.lights.forEach((star, index) => {
     const patch = patches[index]!
@@ -125,7 +168,9 @@ export function drawStars(
         : mode === 'night'
           ? 0.6 + 0.4 * star.contrast
           : 1
-    const level = scintillation(waves ? star.wavePhase : star.phase, seconds)
+    const level = drift
+      ? drift(index)
+      : scintillation(pattern === 'ondas' ? star.wavePhase : star.phase, time)
     // Crossfade the two peak exposures above 100%, keeping the dim end unchanged.
     const dimWeight = (1 - level) * weight
     const brightWeight = level * weight * Math.min(1, glow / 100) * (1 - boost)

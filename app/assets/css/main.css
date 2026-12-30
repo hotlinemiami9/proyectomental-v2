@@ -1015,6 +1015,10 @@ summary {
   }
 }
 @media (max-width: 540px) {
+  .sky-versions a {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
   /* Keep the sky visible above the controls on narrow screens. */
   .sky-panel[data-side='bottom'] {
     translate: 0
