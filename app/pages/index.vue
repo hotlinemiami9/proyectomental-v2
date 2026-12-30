@@ -35,7 +35,7 @@ const types = Object.entries(typeContent)
         <div class="intro">
           <h1>
             {{ t('home.title') }}
-            <em>{{ t('home.subtitle') }}<GlassSurface :text="t('home.subtitle')" /></em>
+            <em>{{ t('home.subtitle') }}<GlassSurface title /></em>
           </h1>
           <p class="lead">{{ t('home.description') }}</p>
         </div>

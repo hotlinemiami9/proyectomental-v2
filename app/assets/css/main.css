@@ -1267,8 +1267,7 @@ summary {
   }
 }
 
-.glass-surface,
-.glass-preview {
+.glass-image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1276,49 +1275,39 @@ summary {
   pointer-events: none;
   visibility: hidden;
 }
-.glass-preview img {
+.glass-image img {
   display: block;
   width: 100%;
   height: 100%;
 }
 @media (forced-colors: none) {
-  .intro em:has(.glass-preview) {
+  .intro em:has(.glass-image) {
     color: transparent;
   }
-  .glass-preview {
+  .glass-image {
     visibility: visible;
     z-index: 1;
-    transition: opacity 0.18s ease;
   }
-  .glass-ready .glass-preview {
-    opacity: 0;
-  }
-  .glass-ready .glass-surface {
-    visibility: visible;
-  }
-  .forward:has(.glass-preview) {
+  .forward:has(.glass-image) {
     background: transparent;
     backdrop-filter: none;
     box-shadow: 0 4px 12px rgb(0 0 0 / 23%);
   }
-  .forward .glass-preview {
+  .forward .glass-image {
     z-index: -1;
-  }
-  .forward .glass-surface {
-    z-index: -2;
     transition: filter 0.16s ease;
   }
-  .forward:is(:hover, :focus-visible):enabled .glass-surface {
+  .forward:is(:hover, :focus-visible):enabled .glass-image {
     filter: brightness(1.1);
   }
-  .forward:active:enabled .glass-surface {
+  .forward:active:enabled .glass-image {
     filter: brightness(0.9);
   }
   .intro h1 {
     /* Composite both lines together while scrolling. */
     transform: translateZ(0);
   }
-  .intro :is(.glass-surface, .glass-preview) {
+  .intro .glass-image {
     filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 55%));
   }
 }

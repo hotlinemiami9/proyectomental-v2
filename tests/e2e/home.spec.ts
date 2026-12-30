@@ -198,10 +198,8 @@ test('keeps the glass title proportional during scrolling and resizing', async (
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
   await page.evaluate(() => document.fonts.ready)
-  const glass = page.locator('.intro em.glass-ready canvas')
+  const glass = page.locator('.intro em .glass-image')
   await expect(glass).toBeVisible()
-  const reflection = () => glass.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
-  const original = await reflection()
   const geometry = () =>
     glass.evaluate((canvas) => {
       const box = canvas.getBoundingClientRect()
@@ -215,9 +213,6 @@ test('keeps the glass title proportional during scrolling and resizing', async (
     expect((await geometry()).ratio).toBeCloseTo(initial.ratio, 2)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
-  // Check after deferred resize work, not just during the gesture.
-  await page.waitForTimeout(800)
-  expect((await reflection()) === original).toBe(true)
 })
 
 test('animates only the star highlights and respects reduced motion', async ({ page }) => {
@@ -236,8 +231,8 @@ test('animates only the star highlights and respects reduced motion', async ({ p
   const frame = () => light.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
   const first = await frame()
   await expect.poll(async () => (await frame()) !== first).toBe(true)
-  await expect(page.locator('.intro em.glass-ready .glass-surface')).toBeVisible()
-  await expect(page.locator('.forward.glass-ready canvas')).toBeVisible()
+  await expect(page.locator('.intro em .glass-image')).toBeVisible()
+  await expect(page.locator('.forward .glass-image')).toBeVisible()
   await expect(page.locator('.forward')).toHaveCSS('border-width', '0px')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(light).toBeHidden()
@@ -557,60 +552,7 @@ test('reserves space outside the options for dropdown scrollbars', async ({ page
   }
 })
 
-test('draws the curved button and keeps the title neutral over a grey panorama', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 375, height: 800 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.route('**/horizonte.webp', (route) =>
-    route.fulfill({
-      contentType: 'image/svg+xml',
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941"><rect width="100%" height="100%" fill="#444"/></svg>',
-    }),
-  )
-  await page.goto('/')
-  const title = page.locator('.intro em.glass-ready canvas')
-  await expect(title).toBeVisible()
-  const button = page.locator('.forward.glass-ready canvas')
-  await expect(button).toBeVisible()
-  const corners = () =>
-    button.evaluate((el) => {
-      const canvas = el as HTMLCanvasElement
-      const ratio = canvas.width / canvas.clientWidth
-      const ctx = canvas.getContext('2d')!
-      // The diagonal of the actual rendered corner crosses the three radii
-      // at different points. This catches stale pixels after a variant switch.
-      return [3, 5, 9].map((distance) => {
-        const p = Math.round(ratio * distance)
-        return ctx.getImageData(p, p, 1, 1).data[3]! > 127
-      })
-    })
-  const signature = () =>
-    title.evaluate((el) => {
-      const canvas = el as HTMLCanvasElement
-      const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
-      let min = 255,
-        max = 0,
-        total = 0
-      for (let i = 0; i < pixels.length; i += 4) {
-        if (pixels[i + 3] !== 255) continue
-        const value = pixels[i]!
-        if (pixels[i + 1] !== value || pixels[i + 2] !== value) throw new Error('Tinted reflection')
-        min = Math.min(min, value)
-        max = Math.max(max, value)
-        total += value
-      }
-      return max - min > 80 ? total : 0
-    })
-  await expect.poll(corners).toEqual([false, true, true])
-  await expect.poll(signature).toBeGreaterThan(0)
-  await page.getByRole('button', { name: 'Calcular mi carta' }).click()
-  await expect(page.getByLabel('Nombre')).toBeFocused()
-})
-
-test('keeps the initial glass geometry when external fonts load after a reload', async ({
-  page,
-}) => {
+test('keeps the same glass images and dimensions throughout a reload', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   let releaseFonts!: () => void
@@ -620,6 +562,10 @@ test('keeps the initial glass geometry when external fonts load after a reload',
     await route.continue()
   })
 
+  const artwork = () =>
+    page
+      .locator('.glass-image img')
+      .evaluateAll((images) => images.map((image) => (image as HTMLImageElement).currentSrc))
   const boxes = () =>
     page.evaluate(() =>
       ['.intro h1', '.intro em', '.forward'].map((selector) => {
@@ -632,26 +578,29 @@ test('keeps the initial glass geometry when external fonts load after a reload',
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await page.reload({ waitUntil: 'domcontentloaded' })
     const initial = await boxes()
+    const initialArtwork = await artwork()
+    expect(initialArtwork).toHaveLength(2)
+    for (const src of initialArtwork) expect(src.startsWith('data:image/webp')).toBe(true)
     releaseFonts()
     await page.evaluate(() => document.fonts.ready)
-    await expect(page.locator('.intro .glass-ready canvas')).toBeVisible()
-    await expect(page.locator('.forward.glass-ready canvas')).toBeVisible()
+    await expect(page.locator('.intro .glass-image')).toBeVisible()
+    await page.locator('[data-hydrated=true]').waitFor()
+    await expect(page.locator('.forward .glass-image')).toBeVisible()
     expect(await boxes()).toEqual(initial)
+    expect(await artwork()).toEqual(initialArtwork)
+    await expect(page.locator('.intro canvas, .forward canvas')).toHaveCount(0)
   } finally {
     releaseFonts()
   }
 })
 
-test('shows the initial glass and keeps the submit action usable without a graphics worker', async ({
-  page,
-}) => {
-  await page.addInitScript(() => Object.defineProperty(window, 'Worker', { value: undefined }))
+test('shows the glass and keeps the submit action usable', async ({ page }) => {
   await page.goto('/')
   await page.locator('[data-hydrated=true]').waitFor()
   const heading = page.getByRole('heading', { level: 1 })
   await expect(heading).toContainText('Diseño Humano')
   for (const selector of ['.intro em', '.forward']) {
-    const preview = page.locator(selector + ' .glass-preview img')
+    const preview = page.locator(selector + ' .glass-image img')
     await expect(preview).toBeVisible()
     await expect
       .poll(() => preview.evaluate((img) => (img as HTMLImageElement).naturalWidth))
@@ -660,7 +609,6 @@ test('shows the initial glass and keeps the submit action usable without a graph
       /^data:image\/webp/,
     )
   }
-  await expect(page.locator('.glass-ready')).toHaveCount(0)
   await page.getByRole('button', { name: 'Calcular mi carta' }).click()
   await expect(page.getByLabel('Nombre')).toBeFocused()
 })
