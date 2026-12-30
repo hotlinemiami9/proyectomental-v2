@@ -30,7 +30,7 @@ function launch(test: boolean) {
   if (!el || !ctx || !el.parentElement) return
   const { clientWidth: width, clientHeight: height } = el.parentElement
   // Use the exposed strip of sky between the navigation and the landing content.
-  const header = document.querySelector('.design-controls')?.getBoundingClientRect()
+  const header = document.querySelector('.sky-controls')?.getBoundingClientRect()
   const upper = (header?.height ? header.bottom + window.scrollY : 58) + 6
   const heading = document.querySelector('.intro')?.getBoundingClientRect()
   const lower = Math.max(

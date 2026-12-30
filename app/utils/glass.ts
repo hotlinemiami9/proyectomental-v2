@@ -1,4 +1,3 @@
-import type { Design } from './designs'
 import { profiles, type GlassFinish, type Profile } from './glass-geometry'
 
 // Supersample the small curved surfaces, not the whole background.
@@ -54,7 +53,6 @@ function lettering(
 export function prepareGlass(
   host: HTMLElement,
   sky: HTMLImageElement,
-  design: Design,
   text?: string,
 ): GlassInput | undefined {
   const box = host.getBoundingClientRect()
@@ -62,9 +60,7 @@ export function prepareGlass(
   const { width, height } = box
   if (!scene.width || !width || !height || !sky.naturalWidth) return
   const style = getComputedStyle(host)
-  let finish: GlassFinish
-  if (design === 'horizon-combined') finish = text ? 'horizon-galaxy' : 'horizon'
-  else finish = design
+  const finish = text ? 'horizon-galaxy' : 'horizon'
   const mask = text ? lettering(width, height, profiles[finish].cut, style, text) : undefined
   if (text && !mask) return
 

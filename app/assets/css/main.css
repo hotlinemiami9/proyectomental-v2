@@ -99,7 +99,6 @@ summary {
 }
 .mast,
 .brand,
-.switcher,
 .library-link,
 .actions,
 .forward,
@@ -137,7 +136,7 @@ summary {
   gap: 12px;
   font-size: 14px;
 }
-.design-controls {
+.sky-controls {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -146,7 +145,6 @@ summary {
   display: flex;
   gap: 6px;
 }
-.switcher,
 .sky-trigger {
   padding: 3px;
   background: color-mix(in srgb, var(--color-night-900) 60%, transparent);
@@ -155,20 +153,6 @@ summary {
   border-radius: 8px;
   width: max-content;
   white-space: nowrap;
-}
-.switcher button {
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-moon-300);
-  border-radius: 5px;
-}
-.switcher button[aria-pressed='true'] {
-  color: var(--color-aurora-300);
-  background: color-mix(in srgb, var(--color-aurora-300) 13%, transparent);
-}
-.switcher button:hover {
-  background: #ffffff12;
 }
 .sky-trigger {
   display: flex;
@@ -286,11 +270,16 @@ summary {
   grid-template-columns: minmax(0, 1fr) minmax(404px, 41%);
   gap: 5%;
   padding-block: var(--hero-padding);
-  align-items: center;
+  align-items: start;
 }
 .intro {
   container-type: inline-size;
   width: 100%;
+}
+@media (min-width: 961px) {
+  .intro {
+    padding-block-start: var(--birth-padding);
+  }
 }
 .intro h1 {
   font: 380 min(14cqw, clamp(56px, min(6.25vw, 10svh), 88px))/1.02 var(--font-serif);
@@ -323,20 +312,13 @@ summary {
   border-radius: var(--radius);
 }
 .birth {
-  --form-heading-gap: 18px;
-  --form-row-gap: 11px;
-  --form-error-space: 1.7em;
-  padding: var(--birth-padding);
-  min-width: 0;
-  background: color-mix(in srgb, var(--color-night-950) 64%, transparent);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-[data-design='horizon-combined'] .birth {
   --form-spacing: 33px;
   --form-error-space: 22px;
   --form-heading-gap: var(--form-spacing);
   --form-row-gap: calc(var(--form-spacing) - var(--form-error-space));
+  padding: var(--birth-padding);
+  min-width: 0;
+  text-shadow: 0 1px 3px var(--color-night-950);
 }
 .form-heading {
   margin-bottom: var(--form-heading-gap);
@@ -372,6 +354,15 @@ summary {
   font-size: 16px;
   color-scheme: dark;
 }
+.birth .field {
+  background: color-mix(in srgb, var(--color-night-900) 38%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--color-aurora-300) 60%, transparent);
+  border-radius: 10px;
+  padding-inline: 9px;
+}
+.birth .field:focus {
+  border-color: var(--field-focus);
+}
 .field:focus {
   outline: none;
   --field-focus: var(--color-aurora-300);
@@ -389,7 +380,8 @@ summary {
     outline-offset: -2px;
   }
 }
-.field[aria-invalid='true'] {
+.field[aria-invalid='true'],
+.birth .field[aria-invalid='true'] {
   border-color: var(--color-red-300);
 }
 .field::placeholder {
@@ -417,13 +409,6 @@ summary {
   backdrop-filter: blur(8px);
   text-shadow: 0 1px 3px rgb(0 0 0 / 65%);
   font-weight: 600;
-}
-[data-design='horizon-panel'] .forward {
-  border-radius: 8px;
-}
-[data-design='horizon-galaxy'] .forward {
-  border-radius: 24px;
-  padding-inline: 26px;
 }
 .forward:disabled {
   opacity: 0.6;
@@ -498,6 +483,7 @@ summary {
   .hero {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: clamp(36px, 8vw, 72px);
   }
   .intro {
@@ -524,8 +510,7 @@ summary {
     font-size: 20px;
     gap: 6px;
   }
-  .library-link,
-  .switcher button {
+  .library-link {
     font-size: 12px;
   }
   .birth {
@@ -861,7 +846,6 @@ summary {
   }
 }
 
-/* The star field stays mounted when the form variant changes. */
 .star-sky {
   position: absolute;
   pointer-events: none;
@@ -906,9 +890,6 @@ summary {
   }
 }
 @media (max-width: 1180px) {
-  .switcher button {
-    padding-inline: 10px;
-  }
   .home-link {
     display: none;
   }
@@ -920,66 +901,8 @@ summary {
   .brand {
     font-size: 21px;
   }
-  .switcher button {
-    font-size: 12px;
-    padding-inline: 8px;
-  }
-}
-@media (max-width: 600px) {
-  .switcher button {
-    justify-content: center;
-    min-height: 34px;
-    padding-inline: clamp(6px, 1.8vw, 10px);
-  }
 }
 
-.universe:not([data-design='horizon-galaxy']) .birth {
-  background: transparent;
-  border: 0;
-  text-shadow: 0 1px 3px var(--color-night-950);
-}
-
-:is([data-design='horizon'], [data-design='horizon-galaxy']) .field {
-  background: color-mix(in srgb, var(--color-night-950) 36%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-moon-300) 40%, transparent);
-  border-radius: 10px;
-  padding-inline: 12px;
-}
-:is([data-design='horizon'], [data-design='horizon-galaxy']) .field[aria-invalid='true'] {
-  border-color: var(--color-red-300);
-}
-[data-design='horizon'] .field {
-  background: color-mix(in srgb, var(--color-night-950) 14%, transparent);
-}
-:is([data-design='horizon-panel'], [data-design='horizon-combined']) .field {
-  border-radius: 10px;
-  padding-inline: 9px;
-  background: color-mix(in srgb, var(--color-night-900) 38%, transparent);
-  border-bottom-color: color-mix(in srgb, var(--color-aurora-300) 60%, transparent);
-}
-:is([data-design='horizon-panel'], [data-design='horizon-combined']) .field[aria-invalid='true'] {
-  border-color: var(--color-red-300);
-}
-.universe .birth .field:focus {
-  border-color: var(--field-focus);
-}
-:is([data-design='horizon'], [data-design='horizon-galaxy']) .field:focus {
-  box-shadow: none;
-  border-width: 2px;
-  padding-inline: 11px;
-}
-[data-design='horizon-galaxy'] .birth {
-  background: color-mix(in srgb, var(--color-night-950) 38%, transparent);
-  border-radius: 18px;
-}
-@media (min-width: 961px) {
-  :is([data-design='horizon-panel'], [data-design='horizon-combined']) .hero {
-    align-items: start;
-  }
-  :is([data-design='horizon-panel'], [data-design='horizon-combined']) .intro {
-    padding-block-start: var(--birth-padding);
-  }
-}
 @media (max-width: 960px) {
   .star-sky {
     height: clamp(566px, 22vw + 500px, 710px);
@@ -991,7 +914,7 @@ summary {
   }
 }
 
-/* The reading font stays independent from the display font across variants. */
+/* The reading font stays independent from the display font. */
 .universe main {
   font-family: 'Geist Variable', var(--font-sans);
 }
@@ -1013,16 +936,12 @@ summary {
   .brand {
     min-height: 40px;
   }
-  .design-controls {
+  .sky-controls {
     top: 62px;
     transform: translateX(-50%);
   }
 }
 @media (min-width: 1251px) and (max-width: 1279px), (min-width: 541px) and (max-width: 720px) {
-  .switcher button {
-    font-size: 12px;
-    padding-inline: 7px;
-  }
   .sky-trigger {
     padding-inline: 8px;
   }
@@ -1049,19 +968,6 @@ summary {
   .universe {
     --head: 147px;
   }
-  .design-controls {
-    width: min(100%, 440px);
-  }
-  .switcher {
-    min-width: 0;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .switcher button {
-    white-space: normal;
-    line-height: 1.15;
-  }
   .mast-actions {
     gap: 4px;
   }
@@ -1079,7 +985,7 @@ summary {
   }
 }
 @media (max-width: 420px) {
-  .design-controls {
+  .sky-controls {
     top: 58px;
   }
 }

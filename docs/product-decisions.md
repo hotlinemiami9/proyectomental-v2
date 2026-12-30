@@ -59,7 +59,7 @@ Decisions captured during the initial discovery interview. Change them through a
 ## Brand and design
 
 - Public brand: ProyectoMental; “Diseño Humano” is the service descriptor.
-- Cuatro versiones de Horizonte comparten el paisaje, el formulario de un paso y la carta. La versión se guarda en `pm.design`.
+- Horizonte combinado es la base única de la portada y conserva el formulario de un paso.
 - El centelleo varía la luz sobre la propia estrella. «Brillo de la estrella» controla la exposición máxima sin ensanchar el punto. Los cinco ajustes comparten este comportamiento y Atmosférico es el predeterminado.
 - Las estrellas fugaces aparecen de una en una cada 3 a 8 minutos de cielo visible. El interruptor se guarda en `pm.meteors`, independientemente del centelleo. «Probar una» permite ver un único paso sin activar la aparición automática.
 - Las estrellas fugaces usan Estela persistente. «Velocidad de prueba» permite revisar el mismo recorrido al 5–100 % de velocidad, con la misma escala temporal para el vuelo y la estela. Las apariciones automáticas mantienen su velocidad natural. La cola se apaga durante el vuelo. Cada punto pierde brillo y se difunde desde el instante de paso.
@@ -103,18 +103,18 @@ Decisions captured during the initial discovery interview. Change them through a
 - Browser support: current Chrome, Firefox, Safari, Edge; iOS 17+ and Android 10+ WebViews.
 - Budget: free during development, minimum necessary paid services in production.
 
-## Criterios de interfaz para las tres versiones
+## Criterios de interfaz
 
-- La portada nombra el servicio y explica qué datos se necesitan. Las ilustraciones y el color distinguen las versiones sin cambiar los campos ni la acción de calcular.
+- La portada nombra el servicio y explica qué datos se necesitan.
 - Todos los campos se muestran en el mismo formulario. La fecha y la hora insertan automáticamente los separadores de DD/MM/AAAA y HH:MM en formato de 24 horas. Los rangos se comprueban al escribir y los datos incompletos al salir del campo. El lugar de nacimiento se selecciona de los resultados de búsqueda. Los errores se asocian al campo correspondiente.
 - La carta reúne cada dato con su interpretación. Las puertas se comparan por columnas y las acciones secundarias de la biblioteca se agrupan en el menú de cada carta.
 - Al revisar un cambio, comprobar que cada icono, borde y etiqueta aporta información. Verificar el formulario con teclado, el contraste sobre cada fondo y los saltos de línea en móvil.
 
 Estas decisiones se apoyan en las [heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/) y los patrones de [preguntas](https://design-system.service.gov.uk/patterns/question-pages/) y [opciones excluyentes](https://design-system.service.gov.uk/components/radios/) de GOV.UK.
 
-Horizonte tiene campos redondeados al 14 % de opacidad. Horizonte archivo conserva solo la línea inferior y redondea las esquinas de los campos sobre un fondo al 38 % de opacidad. Horizonte Vía Láctea usa un recuadro redondeado y translúcido. Todas usan Spectral para títulos y Geist para el texto de la portada. La barra superior mantiene la misma altura en todas las variantes y el menú de diseños se puede ocultar sin mover la marca ni los enlaces.
+El formulario tiene campos redondeados con un fondo al 38 % de opacidad y una línea inferior. La portada usa Spectral en los títulos y Geist en el texto. El control de cielo se puede ocultar sin mover la marca ni los enlaces.
 
-En escritorio, Horizonte centra el bloque del título y el formulario entre sí. Archivo alinea el título con el encabezado del formulario. Vía Láctea coloca el título a la izquierda y el formulario a la derecha, centrados entre sí. En móviles, las variantes se apilan y la página crece si hace falta.
+En escritorio, el título se alinea con el encabezado del formulario. En móviles, el formulario se sitúa debajo del título y la página crece si hace falta.
 
 La fecha y la hora admiten escritura directa y selección por columnas desde los iconos de calendario y reloj. Los cambios del selector se aplican al aceptar. El día se ajusta al mes y al año elegidos.
 
@@ -122,4 +122,4 @@ Los selectores de fecha y hora comparten la transparencia y el desenfoque del bu
 
 Los desplegables de fecha, hora y lugar reservan un margen junto a las opciones para que la barra de desplazamiento quede fuera del texto y del fondo de selección.
 
-La segunda parte del título y el botón «Calcular mi carta» usan cristal. El color procede del paisaje, con reflejos blancos. Horizonte usa cristal pulido y un botón de esquinas suaves. Archivo tiene una cara plana con bisel y esquinas más cerradas. Vía Láctea usa una superficie convexa y un botón en forma de cápsula. Horizonte combinado reúne el título convexo de Vía Láctea, la alineación y los campos de Archivo, y el botón pulido de Horizonte. El selector aplica la combinación de cada variante y conserva los datos del formulario.
+La segunda parte del título tiene cristal convexo. El botón «Calcular mi carta» tiene cristal pulido y esquinas suaves. El color procede del paisaje, con reflejos blancos.

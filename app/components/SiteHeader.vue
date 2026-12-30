@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { useChartsStore } from '~/stores/charts'
-import { designs, type Design } from '~/utils/designs'
 
 const store = useChartsStore()
 onMounted(() => store.hydrate())
-const design = useState<Design>('design')
 const compact = ref(false)
 </script>
 <template>
@@ -13,18 +11,7 @@ const compact = ref(false)
       <span class="brand-mark" aria-hidden="true">PM</span>
       <span>ProyectoMental</span>
     </NuxtLink>
-    <div v-show="!compact" id="design-controls" class="design-controls">
-      <div class="switcher" role="group" aria-label="Versión del diseño">
-        <button
-          v-for="[id, label] in designs"
-          :key="id"
-          type="button"
-          :aria-pressed="design === id"
-          @click="design = id"
-        >
-          {{ label }}
-        </button>
-      </div>
+    <div v-show="!compact" id="sky-controls" class="sky-controls">
       <SkyControls v-if="!compact" />
     </div>
     <nav class="mast-actions" aria-label="Navegación principal">
@@ -40,7 +27,7 @@ const compact = ref(false)
         :aria-label="compact ? 'Ampliar navegación' : 'Reducir navegación'"
         :title="compact ? 'Ampliar navegación' : 'Reducir navegación'"
         :aria-expanded="!compact"
-        aria-controls="design-controls"
+        aria-controls="sky-controls"
         @click="compact = !compact"
       />
     </nav>

@@ -103,15 +103,15 @@ Birth data is personal data. Do not store it in analytics, error payloads, logs,
 
 El adaptador usa `free-human-design` 2.0.0 (MIT) porque el registro dejó de servir 1.0.1. Lee `bodygraph` en la respuesta del motor y conserva el formato de las cartas locales. La comparación completa con Jovian sigue pendiente.
 
-El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista. Las variantes comparten los datos y la navegación.
+El gráfico SVG representa los nueve centros, 36 canales y 64 puertas con posiciones estables. La selección de un centro es local a la vista.
 
 ## Cielos estrellados
 
-Las variantes comparten un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
+La portada muestra un paisaje de montaña visto desde tierra. Solo varía el brillo de estrellas detectadas en el cielo, por encima de las cumbres. La vista es ilustrativa e independiente del lugar y la fecha de nacimiento.
 
 La aplicación detecta los máximos locales de la imagen del cielo. En un lienzo superpuesto interpola entre dos exposiciones de cada estrella en una zona de 5 × 5 píxeles de la imagen original. El tamaño se mantiene fijo. La fase y amplitud cambian de manera continua, con una cadencia acotada. Al ocultarse el cielo o la pestaña se suspende el dibujo. La preferencia de movimiento reducido deja la fotografía estática.
 
-El cristal del título y el botón se genera en el navegador. La distancia al contorno de las letras y la curva de las esquinas del botón determinan el relieve de cada acabado. La refracción toma muestras del cielo local y la reflexión usa una vista más amplia de la misma fotografía. Un trabajador web recibe únicamente las imágenes, la máscara del título y los parámetros gráficos. No accede a los campos del formulario. El título se dibuja una vez por variante después de cargar Spectral. El navegador escala el mismo reflejo al cambiar de tamaño. El botón actualiza el reflejo al cambiar la geometría. Sin esta capa decorativa se mantienen el texto y el botón con estilos CSS.
+El cristal del título y el botón se genera en el navegador. La distancia al contorno de las letras y la curva de las esquinas del botón determinan el relieve de cada acabado. La refracción toma muestras del cielo local y la reflexión usa una vista más amplia de la misma fotografía. Un trabajador web recibe únicamente las imágenes, la máscara del título y los parámetros gráficos. No accede a los campos del formulario. El título se dibuja una vez después de cargar Spectral. El navegador escala el mismo reflejo al cambiar de tamaño. El botón actualiza el reflejo al cambiar la geometría. Sin esta capa decorativa se mantienen el texto y el botón con estilos CSS.
 
 Las estrellas fugaces se dibujan en un lienzo estrecho orientado según la trayectoria. Cada punto del recorrido conserva su instante de paso para calcular el brillo, el enfriamiento y la difusión de la estela. Solo se solicitan fotogramas durante el paso. Al salir del cielo, ocultar la pestaña o activar el movimiento reducido se cancela la animación y el temporizador.
 

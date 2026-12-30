@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import type { Design } from '~/utils/designs'
 import { prepareGlass, resolveGlass } from '~/utils/glass'
 
 const props = defineProps<{ text?: string }>()
-const design = useState<Design>('design')
 const surface = useTemplateRef('surface')
 onMounted(() => {
   const canvas = surface.value!
@@ -24,8 +22,8 @@ onMounted(() => {
   const isTitle = !!props.text
   let fontReady = !isTitle
   let available = true
-  const cache = new Map<Design, { key: string; image: HTMLCanvasElement }>()
-  let job: { variant: Design; key: string } | undefined
+  let displayedKey: string | undefined
+  let job: string | undefined
   let pending = false
 
   function display(image: HTMLCanvasElement) {
@@ -42,7 +40,6 @@ onMounted(() => {
   function paint() {
     if (!available || !canvas.isConnected || !sky || !fontReady) return
     // The title scales as one image. Only the button tracks the crop on resize.
-    const variant = design.value
     const box = host.getBoundingClientRect()
     const scene = sky.getBoundingClientRect()
     const key = isTitle
@@ -56,18 +53,14 @@ onMounted(() => {
           scene.height,
           window.devicePixelRatio,
         ].join('/')
-    const saved = cache.get(variant)
-    if (saved?.key === key) {
-      display(saved.image)
-      return
-    }
-    const input = prepareGlass(host, sky, variant, props.text)
+    if (displayedKey === key) return
+    const input = prepareGlass(host, sky, props.text)
     if (!input) {
       return
     }
     const buffers = [input.local.data.buffer, input.environment.data.buffer]
     if (input.mask) buffers.push(input.mask.data.buffer)
-    job = { variant, key }
+    job = key
     worker.postMessage(input, buffers)
   }
   function refresh() {
@@ -97,7 +90,7 @@ onMounted(() => {
     if (!completed) return
     const image = resolveGlass(data)
     if (image) {
-      cache.set(completed.variant, { key: completed.key, image })
+      displayedKey = completed
       display(image)
     }
   }
@@ -109,7 +102,7 @@ onMounted(() => {
   }
 
   function reset() {
-    cache.clear()
+    displayedKey = undefined
     refresh()
   }
   const observer = new ResizeObserver(resize)
@@ -130,7 +123,7 @@ onMounted(() => {
   }
   sky.addEventListener('load', reset)
   if (!isTitle) document.fonts.addEventListener('loadingdone', reset)
-  watch([design, () => props.text], refresh, { flush: 'post' })
+  watch(() => props.text, refresh, { flush: 'post' })
 
   onBeforeUnmount(() => {
     clearTimeout(resizeTimer)
